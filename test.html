@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authority Module Tests — FounderOps</title>
+    <style>
+        body { font-family: system-ui, sans-serif; background: #D8BFC1; color: #29272B; padding: 32px; max-width: 780px; margin: 0 auto; }
+        h1 { color: #29272B; margin-bottom: 18px; }
+        .row { padding: 12px 16px; border-radius: 12px; margin-bottom: 8px; border: 1px solid #D8CFCC; background: #F7F3EF; display: flex; justify-content: space-between; box-shadow: 0 6px 18px rgba(41,39,43,0.06); }
+        .pass { color: #2D6A4F; font-weight: 700; }
+        .fail { color: #9E3B4E; font-weight: 700; }
+        .summary { margin-top: 18px; padding: 14px 18px; border-radius: 12px; background: #E8E6E2; border: 1px solid #D8CFCC; font-weight: 700; }
+    </style>
+</head>
+<body>
+    <h1>🔐 Authority Module Test Suite</h1>
+    <div id="test-results">Running tests...</div>
+    <script src="/auth/authority.js"></script>
+    <script src="/integrations/google-sheets.js"></script>
+    <script src="/auth/authority.test.js"></script>
+    <script>
+        runAuthorityTests().then(results => {
+            const passed = results.filter(r => r.passed).length;
+            const container = document.getElementById('test-results');
+            container.innerHTML = results.map(r => `
+                <div class="row">
+                    <span>${r.name}</span>
+                    <span class="${r.passed ? 'pass' : 'fail'}">${r.passed ? '✓ PASS' : '✕ FAIL'}</span>
+                </div>
+            `).join('') + `<div class="summary">${passed} / ${results.length} tests passed</div>`;
+        });
+    </script>
+</body>
+</html>

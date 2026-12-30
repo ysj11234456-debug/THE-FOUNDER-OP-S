@@ -1,0 +1,266 @@
+﻿{
+    "users":  [
+                  {
+                      "id":  "usr_3c0324226a29",
+                      "name":  "yuy8u",
+                      "email":  "qrev.official@gmail.com",
+                      "role":  "founder",
+                      "salt":  "a7c269a1a061aed3379f9747c557257a",
+                      "passwordHash":  "9ce4e1babec52b2a0f921b377697d3027b2299f50490af35d833f0e873112ec3",
+                      "sessionVersion":  1,
+                      "createdAt":  "2026-12-29T17:28:15Z"
+                  },
+                  {
+                      "id":  "usr_d9c2e82acbd1",
+                      "name":  "ysk",
+                      "email":  "yashoda.kashyap.it@gmail.com",
+                      "role":  "founder",
+                      "salt":  "2f7e13c9de5821108972b4e360e132de",
+                      "passwordHash":  "2804d49f158e6e8ecba736e4812464b420cbe5329842f9c98110e7b11023e928",
+                      "sessionVersion":  1,
+                      "createdAt":  "2026-12-24T15:27:22Z"
+                  }
+              ],
+    "workspaces":  [
+                       {
+                           "id":  "ws_9cbf1856ef90",
+                           "ownerId":  "usr_3c0324226a29",
+                           "name":  "yuy8u\u0027s Business OS",
+                           "isDemo":  false,
+                           "onboarded":  false,
+                           "pipelineStages":  [
+                                                  "New",
+                                                  "Researched",
+                                                  "Qualified",
+                                                  "Contacted",
+                                                  "Interested",
+                                                  "Meeting",
+                                                  "Proposal",
+                                                  "Won",
+                                                  "Lost"
+                                              ],
+                           "businessProfile":  {
+                                                   "businessName":  "yuy8u\u0027s Business OS",
+                                                   "website":  "",
+                                                   "businessType":  "",
+                                                   "description":  "",
+                                                   "services":  "",
+                                                   "targetCustomerType":  "",
+                                                   "targetIndustry":  "",
+                                                   "targetLocations":  "",
+                                                   "idealCustomerProfile":  "",
+                                                   "goals":  "",
+                                                   "recommendedCategories":  [
+
+                                                                             ]
+                                               },
+                           "createdAt":  "2026-12-29T17:28:15Z",
+                           "updatedAt":  "2026-12-29T17:28:15Z"
+                       },
+                       {
+                           "id":  "ws_555fd3036a81",
+                           "ownerId":  "usr_d9c2e82acbd1",
+                           "name":  "ysk\u0027s Business OS",
+                           "isDemo":  false,
+                           "onboarded":  true,
+                           "pipelineStages":  [
+                                                  "New",
+                                                  "Researched",
+                                                  "Qualified",
+                                                  "Contacted",
+                                                  "Interested",
+                                                  "Meeting",
+                                                  "Proposal",
+                                                  "Won",
+                                                  "Lost"
+                                              ],
+                           "businessProfile":  {
+                                                   "businessName":  "ysk\u0027s Business OS",
+                                                   "website":  "https://chittortech.in/",
+                                                   "businessType":  "IT Services",
+                                                   "description":  "",
+                                                   "services":  "",
+                                                   "targetCustomerType":  "B2B Companies, Startups \u0026 SMBs",
+                                                   "targetIndustry":  "IT \u0026 Software, SaaS, E-commerce, Healthcare, Hospitality",
+                                                   "targetLocations":  "india",
+                                                   "idealCustomerProfile":  "",
+                                                   "goals":  "",
+                                                   "recommendedCategories":  [
+                                                                                 "IT \u0026 Software",
+                                                                                 "SaaS",
+                                                                                 "E-commerce",
+                                                                                 "Healthcare",
+                                                                                 "Hospitality"
+                                                                             ]
+                                               },
+                           "createdAt":  "2026-12-24T15:27:22Z",
+                           "updatedAt":  "2026-12-24T16:32:47Z"
+                       }
+                   ],
+    "sessions":  [
+                     {
+                         "id":  "ses_76e7641bd958",
+                         "token":  "tok_de9c6ae9615fc4aabf23c11c763197896eecbfb03ba1e84c",
+                         "userId":  "usr_3c0324226a29",
+                         "workspaceId":  "ws_9cbf1856ef90",
+                         "name":  "yuy8u",
+                         "email":  "qrev.official@gmail.com",
+                         "role":  "founder",
+                         "sessionVersion":  1,
+                         "device":  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+                         "expiresAt":  1798651695377,
+                         "createdAt":  "2026-12-29T17:28:15Z"
+                     },
+                     {
+                         "id":  "ses_941fac560987",
+                         "token":  "tok_19a437c0ce195f0b0d8677573e0db2ead18aa0b535fe1976",
+                         "userId":  "usr_d9c2e82acbd1",
+                         "workspaceId":  "ws_555fd3036a81",
+                         "name":  "ysk",
+                         "email":  "yashoda.kashyap.it@gmail.com",
+                         "role":  "founder",
+                         "sessionVersion":  1,
+                         "device":  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+                         "expiresAt":  1798212442424,
+                         "createdAt":  "2026-12-24T15:27:22Z"
+                     }
+                 ],
+    "loginHistory":  [
+                         {
+                             "id":  "lgn_dcdaf792c7f7",
+                             "userId":  "usr_3c0324226a29",
+                             "email":  "qrev.official@gmail.com",
+                             "role":  "founder",
+                             "device":  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+                             "event":  "Sign Up",
+                             "createdAt":  "2026-12-29T17:28:15Z"
+                         },
+                         {
+                             "id":  "lgn_678779a1b835",
+                             "userId":  "usr_d9c2e82acbd1",
+                             "email":  "yashoda.kashyap.it@gmail.com",
+                             "role":  "founder",
+                             "device":  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+                             "event":  "Sign In",
+                             "createdAt":  "2026-12-29T15:25:37Z"
+                         },
+                         {
+                             "id":  "lgn_b2155f865ba1",
+                             "userId":  "usr_d9c2e82acbd1",
+                             "email":  "yashoda.kashyap.it@gmail.com",
+                             "role":  "founder",
+                             "device":  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+                             "event":  "Sign Up",
+                             "createdAt":  "2026-12-24T15:27:22Z"
+                         }
+                     ],
+    "resetTokens":  [
+
+                    ],
+    "clients":  [
+
+                ],
+    "projects":  [
+
+                 ],
+    "prospects":  [
+
+                  ],
+    "incomingLeads":  [
+
+                      ],
+    "leadActivities":  [
+                           {
+                               "id":  "act_76eb42da36ac",
+                               "workspaceId":  "ws_555fd3036a81",
+                               "entityType":  "workspace",
+                               "entityId":  "ws_555fd3036a81",
+                               "action":  "onboarded",
+                               "details":  "Business profile confirmed \u0026 workspace activated",
+                               "actor":  "ysk",
+                               "createdAt":  "2026-12-24T16:32:47Z"
+                           },
+                           {
+                               "id":  "act_abd8a0b29c68",
+                               "workspaceId":  "ws_555fd3036a81",
+                               "entityType":  "workspace",
+                               "entityId":  "ws_555fd3036a81",
+                               "action":  "onboarded",
+                               "details":  "Business profile confirmed \u0026 workspace activated",
+                               "actor":  "ysk",
+                               "createdAt":  "2026-12-24T16:32:46Z"
+                           }
+                       ],
+    "followups":  [
+
+                  ],
+    "notifications":  [
+
+                      ],
+    "meetings":  [
+
+                 ],
+    "deals":  [
+
+              ],
+    "payments":  [
+
+                 ],
+    "emails":  [
+
+               ],
+    "actions":  [
+
+                ],
+    "apiUsage":  [
+                     {
+                         "id":  "use_7cac88d36327",
+                         "workspaceId":  "ws_555fd3036a81",
+                         "provider":  "osm_discovery",
+                         "detail":  "office in jaipur",
+                         "date":  "2026-12-29",
+                         "createdAt":  "2026-12-29T16:48:45Z"
+                     },
+                     {
+                         "id":  "use_2424f8698c18",
+                         "workspaceId":  "ws_555fd3036a81",
+                         "provider":  "osm_overpass",
+                         "detail":  "office in Jaipur",
+                         "date":  "2026-12-29",
+                         "createdAt":  "2026-12-29T15:53:32Z"
+                     },
+                     {
+                         "id":  "use_2dd548d6c4b8",
+                         "workspaceId":  "ws_555fd3036a81",
+                         "provider":  "osm_overpass",
+                         "detail":  "office in Jaipur",
+                         "date":  "2026-12-29",
+                         "createdAt":  "2026-12-29T15:53:30Z"
+                     }
+                 ],
+    "integrationTests":  {
+                             "googleMaps":  {
+                                                "ok":  false,
+                                                "testedAt":  "2026-12-24T16:18:46Z",
+                                                "lastSuccessAt":  "",
+                                                "error":  "GOOGLE_MAPS_API_KEY is not set in .env.",
+                                                "detail":  ""
+                                            },
+                             "websiteInquiryForm":  {
+                                                        "ok":  true,
+                                                        "testedAt":  "2026-12-29T16:24:30Z",
+                                                        "lastSuccessAt":  "2026-12-29T16:24:30Z",
+                                                        "error":  "",
+                                                        "detail":  "Public endpoint /api/public/inquiry is live and accepting validated JSON."
+                                                    }
+                         },
+    "metrics":  {
+                    "leadsGenerated":  "",
+                    "followupsDone":  "",
+                    "conversionRate":  "",
+                    "weeklyRevenue":  "",
+                    "openTasks":  "",
+                    "activeBlockers":  "",
+                    "summary":  ""
+                }
+}

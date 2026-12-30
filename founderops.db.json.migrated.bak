@@ -1,0 +1,1628 @@
+﻿{
+    "users":  [
+                  {
+                      "id":  "usr_6ff22cdb59d3",
+                      "name":  "ysk",
+                      "email":  "yashoda.kashyap.it@gmail.com",
+                      "role":  "founder",
+                      "salt":  "10a97c361d28bc8ba173a647fd6620eb",
+                      "passwordHash":  "1b1ddb197d4b64577accecab5f36bd9294a5d708202136dcb31f6d572f465771",
+                      "sessionVersion":  1,
+                      "createdAt":  "2026-12-17T17:24:21Z"
+                  }
+              ],
+    "workspaces":  [
+                       {
+                           "id":  "ws_bb639d0d4cf8",
+                           "ownerId":  "usr_c24af74849b5",
+                           "name":  "QA Founder\u0027s Business OS",
+                           "isDemo":  false,
+                           "onboarded":  false,
+                           "pipelineStages":  [
+                                                  "New",
+                                                  "Researched",
+                                                  "Qualified",
+                                                  "Contacted",
+                                                  "Interested",
+                                                  "Meeting",
+                                                  "Proposal",
+                                                  "Won",
+                                                  "Lost"
+                                              ],
+                           "businessProfile":  {
+                                                   "businessName":  "QA Founder\u0027s Business OS",
+                                                   "website":  "",
+                                                   "businessType":  "",
+                                                   "description":  "",
+                                                   "services":  "",
+                                                   "targetCustomerType":  "",
+                                                   "targetIndustry":  "",
+                                                   "targetLocations":  "",
+                                                   "idealCustomerProfile":  "",
+                                                   "goals":  "",
+                                                   "recommendedCategories":  [
+
+                                                                             ]
+                                               },
+                           "createdAt":  "2026-12-19T08:15:09Z",
+                           "updatedAt":  "2026-12-19T08:15:09Z"
+                       },
+                       {
+                           "id":  "ws_04ea4f6a8377",
+                           "ownerId":  "usr_f212b2658645",
+                           "name":  "QA Founder\u0027s Business OS",
+                           "isDemo":  false,
+                           "onboarded":  false,
+                           "pipelineStages":  [
+                                                  "New",
+                                                  "Researched",
+                                                  "Qualified",
+                                                  "Contacted",
+                                                  "Interested",
+                                                  "Meeting",
+                                                  "Proposal",
+                                                  "Won",
+                                                  "Lost"
+                                              ],
+                           "businessProfile":  {
+                                                   "businessName":  "QA Founder\u0027s Business OS",
+                                                   "website":  "",
+                                                   "businessType":  "",
+                                                   "description":  "",
+                                                   "services":  "",
+                                                   "targetCustomerType":  "",
+                                                   "targetIndustry":  "",
+                                                   "targetLocations":  "",
+                                                   "idealCustomerProfile":  "",
+                                                   "goals":  "",
+                                                   "recommendedCategories":  [
+
+                                                                             ]
+                                               },
+                           "createdAt":  "2026-12-19T08:12:16Z",
+                           "updatedAt":  "2026-12-19T08:12:16Z"
+                       },
+                       {
+                           "id":  "ws_df90d295f72e",
+                           "ownerId":  "usr_db58bf32ffe4",
+                           "name":  "QA Founder\u0027s Business OS",
+                           "isDemo":  false,
+                           "onboarded":  false,
+                           "pipelineStages":  [
+                                                  "New",
+                                                  "Researched",
+                                                  "Qualified",
+                                                  "Contacted",
+                                                  "Interested",
+                                                  "Meeting",
+                                                  "Proposal",
+                                                  "Won",
+                                                  "Lost"
+                                              ],
+                           "businessProfile":  {
+                                                   "businessName":  "QA Founder\u0027s Business OS",
+                                                   "website":  "",
+                                                   "businessType":  "",
+                                                   "description":  "",
+                                                   "services":  "",
+                                                   "targetCustomerType":  "",
+                                                   "targetIndustry":  "",
+                                                   "targetLocations":  "",
+                                                   "idealCustomerProfile":  "",
+                                                   "goals":  "",
+                                                   "recommendedCategories":  [
+
+                                                                             ]
+                                               },
+                           "createdAt":  "2026-12-19T08:11:00Z",
+                           "updatedAt":  "2026-12-19T08:11:00Z"
+                       },
+                       {
+                           "id":  "ws_a1acc4318840",
+                           "ownerId":  "usr_483b256f6eec",
+                           "name":  "QA Founder\u0027s Business OS",
+                           "isDemo":  false,
+                           "onboarded":  false,
+                           "pipelineStages":  [
+                                                  "New",
+                                                  "Researched",
+                                                  "Qualified",
+                                                  "Contacted",
+                                                  "Interested",
+                                                  "Meeting",
+                                                  "Proposal",
+                                                  "Won",
+                                                  "Lost"
+                                              ],
+                           "businessProfile":  {
+                                                   "businessName":  "QA Founder\u0027s Business OS",
+                                                   "website":  "",
+                                                   "businessType":  "",
+                                                   "description":  "",
+                                                   "services":  "",
+                                                   "targetCustomerType":  "",
+                                                   "targetIndustry":  "",
+                                                   "targetLocations":  "",
+                                                   "idealCustomerProfile":  "",
+                                                   "goals":  "",
+                                                   "recommendedCategories":  [
+
+                                                                             ]
+                                               },
+                           "createdAt":  "2026-12-19T08:09:20Z",
+                           "updatedAt":  "2026-12-19T08:09:20Z"
+                       },
+                       {
+                           "id":  "ws_d8db842f059e",
+                           "ownerId":  "usr_4c5145257712",
+                           "name":  "QA Founder\u0027s Business OS",
+                           "isDemo":  false,
+                           "onboarded":  false,
+                           "pipelineStages":  [
+                                                  "New",
+                                                  "Researched",
+                                                  "Qualified",
+                                                  "Contacted",
+                                                  "Interested",
+                                                  "Meeting",
+                                                  "Proposal",
+                                                  "Won",
+                                                  "Lost"
+                                              ],
+                           "businessProfile":  {
+                                                   "businessName":  "QA Founder\u0027s Business OS",
+                                                   "website":  "",
+                                                   "businessType":  "",
+                                                   "description":  "",
+                                                   "services":  "",
+                                                   "targetCustomerType":  "",
+                                                   "targetIndustry":  "",
+                                                   "targetLocations":  "",
+                                                   "idealCustomerProfile":  "",
+                                                   "goals":  "",
+                                                   "recommendedCategories":  [
+
+                                                                             ]
+                                               },
+                           "createdAt":  "2026-12-19T08:08:29Z",
+                           "updatedAt":  "2026-12-19T08:08:29Z"
+                       },
+                       {
+                           "id":  "ws_9b2f9a533439",
+                           "ownerId":  "usr_6ff22cdb59d3",
+                           "name":  "ChittorTech",
+                           "isDemo":  false,
+                           "onboarded":  true,
+                           "pipelineStages":  [
+                                                  "New",
+                                                  "Researched",
+                                                  "Qualified",
+                                                  "Contacted",
+                                                  "Interested",
+                                                  "Meeting",
+                                                  "Proposal",
+                                                  "Won",
+                                                  "Lost"
+                                              ],
+                           "businessProfile":  {
+                                                   "businessName":  "ChittorTech",
+                                                   "website":  "https://chittortech.in/",
+                                                   "businessType":  "IT Services",
+                                                   "description":  "ChittorTech is a premier IT services, mobile app and custom software development company based in Chittorgarh, Rajasthan, India, delivering high-performance Next.js web applications, enterprise cloud ERPs, and AI solutions to clients across India and globally including the United States.",
+                                                   "services":  "Artificial Intelligence \u0026 Generative AI, Custom LLM Solutions \u0026 Fine-Tuning, Retrieval-Augmented Generation (RAG) Systems, Autonomous AI Agents \u0026 Business Workflow Automation, OCR \u0026 Document AI Processing, Computer Vision \u0026 Predictive Analytics, Custom Software Development \u0026 SaaS Platform Engineering, Web Application Development (Next.js, React, Node.js), Mobile App Development (Flutter, React Native, iOS, Android), Enterprise ERP \u0026 Custom CRM Solutions, Accounting, Invoicing \u0026 GST Software, Inventory \u0026 Supply Chain Management, Cloud PMS \u0026 Hotel Management Software, Dharamshala Billing \u0026 Temple Trust Management ERP, E-Commerce Platform Development (Shopify, WooCommerce, Custom), Google Play Store Publishing \u0026 ASO Compliance, Search Engine Optimization (On-Page, Technical, Off-Page, Local), Digital Marketing \u0026 Social Media Management, Dedicated Development Pods \u0026 Engineering Teams, Top IT Companies in Rajasthan, India, Next-Gen Web \u0026 Mobile Apps Built for Scale, Autonomous AI Agents \u0026 Intelligent Customer Support, All-in-One Dharamshala \u0026 Pilgrimage Trust ERP, Automated B2B Google Maps Lead Generation Engine, Scalable Next.js 16 \u0026 Enterprise Cloud Infrastructure",
+                                                   "targetCustomerType":  "B2B Companies, Startups \u0026 SMBs",
+                                                   "targetIndustry":  "IT \u0026 Software, SaaS, E-commerce, Healthcare, Hospitality",
+                                                   "targetLocations":  "Chittorgarh, Chittorgarh, Rajasthan, IN | Chittorgarh | Bhilwara | Jaipur | Udaipur | Hanumangarh | Sikar | Churu | Banswara | Jhunjhunu | Sri Ganganagar | Dausa | Tonk | Ajmer | Alwar | Barmer | Bharatpur | Bundi | Jhalawar | Jodhpur | Nagaur | Pali | Pratapgarh | Rajsamand | Sawai Madhopur | Bikaner | Jaisalmer | Jalor | Dungarpur | Sirohi | Kota | Karauli | Dholpur | Shahpura | Nimbahera | Pune | Mumbai | Delhi | Bangalore | Hyderabad | Ahmedabad | Rajasthan | India | United States | United Kingdom | United Arab Emirates",
+                                                   "idealCustomerProfile":  "",
+                                                   "goals":  "",
+                                                   "recommendedCategories":  [
+                                                                                 "IT \u0026 Software",
+                                                                                 "SaaS",
+                                                                                 "E-commerce",
+                                                                                 "Healthcare",
+                                                                                 "Hospitality"
+                                                                             ]
+                                               },
+                           "createdAt":  "2026-12-17T17:24:21Z",
+                           "updatedAt":  "2026-12-17T17:26:44Z"
+                       }
+                   ],
+    "sessions":  [
+                     {
+                         "id":  "ses_fd39acf173c8",
+                         "token":  "tok_954f43bd24cdde2475a6a2cf509af17081e1d0d97f8fddd3",
+                         "userId":  "usr_6ff22cdb59d3",
+                         "workspaceId":  "ws_9b2f9a533439",
+                         "name":  "ysk",
+                         "email":  "yashoda.kashyap.it@gmail.com",
+                         "role":  "founder",
+                         "sessionVersion":  1,
+                         "device":  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+                         "expiresAt":  1797754508960,
+                         "createdAt":  "2026-12-19T08:15:09Z"
+                     },
+                     {
+                         "id":  "ses_920856917793",
+                         "token":  "tok_3bbafba52ac5a6b8967c9eb98f0e5e4fe538399294629a5f",
+                         "userId":  "usr_6ff22cdb59d3",
+                         "workspaceId":  "ws_9b2f9a533439",
+                         "name":  "ysk",
+                         "email":  "yashoda.kashyap.it@gmail.com",
+                         "role":  "founder",
+                         "sessionVersion":  1,
+                         "device":  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+                         "expiresAt":  1797614661583,
+                         "createdAt":  "2026-12-17T17:24:21Z"
+                     }
+                 ],
+    "loginHistory":  [
+                         {
+                             "id":  "lgn_e1aa1328e6c3",
+                             "userId":  "usr_c24af74849b5",
+                             "email":  "qa_test_261032868@example.com",
+                             "role":  "founder",
+                             "device":  "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.10248",
+                             "event":  "Sign Up",
+                             "createdAt":  "2026-12-19T08:15:09Z"
+                         },
+                         {
+                             "id":  "lgn_9ba8d9b8558f",
+                             "userId":  "usr_6ff22cdb59d3",
+                             "email":  "yashoda.kashyap.it@gmail.com",
+                             "role":  "founder",
+                             "device":  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+                             "event":  "Sign In",
+                             "createdAt":  "2026-12-19T08:15:09Z"
+                         },
+                         {
+                             "id":  "lgn_b9975f3e23c8",
+                             "userId":  "usr_f212b2658645",
+                             "email":  "qa_test_235199745@example.com",
+                             "role":  "founder",
+                             "device":  "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.10248",
+                             "event":  "Sign Up",
+                             "createdAt":  "2026-12-19T08:12:16Z"
+                         },
+                         {
+                             "id":  "lgn_de58a73bcad4",
+                             "userId":  "usr_db58bf32ffe4",
+                             "email":  "qa_test_841794047@example.com",
+                             "role":  "founder",
+                             "device":  "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.10248",
+                             "event":  "Sign Up",
+                             "createdAt":  "2026-12-19T08:11:00Z"
+                         },
+                         {
+                             "id":  "lgn_d1c065216a7c",
+                             "userId":  "usr_483b256f6eec",
+                             "email":  "qa_test_1013343138@example.com",
+                             "role":  "founder",
+                             "device":  "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.10248",
+                             "event":  "Sign Up",
+                             "createdAt":  "2026-12-19T08:09:20Z"
+                         },
+                         {
+                             "id":  "lgn_206bf536a844",
+                             "userId":  "usr_4c5145257712",
+                             "email":  "qa_test_316990134@example.com",
+                             "role":  "founder",
+                             "device":  "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.10248",
+                             "event":  "Sign Up",
+                             "createdAt":  "2026-12-19T08:08:29Z"
+                         },
+                         {
+                             "id":  "lgn_241cec983d6a",
+                             "userId":  "usr_6ff22cdb59d3",
+                             "email":  "yashoda.kashyap.it@gmail.com",
+                             "role":  "founder",
+                             "device":  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+                             "event":  "Sign Up",
+                             "createdAt":  "2026-12-17T17:24:21Z"
+                         }
+                     ],
+    "resetTokens":  [
+
+                    ],
+    "clients":  [
+                    {
+                        "id":  "cli_720892e3111b",
+                        "workspaceId":  "ws_bb639d0d4cf8",
+                        "createdAt":  "2026-12-19T08:15:31Z",
+                        "updatedAt":  "2026-12-19T08:15:31Z",
+                        "email":  "client@example.com",
+                        "name":  "QA Client",
+                        "company":  "QA Client Co"
+                    },
+                    {
+                        "id":  "cli_2a0ebc449b9a",
+                        "workspaceId":  "ws_04ea4f6a8377",
+                        "createdAt":  "2026-12-19T08:12:35Z",
+                        "updatedAt":  "2026-12-19T08:12:35Z",
+                        "email":  "client@example.com",
+                        "name":  "QA Client",
+                        "company":  "QA Client Co"
+                    },
+                    {
+                        "id":  "cli_291f8372afa3",
+                        "workspaceId":  "ws_df90d295f72e",
+                        "createdAt":  "2026-12-19T08:11:13Z",
+                        "updatedAt":  "2026-12-19T08:11:13Z",
+                        "email":  "client@example.com",
+                        "name":  "QA Client",
+                        "company":  "QA Client Co"
+                    },
+                    {
+                        "id":  "cli_a198c2026da5",
+                        "workspaceId":  "ws_a1acc4318840",
+                        "createdAt":  "2026-12-19T08:09:25Z",
+                        "updatedAt":  "2026-12-19T08:09:25Z",
+                        "email":  "client@example.com",
+                        "name":  "QA Client",
+                        "company":  "QA Client Co"
+                    },
+                    {
+                        "id":  "cli_326bb053e29c",
+                        "workspaceId":  "ws_d8db842f059e",
+                        "createdAt":  "2026-12-19T08:08:38Z",
+                        "updatedAt":  "2026-12-19T08:08:38Z",
+                        "email":  "client@example.com",
+                        "name":  "QA Client",
+                        "company":  "QA Client Co"
+                    }
+                ],
+    "projects":  [
+                     {
+                         "id":  "pro_1efb93784a29",
+                         "workspaceId":  "ws_bb639d0d4cf8",
+                         "createdAt":  "2026-12-19T08:15:31Z",
+                         "updatedAt":  "2026-12-19T08:15:31Z",
+                         "clientName":  "QA Client Co",
+                         "status":  "Active",
+                         "name":  "QA Project",
+                         "value":  5000
+                     },
+                     {
+                         "id":  "pro_cca311644fe7",
+                         "workspaceId":  "ws_04ea4f6a8377",
+                         "createdAt":  "2026-12-19T08:12:35Z",
+                         "updatedAt":  "2026-12-19T08:12:35Z",
+                         "clientName":  "QA Client Co",
+                         "status":  "Active",
+                         "name":  "QA Project",
+                         "value":  5000
+                     },
+                     {
+                         "id":  "pro_af7d73dc7ad0",
+                         "workspaceId":  "ws_df90d295f72e",
+                         "createdAt":  "2026-12-19T08:11:14Z",
+                         "updatedAt":  "2026-12-19T08:11:14Z",
+                         "clientName":  "QA Client Co",
+                         "status":  "Active",
+                         "name":  "QA Project",
+                         "value":  5000
+                     },
+                     {
+                         "id":  "pro_02452edf4e65",
+                         "workspaceId":  "ws_a1acc4318840",
+                         "createdAt":  "2026-12-19T08:09:25Z",
+                         "updatedAt":  "2026-12-19T08:09:25Z",
+                         "clientName":  "QA Client Co",
+                         "status":  "Active",
+                         "name":  "QA Project",
+                         "value":  5000
+                     },
+                     {
+                         "id":  "pro_a6ff8525685e",
+                         "workspaceId":  "ws_d8db842f059e",
+                         "createdAt":  "2026-12-19T08:08:38Z",
+                         "updatedAt":  "2026-12-19T08:08:38Z",
+                         "clientName":  "QA Client Co",
+                         "status":  "Active",
+                         "name":  "QA Project",
+                         "value":  5000
+                     }
+                 ],
+    "prospects":  [
+                      {
+                          "id":  "prs_456c62c9d430",
+                          "workspaceId":  "ws_bb639d0d4cf8",
+                          "placeId":  "",
+                          "name":  "QA Prospect",
+                          "website":  "",
+                          "industry":  "IT",
+                          "category":  "",
+                          "size":  "",
+                          "location":  "Jaipur",
+                          "contactInfo":  "",
+                          "decisionMaker":  "",
+                          "sourceUrl":  "",
+                          "researchDate":  "2026-12-19",
+                          "requirements":  "",
+                          "pain":  "",
+                          "signals":  "",
+                          "outreach":  "",
+                          "verificationStatus":  "Unverified",
+                          "workflowStage":  "Business Discovery",
+                          "priority":  "Low",
+                          "qualification":  {
+                                                "relevanceScore":  30,
+                                                "qualificationStatus":  "Incomplete",
+                                                "priorityCategory":  "Low",
+                                                "reason":  "Industry documented (IT).",
+                                                "missingInfo":  "Official Website, Public Contact Info, Decision-Maker",
+                                                "suggestedNextAction":  "Verify missing fields (Official Website, Public Contact Info, Decision-Maker) before outreach.",
+                                                "method":  "Rule-Based Qualification"
+                                            },
+                          "aiSummary":  "",
+                          "createdAt":  "2026-12-19T08:15:31Z",
+                          "updatedAt":  "2026-12-19T08:15:31Z"
+                      },
+                      {
+                          "id":  "prs_2e86ce419b43",
+                          "workspaceId":  "ws_04ea4f6a8377",
+                          "placeId":  "",
+                          "name":  "QA Prospect",
+                          "website":  "",
+                          "industry":  "IT",
+                          "category":  "",
+                          "size":  "",
+                          "location":  "Jaipur",
+                          "contactInfo":  "",
+                          "decisionMaker":  "",
+                          "sourceUrl":  "",
+                          "researchDate":  "2026-12-19",
+                          "requirements":  "",
+                          "pain":  "",
+                          "signals":  "",
+                          "outreach":  "",
+                          "verificationStatus":  "Unverified",
+                          "workflowStage":  "Business Discovery",
+                          "priority":  "Low",
+                          "qualification":  {
+                                                "relevanceScore":  30,
+                                                "qualificationStatus":  "Incomplete",
+                                                "priorityCategory":  "Low",
+                                                "reason":  "Industry documented (IT).",
+                                                "missingInfo":  "Official Website, Public Contact Info, Decision-Maker",
+                                                "suggestedNextAction":  "Verify missing fields (Official Website, Public Contact Info, Decision-Maker) before outreach.",
+                                                "method":  "Rule-Based Qualification"
+                                            },
+                          "aiSummary":  "",
+                          "createdAt":  "2026-12-19T08:12:35Z",
+                          "updatedAt":  "2026-12-19T08:12:35Z"
+                      },
+                      {
+                          "id":  "prs_20014af3fe5f",
+                          "workspaceId":  "ws_df90d295f72e",
+                          "placeId":  "",
+                          "name":  "QA Prospect",
+                          "website":  "",
+                          "industry":  "IT",
+                          "category":  "",
+                          "size":  "",
+                          "location":  "Jaipur",
+                          "contactInfo":  "",
+                          "decisionMaker":  "",
+                          "sourceUrl":  "",
+                          "researchDate":  "2026-12-19",
+                          "requirements":  "",
+                          "pain":  "",
+                          "signals":  "",
+                          "outreach":  "",
+                          "verificationStatus":  "Unverified",
+                          "workflowStage":  "Business Discovery",
+                          "priority":  "Low",
+                          "qualification":  {
+                                                "relevanceScore":  30,
+                                                "qualificationStatus":  "Incomplete",
+                                                "priorityCategory":  "Low",
+                                                "reason":  "Industry documented (IT).",
+                                                "missingInfo":  "Official Website, Public Contact Info, Decision-Maker",
+                                                "suggestedNextAction":  "Verify missing fields (Official Website, Public Contact Info, Decision-Maker) before outreach.",
+                                                "method":  "Rule-Based Qualification"
+                                            },
+                          "aiSummary":  "",
+                          "createdAt":  "2026-12-19T08:11:13Z",
+                          "updatedAt":  "2026-12-19T08:11:13Z"
+                      }
+                  ],
+    "incomingLeads":  [
+                          {
+                              "id":  "inl_e7aeabd149f1",
+                              "workspaceId":  "ws_bb639d0d4cf8",
+                              "name":  "QA Lead",
+                              "email":  "lead@example.com",
+                              "phone":  "",
+                              "company":  "QA Lead Corp",
+                              "industry":  "",
+                              "location":  "",
+                              "requirements":  "",
+                              "source":  "Website Inquiry Form",
+                              "status":  "New",
+                              "assignedTo":  "Founder",
+                              "createdAt":  "2026-12-19T08:15:30Z",
+                              "updatedAt":  "2026-12-19T08:15:30Z"
+                          },
+                          {
+                              "id":  "inl_c3fe93d4b9cb",
+                              "workspaceId":  "ws_04ea4f6a8377",
+                              "name":  "QA Lead",
+                              "email":  "lead@example.com",
+                              "phone":  "",
+                              "company":  "QA Lead Corp",
+                              "industry":  "",
+                              "location":  "",
+                              "requirements":  "",
+                              "source":  "Website Inquiry Form",
+                              "status":  "New",
+                              "assignedTo":  "Founder",
+                              "createdAt":  "2026-12-19T08:12:34Z",
+                              "updatedAt":  "2026-12-19T08:12:34Z"
+                          },
+                          {
+                              "id":  "inl_d582e312ad7f",
+                              "workspaceId":  "ws_df90d295f72e",
+                              "name":  "QA Lead",
+                              "email":  "lead@example.com",
+                              "phone":  "",
+                              "company":  "QA Lead Corp",
+                              "industry":  "",
+                              "location":  "",
+                              "requirements":  "",
+                              "source":  "Website Inquiry Form",
+                              "status":  "New",
+                              "assignedTo":  "Founder",
+                              "createdAt":  "2026-12-19T08:11:13Z",
+                              "updatedAt":  "2026-12-19T08:11:13Z"
+                          },
+                          {
+                              "id":  "inl_c60d151af244",
+                              "workspaceId":  "ws_a1acc4318840",
+                              "name":  "QA Lead",
+                              "email":  "lead@example.com",
+                              "phone":  "",
+                              "company":  "QA Lead Corp",
+                              "industry":  "",
+                              "location":  "",
+                              "requirements":  "",
+                              "source":  "Website Inquiry Form",
+                              "status":  "New",
+                              "assignedTo":  "Founder",
+                              "createdAt":  "2026-12-19T08:09:24Z",
+                              "updatedAt":  "2026-12-19T08:09:24Z"
+                          },
+                          {
+                              "id":  "inl_50d437abdecd",
+                              "workspaceId":  "ws_d8db842f059e",
+                              "name":  "QA Lead",
+                              "email":  "lead@example.com",
+                              "phone":  "",
+                              "company":  "QA Lead Corp",
+                              "industry":  "",
+                              "location":  "",
+                              "requirements":  "",
+                              "source":  "Website Inquiry Form",
+                              "status":  "New",
+                              "assignedTo":  "Founder",
+                              "createdAt":  "2026-12-19T08:08:37Z",
+                              "updatedAt":  "2026-12-19T08:08:37Z"
+                          }
+                      ],
+    "leadActivities":  [
+                           {
+                               "id":  "act_0e6ce08a0a74",
+                               "workspaceId":  "ws_bb639d0d4cf8",
+                               "entityType":  "payments",
+                               "entityId":  "pay_df961a1313ff",
+                               "action":  "created",
+                               "details":  "Created payments item",
+                               "actor":  "QA Founder",
+                               "createdAt":  "2026-12-19T08:15:31Z"
+                           },
+                           {
+                               "id":  "act_2d2050b6e3ea",
+                               "workspaceId":  "ws_bb639d0d4cf8",
+                               "entityType":  "deals",
+                               "entityId":  "dea_bffcc8ad9a17",
+                               "action":  "created",
+                               "details":  "Created deals item",
+                               "actor":  "QA Founder",
+                               "createdAt":  "2026-12-19T08:15:31Z"
+                           },
+                           {
+                               "id":  "act_2fcd50d03432",
+                               "workspaceId":  "ws_bb639d0d4cf8",
+                               "entityType":  "meetings",
+                               "entityId":  "mee_6398896458ba",
+                               "action":  "created",
+                               "details":  "Created meetings item",
+                               "actor":  "QA Founder",
+                               "createdAt":  "2026-12-19T08:15:31Z"
+                           },
+                           {
+                               "id":  "act_e4b413bd8979",
+                               "workspaceId":  "ws_bb639d0d4cf8",
+                               "entityType":  "followups",
+                               "entityId":  "fol_50089b44f9f9",
+                               "action":  "created",
+                               "details":  "Created followups item",
+                               "actor":  "QA Founder",
+                               "createdAt":  "2026-12-19T08:15:31Z"
+                           },
+                           {
+                               "id":  "act_77cf371b7578",
+                               "workspaceId":  "ws_bb639d0d4cf8",
+                               "entityType":  "projects",
+                               "entityId":  "pro_1efb93784a29",
+                               "action":  "created",
+                               "details":  "Created projects item",
+                               "actor":  "QA Founder",
+                               "createdAt":  "2026-12-19T08:15:31Z"
+                           },
+                           {
+                               "id":  "act_34dad778fa7a",
+                               "workspaceId":  "ws_bb639d0d4cf8",
+                               "entityType":  "clients",
+                               "entityId":  "cli_720892e3111b",
+                               "action":  "created",
+                               "details":  "Created clients item",
+                               "actor":  "QA Founder",
+                               "createdAt":  "2026-12-19T08:15:31Z"
+                           },
+                           {
+                               "id":  "act_e6e7f5ad9308",
+                               "workspaceId":  "ws_bb639d0d4cf8",
+                               "entityType":  "prospect",
+                               "entityId":  "prs_456c62c9d430",
+                               "action":  "created",
+                               "details":  "Prospect added at stage: Business Discovery",
+                               "actor":  "QA Founder",
+                               "createdAt":  "2026-12-19T08:15:31Z"
+                           },
+                           {
+                               "id":  "act_d09b5cc1e6d6",
+                               "workspaceId":  "ws_bb639d0d4cf8",
+                               "entityType":  "emails",
+                               "entityId":  "ema_047aadcbad72",
+                               "action":  "created",
+                               "details":  "Created emails item",
+                               "actor":  "QA Founder",
+                               "createdAt":  "2026-12-19T08:15:30Z"
+                           },
+                           {
+                               "id":  "act_aca1cfdb3f11",
+                               "workspaceId":  "ws_bb639d0d4cf8",
+                               "entityType":  "incomingLead",
+                               "entityId":  "inl_e7aeabd149f1",
+                               "action":  "created",
+                               "details":  "Inbound website inquiry received",
+                               "actor":  "Website Form",
+                               "createdAt":  "2026-12-19T08:15:30Z"
+                           },
+                           {
+                               "id":  "act_cb7e3471ad46",
+                               "workspaceId":  "ws_04ea4f6a8377",
+                               "entityType":  "payments",
+                               "entityId":  "pay_5d2686186462",
+                               "action":  "created",
+                               "details":  "Created payments item",
+                               "actor":  "QA Founder",
+                               "createdAt":  "2026-12-19T08:12:35Z"
+                           },
+                           {
+                               "id":  "act_0be715655ccf",
+                               "workspaceId":  "ws_04ea4f6a8377",
+                               "entityType":  "deals",
+                               "entityId":  "dea_14961e6d834f",
+                               "action":  "created",
+                               "details":  "Created deals item",
+                               "actor":  "QA Founder",
+                               "createdAt":  "2026-12-19T08:12:35Z"
+                           },
+                           {
+                               "id":  "act_9ce70ab53d27",
+                               "workspaceId":  "ws_04ea4f6a8377",
+                               "entityType":  "meetings",
+                               "entityId":  "mee_1e393a5d27ba",
+                               "action":  "created",
+                               "details":  "Created meetings item",
+                               "actor":  "QA Founder",
+                               "createdAt":  "2026-12-19T08:12:35Z"
+                           },
+                           {
+                               "id":  "act_b9c57050af59",
+                               "workspaceId":  "ws_04ea4f6a8377",
+                               "entityType":  "followups",
+                               "entityId":  "fol_0d08a43241da",
+                               "action":  "created",
+                               "details":  "Created followups item",
+                               "actor":  "QA Founder",
+                               "createdAt":  "2026-12-19T08:12:35Z"
+                           },
+                           {
+                               "id":  "act_515a0152d4a1",
+                               "workspaceId":  "ws_04ea4f6a8377",
+                               "entityType":  "projects",
+                               "entityId":  "pro_cca311644fe7",
+                               "action":  "created",
+                               "details":  "Created projects item",
+                               "actor":  "QA Founder",
+                               "createdAt":  "2026-12-19T08:12:35Z"
+                           },
+                           {
+                               "id":  "act_dc0764dad56b",
+                               "workspaceId":  "ws_04ea4f6a8377",
+                               "entityType":  "clients",
+                               "entityId":  "cli_2a0ebc449b9a",
+                               "action":  "created",
+                               "details":  "Created clients item",
+                               "actor":  "QA Founder",
+                               "createdAt":  "2026-12-19T08:12:35Z"
+                           },
+                           {
+                               "id":  "act_0cb69515511e",
+                               "workspaceId":  "ws_04ea4f6a8377",
+                               "entityType":  "prospect",
+                               "entityId":  "prs_2e86ce419b43",
+                               "action":  "created",
+                               "details":  "Prospect added at stage: Business Discovery",
+                               "actor":  "QA Founder",
+                               "createdAt":  "2026-12-19T08:12:35Z"
+                           },
+                           {
+                               "id":  "act_4f5dd606a706",
+                               "workspaceId":  "ws_04ea4f6a8377",
+                               "entityType":  "emails",
+                               "entityId":  "ema_73148bac8638",
+                               "action":  "created",
+                               "details":  "Created emails item",
+                               "actor":  "QA Founder",
+                               "createdAt":  "2026-12-19T08:12:34Z"
+                           },
+                           {
+                               "id":  "act_67da55ddd55c",
+                               "workspaceId":  "ws_04ea4f6a8377",
+                               "entityType":  "incomingLead",
+                               "entityId":  "inl_c3fe93d4b9cb",
+                               "action":  "created",
+                               "details":  "Inbound website inquiry received",
+                               "actor":  "Website Form",
+                               "createdAt":  "2026-12-19T08:12:34Z"
+                           },
+                           {
+                               "id":  "act_c3368324409f",
+                               "workspaceId":  "ws_df90d295f72e",
+                               "entityType":  "payments",
+                               "entityId":  "pay_5c520b6b6223",
+                               "action":  "created",
+                               "details":  "Created payments item",
+                               "actor":  "QA Founder",
+                               "createdAt":  "2026-12-19T08:11:14Z"
+                           },
+                           {
+                               "id":  "act_059af6cd481f",
+                               "workspaceId":  "ws_df90d295f72e",
+                               "entityType":  "deals",
+                               "entityId":  "dea_5ae7cdd324c8",
+                               "action":  "created",
+                               "details":  "Created deals item",
+                               "actor":  "QA Founder",
+                               "createdAt":  "2026-12-19T08:11:14Z"
+                           },
+                           {
+                               "id":  "act_ff2dcf018092",
+                               "workspaceId":  "ws_df90d295f72e",
+                               "entityType":  "meetings",
+                               "entityId":  "mee_243f84891b84",
+                               "action":  "created",
+                               "details":  "Created meetings item",
+                               "actor":  "QA Founder",
+                               "createdAt":  "2026-12-19T08:11:14Z"
+                           },
+                           {
+                               "id":  "act_42ea89705d1e",
+                               "workspaceId":  "ws_df90d295f72e",
+                               "entityType":  "followups",
+                               "entityId":  "fol_1b4802eb70e5",
+                               "action":  "created",
+                               "details":  "Created followups item",
+                               "actor":  "QA Founder",
+                               "createdAt":  "2026-12-19T08:11:14Z"
+                           },
+                           {
+                               "id":  "act_0e5c508e5a6c",
+                               "workspaceId":  "ws_df90d295f72e",
+                               "entityType":  "projects",
+                               "entityId":  "pro_af7d73dc7ad0",
+                               "action":  "created",
+                               "details":  "Created projects item",
+                               "actor":  "QA Founder",
+                               "createdAt":  "2026-12-19T08:11:14Z"
+                           },
+                           {
+                               "id":  "act_fd2886590011",
+                               "workspaceId":  "ws_df90d295f72e",
+                               "entityType":  "clients",
+                               "entityId":  "cli_291f8372afa3",
+                               "action":  "created",
+                               "details":  "Created clients item",
+                               "actor":  "QA Founder",
+                               "createdAt":  "2026-12-19T08:11:13Z"
+                           },
+                           {
+                               "id":  "act_b82b9b50a343",
+                               "workspaceId":  "ws_df90d295f72e",
+                               "entityType":  "prospect",
+                               "entityId":  "prs_20014af3fe5f",
+                               "action":  "created",
+                               "details":  "Prospect added at stage: Business Discovery",
+                               "actor":  "QA Founder",
+                               "createdAt":  "2026-12-19T08:11:13Z"
+                           },
+                           {
+                               "id":  "act_3082c4c528fc",
+                               "workspaceId":  "ws_df90d295f72e",
+                               "entityType":  "emails",
+                               "entityId":  "ema_5700efc90c65",
+                               "action":  "created",
+                               "details":  "Created emails item",
+                               "actor":  "QA Founder",
+                               "createdAt":  "2026-12-19T08:11:13Z"
+                           },
+                           {
+                               "id":  "act_8e3e06a16f05",
+                               "workspaceId":  "ws_df90d295f72e",
+                               "entityType":  "incomingLead",
+                               "entityId":  "inl_d582e312ad7f",
+                               "action":  "created",
+                               "details":  "Inbound website inquiry received",
+                               "actor":  "Website Form",
+                               "createdAt":  "2026-12-19T08:11:13Z"
+                           },
+                           {
+                               "id":  "act_c0eb9613656d",
+                               "workspaceId":  "ws_a1acc4318840",
+                               "entityType":  "payments",
+                               "entityId":  "pay_0587830ffbe8",
+                               "action":  "created",
+                               "details":  "Created payments item",
+                               "actor":  "QA Founder",
+                               "createdAt":  "2026-12-19T08:09:26Z"
+                           },
+                           {
+                               "id":  "act_a9ab8cbd1992",
+                               "workspaceId":  "ws_a1acc4318840",
+                               "entityType":  "deals",
+                               "entityId":  "dea_ecc1dc0cb452",
+                               "action":  "created",
+                               "details":  "Created deals item",
+                               "actor":  "QA Founder",
+                               "createdAt":  "2026-12-19T08:09:25Z"
+                           },
+                           {
+                               "id":  "act_3008f79bee25",
+                               "workspaceId":  "ws_a1acc4318840",
+                               "entityType":  "meetings",
+                               "entityId":  "mee_b732cebb81ea",
+                               "action":  "created",
+                               "details":  "Created meetings item",
+                               "actor":  "QA Founder",
+                               "createdAt":  "2026-12-19T08:09:25Z"
+                           },
+                           {
+                               "id":  "act_a60bb15e7bb7",
+                               "workspaceId":  "ws_a1acc4318840",
+                               "entityType":  "followups",
+                               "entityId":  "fol_226667a74f91",
+                               "action":  "created",
+                               "details":  "Created followups item",
+                               "actor":  "QA Founder",
+                               "createdAt":  "2026-12-19T08:09:25Z"
+                           },
+                           {
+                               "id":  "act_051c3a930202",
+                               "workspaceId":  "ws_a1acc4318840",
+                               "entityType":  "projects",
+                               "entityId":  "pro_02452edf4e65",
+                               "action":  "created",
+                               "details":  "Created projects item",
+                               "actor":  "QA Founder",
+                               "createdAt":  "2026-12-19T08:09:25Z"
+                           },
+                           {
+                               "id":  "act_fe88fa2d43ce",
+                               "workspaceId":  "ws_a1acc4318840",
+                               "entityType":  "clients",
+                               "entityId":  "cli_a198c2026da5",
+                               "action":  "created",
+                               "details":  "Created clients item",
+                               "actor":  "QA Founder",
+                               "createdAt":  "2026-12-19T08:09:25Z"
+                           },
+                           {
+                               "id":  "act_a4febd39de1b",
+                               "workspaceId":  "ws_a1acc4318840",
+                               "entityType":  "emails",
+                               "entityId":  "ema_b4e3f452bd87",
+                               "action":  "created",
+                               "details":  "Created emails item",
+                               "actor":  "QA Founder",
+                               "createdAt":  "2026-12-19T08:09:24Z"
+                           },
+                           {
+                               "id":  "act_9825941ba91a",
+                               "workspaceId":  "ws_a1acc4318840",
+                               "entityType":  "incomingLead",
+                               "entityId":  "inl_c60d151af244",
+                               "action":  "created",
+                               "details":  "Inbound website inquiry received",
+                               "actor":  "Website Form",
+                               "createdAt":  "2026-12-19T08:09:24Z"
+                           },
+                           {
+                               "id":  "act_cef2efa3d791",
+                               "workspaceId":  "ws_d8db842f059e",
+                               "entityType":  "payments",
+                               "entityId":  "pay_6784fbafc794",
+                               "action":  "created",
+                               "details":  "Created payments item",
+                               "actor":  "QA Founder",
+                               "createdAt":  "2026-12-19T08:08:38Z"
+                           },
+                           {
+                               "id":  "act_1e9d564377f4",
+                               "workspaceId":  "ws_d8db842f059e",
+                               "entityType":  "deals",
+                               "entityId":  "dea_f950b24437d0",
+                               "action":  "created",
+                               "details":  "Created deals item",
+                               "actor":  "QA Founder",
+                               "createdAt":  "2026-12-19T08:08:38Z"
+                           },
+                           {
+                               "id":  "act_224306336658",
+                               "workspaceId":  "ws_d8db842f059e",
+                               "entityType":  "meetings",
+                               "entityId":  "mee_d0d23f3020e0",
+                               "action":  "created",
+                               "details":  "Created meetings item",
+                               "actor":  "QA Founder",
+                               "createdAt":  "2026-12-19T08:08:38Z"
+                           },
+                           {
+                               "id":  "act_b5b3e84ad332",
+                               "workspaceId":  "ws_d8db842f059e",
+                               "entityType":  "followups",
+                               "entityId":  "fol_3453dc1a8208",
+                               "action":  "created",
+                               "details":  "Created followups item",
+                               "actor":  "QA Founder",
+                               "createdAt":  "2026-12-19T08:08:38Z"
+                           },
+                           {
+                               "id":  "act_0eb9639eb3af",
+                               "workspaceId":  "ws_d8db842f059e",
+                               "entityType":  "projects",
+                               "entityId":  "pro_a6ff8525685e",
+                               "action":  "created",
+                               "details":  "Created projects item",
+                               "actor":  "QA Founder",
+                               "createdAt":  "2026-12-19T08:08:38Z"
+                           },
+                           {
+                               "id":  "act_e9cb09ca9619",
+                               "workspaceId":  "ws_d8db842f059e",
+                               "entityType":  "clients",
+                               "entityId":  "cli_326bb053e29c",
+                               "action":  "created",
+                               "details":  "Created clients item",
+                               "actor":  "QA Founder",
+                               "createdAt":  "2026-12-19T08:08:38Z"
+                           },
+                           {
+                               "id":  "act_62e1fab34f5a",
+                               "workspaceId":  "ws_d8db842f059e",
+                               "entityType":  "emails",
+                               "entityId":  "ema_926e6f29f5e7",
+                               "action":  "created",
+                               "details":  "Created emails item",
+                               "actor":  "QA Founder",
+                               "createdAt":  "2026-12-19T08:08:38Z"
+                           },
+                           {
+                               "id":  "act_ca70f1a43be6",
+                               "workspaceId":  "ws_d8db842f059e",
+                               "entityType":  "incomingLead",
+                               "entityId":  "inl_50d437abdecd",
+                               "action":  "created",
+                               "details":  "Inbound website inquiry received",
+                               "actor":  "Website Form",
+                               "createdAt":  "2026-12-19T08:08:37Z"
+                           },
+                           {
+                               "id":  "act_7957e716f707",
+                               "workspaceId":  "ws_9b2f9a533439",
+                               "entityType":  "workspace",
+                               "entityId":  "ws_9b2f9a533439",
+                               "action":  "onboarded",
+                               "details":  "Business profile confirmed \u0026 workspace activated",
+                               "actor":  "ysk",
+                               "createdAt":  "2026-12-17T17:26:44Z"
+                           },
+                           {
+                               "id":  "act_fe4e589b7ae4",
+                               "workspaceId":  "ws_9b2f9a533439",
+                               "entityType":  "workspace",
+                               "entityId":  "ws_9b2f9a533439",
+                               "action":  "onboarded",
+                               "details":  "Business profile confirmed \u0026 workspace activated",
+                               "actor":  "ysk",
+                               "createdAt":  "2026-12-17T17:26:42Z"
+                           },
+                           {
+                               "id":  "act_f4e3951c49db",
+                               "workspaceId":  "ws_9b2f9a533439",
+                               "entityType":  "workspace",
+                               "entityId":  "ws_9b2f9a533439",
+                               "action":  "onboarded",
+                               "details":  "Business profile confirmed \u0026 workspace activated",
+                               "actor":  "ysk",
+                               "createdAt":  "2026-12-17T17:26:41Z"
+                           },
+                           {
+                               "id":  "act_12c9244c5718",
+                               "workspaceId":  "ws_9b2f9a533439",
+                               "entityType":  "workspace",
+                               "entityId":  "ws_9b2f9a533439",
+                               "action":  "onboarded",
+                               "details":  "Business profile confirmed \u0026 workspace activated",
+                               "actor":  "ysk",
+                               "createdAt":  "2026-12-17T17:26:14Z"
+                           },
+                           {
+                               "id":  "act_b9c43fcbdc95",
+                               "workspaceId":  "ws_9b2f9a533439",
+                               "entityType":  "workspace",
+                               "entityId":  "ws_9b2f9a533439",
+                               "action":  "onboarded",
+                               "details":  "Business profile confirmed \u0026 workspace activated",
+                               "actor":  "ysk",
+                               "createdAt":  "2026-12-17T17:25:05Z"
+                           }
+                       ],
+    "followups":  [
+                      {
+                          "id":  "fol_50089b44f9f9",
+                          "workspaceId":  "ws_bb639d0d4cf8",
+                          "createdAt":  "2026-12-19T08:15:31Z",
+                          "updatedAt":  "2026-12-19T08:15:31Z",
+                          "leadName":  "QA Lead",
+                          "nextDate":  "2026-12-25",
+                          "stage":  "Contacted"
+                      },
+                      {
+                          "id":  "fol_0d08a43241da",
+                          "workspaceId":  "ws_04ea4f6a8377",
+                          "createdAt":  "2026-12-19T08:12:35Z",
+                          "updatedAt":  "2026-12-19T08:12:35Z",
+                          "leadName":  "QA Lead",
+                          "nextDate":  "2026-12-25",
+                          "stage":  "Contacted"
+                      },
+                      {
+                          "id":  "fol_1b4802eb70e5",
+                          "workspaceId":  "ws_df90d295f72e",
+                          "createdAt":  "2026-12-19T08:11:14Z",
+                          "updatedAt":  "2026-12-19T08:11:14Z",
+                          "leadName":  "QA Lead",
+                          "nextDate":  "2026-12-25",
+                          "stage":  "Contacted"
+                      },
+                      {
+                          "id":  "fol_226667a74f91",
+                          "workspaceId":  "ws_a1acc4318840",
+                          "createdAt":  "2026-12-19T08:09:25Z",
+                          "updatedAt":  "2026-12-19T08:09:25Z",
+                          "leadName":  "QA Lead",
+                          "nextDate":  "2026-12-25",
+                          "stage":  "Contacted"
+                      },
+                      {
+                          "id":  "fol_3453dc1a8208",
+                          "workspaceId":  "ws_d8db842f059e",
+                          "createdAt":  "2026-12-19T08:08:38Z",
+                          "updatedAt":  "2026-12-19T08:08:38Z",
+                          "leadName":  "QA Lead",
+                          "nextDate":  "2026-12-25",
+                          "stage":  "Contacted"
+                      }
+                  ],
+    "notifications":  [
+                          {
+                              "id":  "ntf_b3f4bd154a28",
+                              "workspaceId":  "ws_bb639d0d4cf8",
+                              "type":  "payment",
+                              "title":  "Finance Entry Recorded",
+                              "message":  "Income:  (2500)",
+                              "entityType":  "payment",
+                              "entityId":  "pay_df961a1313ff",
+                              "read":  false,
+                              "createdAt":  "2026-12-19T08:15:31Z"
+                          },
+                          {
+                              "id":  "ntf_b80f6186fb20",
+                              "workspaceId":  "ws_bb639d0d4cf8",
+                              "type":  "meeting",
+                              "title":  "Meeting Booked",
+                              "message":  "Meeting with QA Discovery Call scheduled for 2026-12-26.",
+                              "entityType":  "meeting",
+                              "entityId":  "mee_6398896458ba",
+                              "read":  false,
+                              "createdAt":  "2026-12-19T08:15:31Z"
+                          },
+                          {
+                              "id":  "ntf_454344bb4f94",
+                              "workspaceId":  "ws_bb639d0d4cf8",
+                              "type":  "followup",
+                              "title":  "Follow-up Scheduled",
+                              "message":  "Next follow-up scheduled for QA Lead on 2026-12-25.",
+                              "entityType":  "followup",
+                              "entityId":  "fol_50089b44f9f9",
+                              "read":  false,
+                              "createdAt":  "2026-12-19T08:15:31Z"
+                          },
+                          {
+                              "id":  "ntf_e4301bd83cd5",
+                              "workspaceId":  "ws_bb639d0d4cf8",
+                              "type":  "inquiry",
+                              "title":  "New Website Inquiry",
+                              "message":  "QA Lead (QA Lead Corp) submitted an inquiry.",
+                              "entityType":  "incomingLead",
+                              "entityId":  "inl_e7aeabd149f1",
+                              "read":  false,
+                              "createdAt":  "2026-12-19T08:15:30Z"
+                          },
+                          {
+                              "id":  "ntf_49ef04849576",
+                              "workspaceId":  "ws_04ea4f6a8377",
+                              "type":  "payment",
+                              "title":  "Finance Entry Recorded",
+                              "message":  "Income:  (2500)",
+                              "entityType":  "payment",
+                              "entityId":  "pay_5d2686186462",
+                              "read":  false,
+                              "createdAt":  "2026-12-19T08:12:35Z"
+                          },
+                          {
+                              "id":  "ntf_5b358b734711",
+                              "workspaceId":  "ws_04ea4f6a8377",
+                              "type":  "meeting",
+                              "title":  "Meeting Booked",
+                              "message":  "Meeting with QA Discovery Call scheduled for 2026-12-26.",
+                              "entityType":  "meeting",
+                              "entityId":  "mee_1e393a5d27ba",
+                              "read":  false,
+                              "createdAt":  "2026-12-19T08:12:35Z"
+                          },
+                          {
+                              "id":  "ntf_859214bfb9c3",
+                              "workspaceId":  "ws_04ea4f6a8377",
+                              "type":  "followup",
+                              "title":  "Follow-up Scheduled",
+                              "message":  "Next follow-up scheduled for QA Lead on 2026-12-25.",
+                              "entityType":  "followup",
+                              "entityId":  "fol_0d08a43241da",
+                              "read":  false,
+                              "createdAt":  "2026-12-19T08:12:35Z"
+                          },
+                          {
+                              "id":  "ntf_e20d2a244289",
+                              "workspaceId":  "ws_04ea4f6a8377",
+                              "type":  "inquiry",
+                              "title":  "New Website Inquiry",
+                              "message":  "QA Lead (QA Lead Corp) submitted an inquiry.",
+                              "entityType":  "incomingLead",
+                              "entityId":  "inl_c3fe93d4b9cb",
+                              "read":  false,
+                              "createdAt":  "2026-12-19T08:12:34Z"
+                          },
+                          {
+                              "id":  "ntf_e03ec6dae01c",
+                              "workspaceId":  "ws_df90d295f72e",
+                              "type":  "payment",
+                              "title":  "Finance Entry Recorded",
+                              "message":  "Income:  (2500)",
+                              "entityType":  "payment",
+                              "entityId":  "pay_5c520b6b6223",
+                              "read":  false,
+                              "createdAt":  "2026-12-19T08:11:14Z"
+                          },
+                          {
+                              "id":  "ntf_7b75db32ab95",
+                              "workspaceId":  "ws_df90d295f72e",
+                              "type":  "meeting",
+                              "title":  "Meeting Booked",
+                              "message":  "Meeting with QA Discovery Call scheduled for 2026-12-26.",
+                              "entityType":  "meeting",
+                              "entityId":  "mee_243f84891b84",
+                              "read":  false,
+                              "createdAt":  "2026-12-19T08:11:14Z"
+                          },
+                          {
+                              "id":  "ntf_8f5e32bb5bcc",
+                              "workspaceId":  "ws_df90d295f72e",
+                              "type":  "followup",
+                              "title":  "Follow-up Scheduled",
+                              "message":  "Next follow-up scheduled for QA Lead on 2026-12-25.",
+                              "entityType":  "followup",
+                              "entityId":  "fol_1b4802eb70e5",
+                              "read":  false,
+                              "createdAt":  "2026-12-19T08:11:14Z"
+                          },
+                          {
+                              "id":  "ntf_ef16af64d393",
+                              "workspaceId":  "ws_df90d295f72e",
+                              "type":  "inquiry",
+                              "title":  "New Website Inquiry",
+                              "message":  "QA Lead (QA Lead Corp) submitted an inquiry.",
+                              "entityType":  "incomingLead",
+                              "entityId":  "inl_d582e312ad7f",
+                              "read":  false,
+                              "createdAt":  "2026-12-19T08:11:13Z"
+                          },
+                          {
+                              "id":  "ntf_72ea006c2125",
+                              "workspaceId":  "ws_a1acc4318840",
+                              "type":  "payment",
+                              "title":  "Finance Entry Recorded",
+                              "message":  "Income:  (2500)",
+                              "entityType":  "payment",
+                              "entityId":  "pay_0587830ffbe8",
+                              "read":  false,
+                              "createdAt":  "2026-12-19T08:09:26Z"
+                          },
+                          {
+                              "id":  "ntf_841fccb7d4a9",
+                              "workspaceId":  "ws_a1acc4318840",
+                              "type":  "meeting",
+                              "title":  "Meeting Booked",
+                              "message":  "Meeting with QA Discovery Call scheduled for 2026-12-26.",
+                              "entityType":  "meeting",
+                              "entityId":  "mee_b732cebb81ea",
+                              "read":  false,
+                              "createdAt":  "2026-12-19T08:09:25Z"
+                          },
+                          {
+                              "id":  "ntf_44d497d4ba66",
+                              "workspaceId":  "ws_a1acc4318840",
+                              "type":  "followup",
+                              "title":  "Follow-up Scheduled",
+                              "message":  "Next follow-up scheduled for QA Lead on 2026-12-25.",
+                              "entityType":  "followup",
+                              "entityId":  "fol_226667a74f91",
+                              "read":  false,
+                              "createdAt":  "2026-12-19T08:09:25Z"
+                          },
+                          {
+                              "id":  "ntf_2858c5f0613d",
+                              "workspaceId":  "ws_a1acc4318840",
+                              "type":  "inquiry",
+                              "title":  "New Website Inquiry",
+                              "message":  "QA Lead (QA Lead Corp) submitted an inquiry.",
+                              "entityType":  "incomingLead",
+                              "entityId":  "inl_c60d151af244",
+                              "read":  false,
+                              "createdAt":  "2026-12-19T08:09:24Z"
+                          },
+                          {
+                              "id":  "ntf_5919bc16e0ca",
+                              "workspaceId":  "ws_d8db842f059e",
+                              "type":  "payment",
+                              "title":  "Finance Entry Recorded",
+                              "message":  "Income:  (2500)",
+                              "entityType":  "payment",
+                              "entityId":  "pay_6784fbafc794",
+                              "read":  false,
+                              "createdAt":  "2026-12-19T08:08:38Z"
+                          },
+                          {
+                              "id":  "ntf_14c8ba6f6305",
+                              "workspaceId":  "ws_d8db842f059e",
+                              "type":  "meeting",
+                              "title":  "Meeting Booked",
+                              "message":  "Meeting with QA Discovery Call scheduled for 2026-12-26.",
+                              "entityType":  "meeting",
+                              "entityId":  "mee_d0d23f3020e0",
+                              "read":  false,
+                              "createdAt":  "2026-12-19T08:08:38Z"
+                          },
+                          {
+                              "id":  "ntf_9673b218cd67",
+                              "workspaceId":  "ws_d8db842f059e",
+                              "type":  "followup",
+                              "title":  "Follow-up Scheduled",
+                              "message":  "Next follow-up scheduled for QA Lead on 2026-12-25.",
+                              "entityType":  "followup",
+                              "entityId":  "fol_3453dc1a8208",
+                              "read":  false,
+                              "createdAt":  "2026-12-19T08:08:38Z"
+                          },
+                          {
+                              "id":  "ntf_5f5950188e0f",
+                              "workspaceId":  "ws_d8db842f059e",
+                              "type":  "inquiry",
+                              "title":  "New Website Inquiry",
+                              "message":  "QA Lead (QA Lead Corp) submitted an inquiry.",
+                              "entityType":  "incomingLead",
+                              "entityId":  "inl_50d437abdecd",
+                              "read":  false,
+                              "createdAt":  "2026-12-19T08:08:37Z"
+                          }
+                      ],
+    "meetings":  [
+                     {
+                         "id":  "mee_6398896458ba",
+                         "workspaceId":  "ws_bb639d0d4cf8",
+                         "createdAt":  "2026-12-19T08:15:31Z",
+                         "updatedAt":  "2026-12-19T08:15:31Z",
+                         "date":  "2026-12-26",
+                         "title":  "QA Discovery Call",
+                         "status":  "Scheduled"
+                     },
+                     {
+                         "id":  "mee_1e393a5d27ba",
+                         "workspaceId":  "ws_04ea4f6a8377",
+                         "createdAt":  "2026-12-19T08:12:35Z",
+                         "updatedAt":  "2026-12-19T08:12:35Z",
+                         "date":  "2026-12-26",
+                         "title":  "QA Discovery Call",
+                         "status":  "Scheduled"
+                     },
+                     {
+                         "id":  "mee_243f84891b84",
+                         "workspaceId":  "ws_df90d295f72e",
+                         "createdAt":  "2026-12-19T08:11:14Z",
+                         "updatedAt":  "2026-12-19T08:11:14Z",
+                         "date":  "2026-12-26",
+                         "title":  "QA Discovery Call",
+                         "status":  "Scheduled"
+                     },
+                     {
+                         "id":  "mee_b732cebb81ea",
+                         "workspaceId":  "ws_a1acc4318840",
+                         "createdAt":  "2026-12-19T08:09:25Z",
+                         "updatedAt":  "2026-12-19T08:09:25Z",
+                         "date":  "2026-12-26",
+                         "title":  "QA Discovery Call",
+                         "status":  "Scheduled"
+                     },
+                     {
+                         "id":  "mee_d0d23f3020e0",
+                         "workspaceId":  "ws_d8db842f059e",
+                         "createdAt":  "2026-12-19T08:08:38Z",
+                         "updatedAt":  "2026-12-19T08:08:38Z",
+                         "date":  "2026-12-26",
+                         "title":  "QA Discovery Call",
+                         "status":  "Scheduled"
+                     }
+                 ],
+    "deals":  [
+                  {
+                      "id":  "dea_bffcc8ad9a17",
+                      "workspaceId":  "ws_bb639d0d4cf8",
+                      "createdAt":  "2026-12-19T08:15:31Z",
+                      "updatedAt":  "2026-12-19T08:15:31Z",
+                      "clientName":  "QA Client Co",
+                      "title":  "QA Deal",
+                      "stage":  "Proposal",
+                      "value":  5000
+                  },
+                  {
+                      "id":  "dea_14961e6d834f",
+                      "workspaceId":  "ws_04ea4f6a8377",
+                      "createdAt":  "2026-12-19T08:12:35Z",
+                      "updatedAt":  "2026-12-19T08:12:35Z",
+                      "clientName":  "QA Client Co",
+                      "title":  "QA Deal",
+                      "stage":  "Proposal",
+                      "value":  5000
+                  },
+                  {
+                      "id":  "dea_5ae7cdd324c8",
+                      "workspaceId":  "ws_df90d295f72e",
+                      "createdAt":  "2026-12-19T08:11:14Z",
+                      "updatedAt":  "2026-12-19T08:11:14Z",
+                      "clientName":  "QA Client Co",
+                      "title":  "QA Deal",
+                      "stage":  "Proposal",
+                      "value":  5000
+                  },
+                  {
+                      "id":  "dea_ecc1dc0cb452",
+                      "workspaceId":  "ws_a1acc4318840",
+                      "createdAt":  "2026-12-19T08:09:25Z",
+                      "updatedAt":  "2026-12-19T08:09:25Z",
+                      "clientName":  "QA Client Co",
+                      "title":  "QA Deal",
+                      "stage":  "Proposal",
+                      "value":  5000
+                  },
+                  {
+                      "id":  "dea_f950b24437d0",
+                      "workspaceId":  "ws_d8db842f059e",
+                      "createdAt":  "2026-12-19T08:08:38Z",
+                      "updatedAt":  "2026-12-19T08:08:38Z",
+                      "clientName":  "QA Client Co",
+                      "title":  "QA Deal",
+                      "stage":  "Proposal",
+                      "value":  5000
+                  }
+              ],
+    "payments":  [
+                     {
+                         "id":  "pay_df961a1313ff",
+                         "workspaceId":  "ws_bb639d0d4cf8",
+                         "createdAt":  "2026-12-19T08:15:31Z",
+                         "updatedAt":  "2026-12-19T08:15:31Z",
+                         "amount":  2500,
+                         "title":  "QA Retainer",
+                         "type":  "Income"
+                     },
+                     {
+                         "id":  "pay_5d2686186462",
+                         "workspaceId":  "ws_04ea4f6a8377",
+                         "createdAt":  "2026-12-19T08:12:35Z",
+                         "updatedAt":  "2026-12-19T08:12:35Z",
+                         "amount":  2500,
+                         "title":  "QA Retainer",
+                         "type":  "Income"
+                     },
+                     {
+                         "id":  "pay_5c520b6b6223",
+                         "workspaceId":  "ws_df90d295f72e",
+                         "createdAt":  "2026-12-19T08:11:14Z",
+                         "updatedAt":  "2026-12-19T08:11:14Z",
+                         "amount":  2500,
+                         "title":  "QA Retainer",
+                         "type":  "Income"
+                     },
+                     {
+                         "id":  "pay_0587830ffbe8",
+                         "workspaceId":  "ws_a1acc4318840",
+                         "createdAt":  "2026-12-19T08:09:26Z",
+                         "updatedAt":  "2026-12-19T08:09:26Z",
+                         "amount":  2500,
+                         "title":  "QA Retainer",
+                         "type":  "Income"
+                     },
+                     {
+                         "id":  "pay_6784fbafc794",
+                         "workspaceId":  "ws_d8db842f059e",
+                         "createdAt":  "2026-12-19T08:08:38Z",
+                         "updatedAt":  "2026-12-19T08:08:38Z",
+                         "amount":  2500,
+                         "title":  "QA Retainer",
+                         "type":  "Income"
+                     }
+                 ],
+    "emails":  [
+                   {
+                       "id":  "ema_047aadcbad72",
+                       "workspaceId":  "ws_bb639d0d4cf8",
+                       "createdAt":  "2026-12-19T08:15:30Z",
+                       "updatedAt":  "2026-12-19T08:15:30Z",
+                       "subject":  "QA Test",
+                       "to":  "lead@example.com",
+                       "body":  "Hello from QA"
+                   },
+                   {
+                       "id":  "ema_73148bac8638",
+                       "workspaceId":  "ws_04ea4f6a8377",
+                       "createdAt":  "2026-12-19T08:12:34Z",
+                       "updatedAt":  "2026-12-19T08:12:34Z",
+                       "subject":  "QA Test",
+                       "to":  "lead@example.com",
+                       "body":  "Hello from QA"
+                   },
+                   {
+                       "id":  "ema_5700efc90c65",
+                       "workspaceId":  "ws_df90d295f72e",
+                       "createdAt":  "2026-12-19T08:11:13Z",
+                       "updatedAt":  "2026-12-19T08:11:13Z",
+                       "subject":  "QA Test",
+                       "to":  "lead@example.com",
+                       "body":  "Hello from QA"
+                   },
+                   {
+                       "id":  "ema_b4e3f452bd87",
+                       "workspaceId":  "ws_a1acc4318840",
+                       "createdAt":  "2026-12-19T08:09:24Z",
+                       "updatedAt":  "2026-12-19T08:09:24Z",
+                       "subject":  "QA Test",
+                       "to":  "lead@example.com",
+                       "body":  "Hello from QA"
+                   },
+                   {
+                       "id":  "ema_926e6f29f5e7",
+                       "workspaceId":  "ws_d8db842f059e",
+                       "createdAt":  "2026-12-19T08:08:38Z",
+                       "updatedAt":  "2026-12-19T08:08:38Z",
+                       "subject":  "QA Test",
+                       "to":  "lead@example.com",
+                       "body":  "Hello from QA"
+                   }
+               ],
+    "actions":  [
+
+                ],
+    "apiUsage":  [
+                     {
+                         "id":  "use_e0bbd3fb461d",
+                         "workspaceId":  "ws_bb639d0d4cf8",
+                         "provider":  "osm_overpass",
+                         "detail":  "restaurant in Kota, Rajasthan",
+                         "date":  "2026-12-19",
+                         "createdAt":  "2026-12-19T08:15:30Z"
+                     }
+                 ],
+    "integrationTests":  {
+                             "database":  {
+                                              "ok":  true,
+                                              "testedAt":  "2026-12-19T08:15:10Z",
+                                              "lastSuccessAt":  "2026-12-19T08:15:10Z",
+                                              "error":  "",
+                                              "detail":  "Read/write verified on data/founderops.db.json (2 prospects, 4 clients)."
+                                          },
+                             "websiteInquiryForm":  {
+                                                        "ok":  true,
+                                                        "testedAt":  "2026-12-19T08:15:10Z",
+                                                        "lastSuccessAt":  "2026-12-19T08:15:10Z",
+                                                        "error":  "",
+                                                        "detail":  "Public endpoint /api/public/inquiry is live and accepting validated JSON."
+                                                    },
+                             "businessDataApi":  {
+                                                     "ok":  true,
+                                                     "testedAt":  "2026-12-19T08:15:11Z",
+                                                     "lastSuccessAt":  "2026-12-19T08:15:11Z",
+                                                     "error":  "",
+                                                     "detail":  "OpenStreetMap Nominatim live \u0026 reachable (geocoded test query)."
+                                                 },
+                             "aiApi":  {
+                                           "ok":  false,
+                                           "testedAt":  "2026-12-19T08:15:13Z",
+                                           "lastSuccessAt":  "",
+                                           "error":  "Gemini API error: The remote server returned an error: (400) Bad Request.",
+                                           "detail":  ""
+                                       },
+                             "googleMaps":  {
+                                                "ok":  false,
+                                                "testedAt":  "2026-12-19T08:15:14Z",
+                                                "lastSuccessAt":  "",
+                                                "error":  "GOOGLE_MAPS_API_KEY is not set in .env.",
+                                                "detail":  ""
+                                            },
+                             "emailProvider":  {
+                                                   "ok":  false,
+                                                   "testedAt":  "2026-12-19T08:15:14Z",
+                                                   "lastSuccessAt":  "",
+                                                   "error":  "SMTP_HOST / SMTP_URL is not configured in .env (draft \u0026 copy mode active).",
+                                                   "detail":  ""
+                                               },
+                             "googleSheets":  {
+                                                  "ok":  false,
+                                                  "testedAt":  "2026-12-19T08:15:14Z",
+                                                  "lastSuccessAt":  "",
+                                                  "error":  "GOOGLE_CLIENT_ID not set; user OAuth authorization required in Google Sheets modal.",
+                                                  "detail":  ""
+                                              }
+                         },
+    "metrics":  {
+                    "leadsGenerated":  "",
+                    "followupsDone":  "",
+                    "conversionRate":  "",
+                    "weeklyRevenue":  "",
+                    "openTasks":  "",
+                    "activeBlockers":  "",
+                    "summary":  ""
+                }
+}

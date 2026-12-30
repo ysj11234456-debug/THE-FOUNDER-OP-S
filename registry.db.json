@@ -1,0 +1,334 @@
+﻿{
+    "users":  [
+                  {
+                      "id":  "usr_6ff22cdb59d3",
+                      "name":  "ysk",
+                      "email":  "yashoda.kashyap.it@gmail.com",
+                      "role":  "founder",
+                      "salt":  "10a97c361d28bc8ba173a647fd6620eb",
+                      "passwordHash":  "1b1ddb197d4b64577accecab5f36bd9294a5d708202136dcb31f6d572f465771",
+                      "sessionVersion":  1,
+                      "createdAt":  "2026-12-17T17:24:21Z"
+                  }
+              ],
+    "workspaces":  [
+                       {
+                           "id":  "ws_bb639d0d4cf8",
+                           "ownerId":  "usr_c24af74849b5",
+                           "name":  "QA Founder\u0027s Business OS",
+                           "isDemo":  false,
+                           "onboarded":  false,
+                           "pipelineStages":  [
+                                                  "New",
+                                                  "Researched",
+                                                  "Qualified",
+                                                  "Contacted",
+                                                  "Interested",
+                                                  "Meeting",
+                                                  "Proposal",
+                                                  "Won",
+                                                  "Lost"
+                                              ],
+                           "businessProfile":  {
+                                                   "businessName":  "QA Founder\u0027s Business OS",
+                                                   "website":  "",
+                                                   "businessType":  "",
+                                                   "description":  "",
+                                                   "services":  "",
+                                                   "targetCustomerType":  "",
+                                                   "targetIndustry":  "",
+                                                   "targetLocations":  "",
+                                                   "idealCustomerProfile":  "",
+                                                   "goals":  "",
+                                                   "recommendedCategories":  [
+
+                                                                             ]
+                                               },
+                           "createdAt":  "2026-12-19T08:15:09Z",
+                           "updatedAt":  "2026-12-19T08:15:09Z",
+                           "tenant_id":  "ws_bb639d0d4cf8"
+                       },
+                       {
+                           "id":  "ws_04ea4f6a8377",
+                           "ownerId":  "usr_f212b2658645",
+                           "name":  "QA Founder\u0027s Business OS",
+                           "isDemo":  false,
+                           "onboarded":  false,
+                           "pipelineStages":  [
+                                                  "New",
+                                                  "Researched",
+                                                  "Qualified",
+                                                  "Contacted",
+                                                  "Interested",
+                                                  "Meeting",
+                                                  "Proposal",
+                                                  "Won",
+                                                  "Lost"
+                                              ],
+                           "businessProfile":  {
+                                                   "businessName":  "QA Founder\u0027s Business OS",
+                                                   "website":  "",
+                                                   "businessType":  "",
+                                                   "description":  "",
+                                                   "services":  "",
+                                                   "targetCustomerType":  "",
+                                                   "targetIndustry":  "",
+                                                   "targetLocations":  "",
+                                                   "idealCustomerProfile":  "",
+                                                   "goals":  "",
+                                                   "recommendedCategories":  [
+
+                                                                             ]
+                                               },
+                           "createdAt":  "2026-12-19T08:12:16Z",
+                           "updatedAt":  "2026-12-19T08:12:16Z",
+                           "tenant_id":  "ws_04ea4f6a8377"
+                       },
+                       {
+                           "id":  "ws_df90d295f72e",
+                           "ownerId":  "usr_db58bf32ffe4",
+                           "name":  "QA Founder\u0027s Business OS",
+                           "isDemo":  false,
+                           "onboarded":  false,
+                           "pipelineStages":  [
+                                                  "New",
+                                                  "Researched",
+                                                  "Qualified",
+                                                  "Contacted",
+                                                  "Interested",
+                                                  "Meeting",
+                                                  "Proposal",
+                                                  "Won",
+                                                  "Lost"
+                                              ],
+                           "businessProfile":  {
+                                                   "businessName":  "QA Founder\u0027s Business OS",
+                                                   "website":  "",
+                                                   "businessType":  "",
+                                                   "description":  "",
+                                                   "services":  "",
+                                                   "targetCustomerType":  "",
+                                                   "targetIndustry":  "",
+                                                   "targetLocations":  "",
+                                                   "idealCustomerProfile":  "",
+                                                   "goals":  "",
+                                                   "recommendedCategories":  [
+
+                                                                             ]
+                                               },
+                           "createdAt":  "2026-12-19T08:11:00Z",
+                           "updatedAt":  "2026-12-19T08:11:00Z",
+                           "tenant_id":  "ws_df90d295f72e"
+                       },
+                       {
+                           "id":  "ws_a1acc4318840",
+                           "ownerId":  "usr_483b256f6eec",
+                           "name":  "QA Founder\u0027s Business OS",
+                           "isDemo":  false,
+                           "onboarded":  false,
+                           "pipelineStages":  [
+                                                  "New",
+                                                  "Researched",
+                                                  "Qualified",
+                                                  "Contacted",
+                                                  "Interested",
+                                                  "Meeting",
+                                                  "Proposal",
+                                                  "Won",
+                                                  "Lost"
+                                              ],
+                           "businessProfile":  {
+                                                   "businessName":  "QA Founder\u0027s Business OS",
+                                                   "website":  "",
+                                                   "businessType":  "",
+                                                   "description":  "",
+                                                   "services":  "",
+                                                   "targetCustomerType":  "",
+                                                   "targetIndustry":  "",
+                                                   "targetLocations":  "",
+                                                   "idealCustomerProfile":  "",
+                                                   "goals":  "",
+                                                   "recommendedCategories":  [
+
+                                                                             ]
+                                               },
+                           "createdAt":  "2026-12-19T08:09:20Z",
+                           "updatedAt":  "2026-12-19T08:09:20Z",
+                           "tenant_id":  "ws_a1acc4318840"
+                       },
+                       {
+                           "id":  "ws_d8db842f059e",
+                           "ownerId":  "usr_4c5145257712",
+                           "name":  "QA Founder\u0027s Business OS",
+                           "isDemo":  false,
+                           "onboarded":  false,
+                           "pipelineStages":  [
+                                                  "New",
+                                                  "Researched",
+                                                  "Qualified",
+                                                  "Contacted",
+                                                  "Interested",
+                                                  "Meeting",
+                                                  "Proposal",
+                                                  "Won",
+                                                  "Lost"
+                                              ],
+                           "businessProfile":  {
+                                                   "businessName":  "QA Founder\u0027s Business OS",
+                                                   "website":  "",
+                                                   "businessType":  "",
+                                                   "description":  "",
+                                                   "services":  "",
+                                                   "targetCustomerType":  "",
+                                                   "targetIndustry":  "",
+                                                   "targetLocations":  "",
+                                                   "idealCustomerProfile":  "",
+                                                   "goals":  "",
+                                                   "recommendedCategories":  [
+
+                                                                             ]
+                                               },
+                           "createdAt":  "2026-12-19T08:08:29Z",
+                           "updatedAt":  "2026-12-19T08:08:29Z",
+                           "tenant_id":  "ws_d8db842f059e"
+                       },
+                       {
+                           "id":  "ws_9b2f9a533439",
+                           "ownerId":  "usr_6ff22cdb59d3",
+                           "name":  "ChittorTech",
+                           "isDemo":  false,
+                           "onboarded":  true,
+                           "pipelineStages":  [
+                                                  "New",
+                                                  "Researched",
+                                                  "Qualified",
+                                                  "Contacted",
+                                                  "Interested",
+                                                  "Meeting",
+                                                  "Proposal",
+                                                  "Won",
+                                                  "Lost"
+                                              ],
+                           "businessProfile":  {
+                                                   "businessName":  "ChittorTech",
+                                                   "website":  "https://chittortech.in/",
+                                                   "businessType":  "IT Services",
+                                                   "description":  "ChittorTech is a premier IT services, mobile app and custom software development company based in Chittorgarh, Rajasthan, India, delivering high-performance Next.js web applications, enterprise cloud ERPs, and AI solutions to clients across India and globally including the United States.",
+                                                   "services":  "Artificial Intelligence \u0026 Generative AI, Custom LLM Solutions \u0026 Fine-Tuning, Retrieval-Augmented Generation (RAG) Systems, Autonomous AI Agents \u0026 Business Workflow Automation, OCR \u0026 Document AI Processing, Computer Vision \u0026 Predictive Analytics, Custom Software Development \u0026 SaaS Platform Engineering, Web Application Development (Next.js, React, Node.js), Mobile App Development (Flutter, React Native, iOS, Android), Enterprise ERP \u0026 Custom CRM Solutions, Accounting, Invoicing \u0026 GST Software, Inventory \u0026 Supply Chain Management, Cloud PMS \u0026 Hotel Management Software, Dharamshala Billing \u0026 Temple Trust Management ERP, E-Commerce Platform Development (Shopify, WooCommerce, Custom), Google Play Store Publishing \u0026 ASO Compliance, Search Engine Optimization (On-Page, Technical, Off-Page, Local), Digital Marketing \u0026 Social Media Management, Dedicated Development Pods \u0026 Engineering Teams, Top IT Companies in Rajasthan, India, Next-Gen Web \u0026 Mobile Apps Built for Scale, Autonomous AI Agents \u0026 Intelligent Customer Support, All-in-One Dharamshala \u0026 Pilgrimage Trust ERP, Automated B2B Google Maps Lead Generation Engine, Scalable Next.js 16 \u0026 Enterprise Cloud Infrastructure",
+                                                   "targetCustomerType":  "B2B Companies, Startups \u0026 SMBs",
+                                                   "targetIndustry":  "IT \u0026 Software, SaaS, E-commerce, Healthcare, Hospitality",
+                                                   "targetLocations":  "Chittorgarh, Chittorgarh, Rajasthan, IN | Chittorgarh | Bhilwara | Jaipur | Udaipur | Hanumangarh | Sikar | Churu | Banswara | Jhunjhunu | Sri Ganganagar | Dausa | Tonk | Ajmer | Alwar | Barmer | Bharatpur | Bundi | Jhalawar | Jodhpur | Nagaur | Pali | Pratapgarh | Rajsamand | Sawai Madhopur | Bikaner | Jaisalmer | Jalor | Dungarpur | Sirohi | Kota | Karauli | Dholpur | Shahpura | Nimbahera | Pune | Mumbai | Delhi | Bangalore | Hyderabad | Ahmedabad | Rajasthan | India | United States | United Kingdom | United Arab Emirates",
+                                                   "idealCustomerProfile":  "",
+                                                   "goals":  "",
+                                                   "recommendedCategories":  [
+                                                                                 "IT \u0026 Software",
+                                                                                 "SaaS",
+                                                                                 "E-commerce",
+                                                                                 "Healthcare",
+                                                                                 "Hospitality"
+                                                                             ]
+                                               },
+                           "createdAt":  "2026-12-17T17:24:21Z",
+                           "updatedAt":  "2026-12-17T17:26:44Z",
+                           "tenant_id":  "ws_9b2f9a533439"
+                       }
+                   ],
+    "sessions":  [
+                     {
+                         "id":  "ses_fd39acf173c8",
+                         "token":  "tok_954f43bd24cdde2475a6a2cf509af17081e1d0d97f8fddd3",
+                         "userId":  "usr_6ff22cdb59d3",
+                         "workspaceId":  "ws_9b2f9a533439",
+                         "name":  "ysk",
+                         "email":  "yashoda.kashyap.it@gmail.com",
+                         "role":  "founder",
+                         "sessionVersion":  1,
+                         "device":  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+                         "expiresAt":  1797754508960,
+                         "createdAt":  "2026-12-19T08:15:09Z",
+                         "tenant_id":  "ws_9b2f9a533439"
+                     },
+                     {
+                         "id":  "ses_920856917793",
+                         "token":  "tok_3bbafba52ac5a6b8967c9eb98f0e5e4fe538399294629a5f",
+                         "userId":  "usr_6ff22cdb59d3",
+                         "workspaceId":  "ws_9b2f9a533439",
+                         "name":  "ysk",
+                         "email":  "yashoda.kashyap.it@gmail.com",
+                         "role":  "founder",
+                         "sessionVersion":  1,
+                         "device":  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+                         "expiresAt":  1797614661583,
+                         "createdAt":  "2026-12-17T17:24:21Z",
+                         "tenant_id":  "ws_9b2f9a533439"
+                     }
+                 ],
+    "loginHistory":  [
+                         {
+                             "id":  "lgn_e1aa1328e6c3",
+                             "userId":  "usr_c24af74849b5",
+                             "email":  "qa_test_261032868@example.com",
+                             "role":  "founder",
+                             "device":  "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.10248",
+                             "event":  "Sign Up",
+                             "createdAt":  "2026-12-19T08:15:09Z"
+                         },
+                         {
+                             "id":  "lgn_9ba8d9b8558f",
+                             "userId":  "usr_6ff22cdb59d3",
+                             "email":  "yashoda.kashyap.it@gmail.com",
+                             "role":  "founder",
+                             "device":  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+                             "event":  "Sign In",
+                             "createdAt":  "2026-12-19T08:15:09Z"
+                         },
+                         {
+                             "id":  "lgn_b9975f3e23c8",
+                             "userId":  "usr_f212b2658645",
+                             "email":  "qa_test_235199745@example.com",
+                             "role":  "founder",
+                             "device":  "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.10248",
+                             "event":  "Sign Up",
+                             "createdAt":  "2026-12-19T08:12:16Z"
+                         },
+                         {
+                             "id":  "lgn_de58a73bcad4",
+                             "userId":  "usr_db58bf32ffe4",
+                             "email":  "qa_test_841794047@example.com",
+                             "role":  "founder",
+                             "device":  "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.10248",
+                             "event":  "Sign Up",
+                             "createdAt":  "2026-12-19T08:11:00Z"
+                         },
+                         {
+                             "id":  "lgn_d1c065216a7c",
+                             "userId":  "usr_483b256f6eec",
+                             "email":  "qa_test_1013343138@example.com",
+                             "role":  "founder",
+                             "device":  "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.10248",
+                             "event":  "Sign Up",
+                             "createdAt":  "2026-12-19T08:09:20Z"
+                         },
+                         {
+                             "id":  "lgn_206bf536a844",
+                             "userId":  "usr_4c5145257712",
+                             "email":  "qa_test_316990134@example.com",
+                             "role":  "founder",
+                             "device":  "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.10248",
+                             "event":  "Sign Up",
+                             "createdAt":  "2026-12-19T08:08:29Z"
+                         },
+                         {
+                             "id":  "lgn_241cec983d6a",
+                             "userId":  "usr_6ff22cdb59d3",
+                             "email":  "yashoda.kashyap.it@gmail.com",
+                             "role":  "founder",
+                             "device":  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+                             "event":  "Sign Up",
+                             "createdAt":  "2026-12-17T17:24:21Z"
+                         }
+                     ],
+    "resetTokens":  [
+
+                    ]
+}

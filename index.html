@@ -1,0 +1,3118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FounderOps Atelier — Executive Operations Command</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        :root {
+            --bg: #D8BFC1;
+            --bg2: #F7F3EF;
+            --bg3: #E8E6E2;
+            --bg4: #B8B9B4;
+            --blush: #E8C2C8;
+            --glass: rgba(247, 243, 239, 0.92);
+            --text: #29272B;
+            --text2: #777477;
+            --text3: #8D898C;
+            --gold: #29272B;
+            --gold2: #5E4A4E;
+            --gold-soft: #E8C2C8;
+            --gold-border: #D8CFCC;
+            --emerald: #2D6A4F;
+            --emerald-soft: rgba(45, 106, 79, 0.13);
+            --rose: #9E3B4E;
+            --rose-soft: rgba(158, 59, 78, 0.12);
+            --amber: #8C5828;
+            --amber-soft: rgba(140, 88, 40, 0.13);
+            --sapphire: #485B73;
+            --sapphire-soft: rgba(72, 91, 115, 0.12);
+            --border: #D8CFCC;
+            --radius: 18px;
+            --shadow: 0 14px 36px rgba(41, 39, 43, 0.08);
+        }
+
+        [data-theme="dark"] {
+            --bg: #07080c;
+            --bg2: #0d0f16;
+            --bg3: #141722;
+            --bg4: #1c2030;
+            --blush: #d4af37;
+            --glass: rgba(17, 20, 30, 0.82);
+            --text: #f5f2eb;
+            --text2: #a5a3b0;
+            --text3: #6c6b7a;
+            --gold: #d4af37;
+            --gold2: #f0d78c;
+            --gold-soft: rgba(212, 175, 55, 0.12);
+            --gold-border: rgba(212, 175, 55, 0.26);
+            --emerald: #34d399;
+            --emerald-soft: rgba(52, 211, 153, 0.12);
+            --rose: #fb7185;
+            --rose-soft: rgba(251, 113, 133, 0.12);
+            --amber: #fbbf24;
+            --amber-soft: rgba(251, 191, 36, 0.12);
+            --sapphire: #60a5fa;
+            --sapphire-soft: rgba(96, 165, 250, 0.12);
+            --border: rgba(255, 255, 255, 0.08);
+            --shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+        }
+
+        .theme-fab {
+            position: fixed; top: 18px; right: 22px; z-index: 160;
+            background: var(--bg2); border: 1px solid var(--border);
+            color: var(--text); padding: 8px 14px; border-radius: 99px;
+            font-size: 12.5px; font-weight: 600; font-family: inherit;
+            cursor: pointer; backdrop-filter: blur(12px);
+            display: inline-flex; align-items: center; gap: 6px;
+            box-shadow: var(--shadow);
+            transition: all 0.2s ease;
+        }
+        .theme-fab:hover { border-color: var(--text); transform: translateY(-1px); }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+            background:
+                radial-gradient(circle at 14% 12%, rgba(247, 243, 239, 0.45), transparent 42%),
+                radial-gradient(circle at 86% 84%, rgba(184, 185, 180, 0.35), transparent 44%),
+                var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+        }
+        [data-theme="dark"] body {
+            background:
+                radial-gradient(circle at 12% 10%, rgba(212, 175, 55, 0.09), transparent 36%),
+                radial-gradient(circle at 88% 85%, rgba(96, 165, 250, 0.06), transparent 40%),
+                var(--bg);
+        }
+
+        h1, h2, .serif {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            letter-spacing: -0.02em;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            width: 276px;
+            background: var(--bg2);
+            backdrop-filter: blur(20px);
+            border-right: 1px solid var(--border);
+            padding: 28px 18px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0; left: 0; bottom: 0;
+            z-index: 100;
+            box-shadow: 6px 0 30px rgba(41, 39, 43, 0.06);
+            transition: transform 0.28s ease;
+        }
+
+        .logo {
+            display: flex; align-items: center; gap: 14px;
+            padding: 0 6px 24px; border-bottom: 1px solid var(--border); margin-bottom: 22px;
+        }
+
+        .logo-monogram {
+            width: 42px; height: 42px; border-radius: 12px;
+            background: var(--gold);
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700;
+            color: var(--bg2); box-shadow: 0 6px 18px rgba(41, 39, 43, 0.16); flex-shrink: 0;
+        }
+
+        .logo-text h2 { font-size: 20px; font-weight: 700; color: var(--text); line-height: 1.1; }
+        .logo-text span { font-size: 10.5px; color: var(--text2); text-transform: uppercase; letter-spacing: 1.6px; font-weight: 600; display: block; margin-top: 3px; }
+
+        .sidebar nav { flex: 1; overflow-y: auto; }
+
+        .section-label {
+            font-size: 10px; text-transform: uppercase; letter-spacing: 1.8px;
+            color: var(--text3); padding: 16px 12px 7px; font-weight: 700;
+        }
+
+        .sidebar nav a {
+            display: flex; align-items: center; gap: 12px; padding: 10px 14px;
+            border-radius: 99px; color: var(--text2); text-decoration: none;
+            font-size: 13.5px; font-weight: 500; transition: all 0.2s ease;
+            margin-bottom: 4px; cursor: pointer; border: 1px solid transparent;
+        }
+
+        .sidebar nav a:hover { background: var(--bg3); color: var(--text); }
+        .sidebar nav a.active {
+            background: var(--blush);
+            border-color: var(--border); color: var(--text); font-weight: 700;
+            box-shadow: 0 4px 12px rgba(41, 39, 43, 0.06);
+        }
+        .sidebar nav a .nav-icon { font-size: 15px; width: 20px; text-align: center; }
+
+        .founder-card {
+            background: var(--bg3);
+            border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-top: 16px;
+        }
+        .fc-top { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+        .fc-avatar {
+            width: 44px; height: 44px; border-radius: 50%; object-fit: cover; object-position: top center;
+            border: 2px solid var(--blush); box-shadow: 0 4px 12px rgba(41, 39, 43, 0.12); flex-shrink: 0;
+        }
+        .fc-name { font-size: 13.5px; font-weight: 700; color: var(--text); }
+        .fc-role { font-size: 11px; color: var(--text2); }
+        .fc-status { font-size: 11px; color: var(--emerald); display: flex; align-items: center; gap: 6px; font-weight: 600; }
+        .fc-status::before { content: ''; width: 7px; height: 7px; background: var(--emerald); border-radius: 50%; }
+
+        /* ===== MAIN ===== */
+        .main { margin-left: 276px; flex: 1; padding: 36px 42px; max-width: 1480px; width: calc(100% - 276px); }
+        .page { display: none; animation: fadeIn 0.24s ease; }
+        .page.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+        .page-header {
+            display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap;
+            gap: 16px; margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid var(--border);
+        }
+        .page-header h1 { font-size: 36px; font-weight: 700; line-height: 1.08; color: var(--text); }
+        .page-header p { color: var(--text2); font-size: 14px; margin-top: 6px; }
+
+        /* ===== FOUNDER SHOWCASE ===== */
+        .founder-showcase {
+            display: grid; grid-template-columns: 300px 1fr; gap: 28px;
+            background: linear-gradient(135deg, var(--bg2) 0%, var(--blush) 140%);
+            border: 1px solid var(--border); border-radius: 22px; padding: 26px;
+            margin-bottom: 26px; box-shadow: var(--shadow); position: relative; overflow: hidden;
+        }
+        .founder-showcase::after {
+            content: ''; position: absolute; top: -80px; right: -80px; width: 240px; height: 240px;
+            background: radial-gradient(circle, rgba(232, 194, 200, 0.35), transparent 70%); pointer-events: none;
+        }
+        .portrait-frame {
+            position: relative; border-radius: 18px; overflow: hidden; border: 1px solid var(--border);
+            background: var(--bg3); aspect-ratio: 4 / 5; box-shadow: var(--shadow);
+        }
+        .portrait-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+        .portrait-overlay {
+            position: absolute; inset: auto 0 0 0; padding: 16px;
+            background: linear-gradient(to top, rgba(41, 39, 43, 0.78), transparent);
+            display: flex; justify-content: space-between; align-items: center; gap: 8px;
+        }
+        .portrait-tag { font-size: 11px; text-transform: uppercase; letter-spacing: 1.4px; color: #F7F3EF; font-weight: 700; }
+
+        .founder-story { display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+        .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: var(--text2); font-weight: 700; }
+        .founder-story h2 { font-size: 34px; font-weight: 700; line-height: 1.12; color: var(--text); }
+        .founder-story p { color: var(--text2); font-size: 14.5px; max-width: 680px; }
+        .founder-meta-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 2px; }
+        .founder-input-inline {
+            background: var(--bg2); border: 1px solid var(--border); color: var(--text);
+            padding: 9px 14px; border-radius: 99px; font-size: 13px; font-family: inherit; min-width: 220px;
+        }
+        .founder-input-inline.title-field { min-width: 260px; }
+        .founder-input-inline:focus { outline: none; border-color: var(--text); }
+
+        /* ===== METRIC CARDS ===== */
+        .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 26px; }
+        .metric-card {
+            background: var(--glass); backdrop-filter: blur(12px); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 20px 22px; transition: transform 0.2s, border-color 0.2s;
+        }
+        .metric-card:hover { transform: translateY(-3px); border-color: var(--gold-border); }
+        .mc-label { font-size: 10.5px; color: var(--text2); text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 10px; font-weight: 700; }
+        .mc-value { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 700; line-height: 1; color: var(--text); }
+        .mc-trend { font-size: 12px; margin-top: 10px; color: var(--text2); }
+        .mc-trend.up { color: var(--emerald); }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            padding: 9px 18px; border-radius: 99px; border: none; font-size: 13px; font-weight: 600;
+            cursor: pointer; transition: all 0.2s; font-family: inherit;
+            display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
+        }
+        .btn-gold { background: var(--gold); color: var(--bg2); box-shadow: 0 6px 18px rgba(41, 39, 43, 0.14); }
+        .btn-gold:hover { opacity: 0.9; transform: translateY(-1px); }
+        .btn-secondary { background: var(--bg3); color: var(--text); border: 1px solid var(--border); }
+        .btn-secondary:hover { background: var(--blush); border-color: var(--border); }
+        .btn-secondary.active { background: var(--gold); color: var(--bg2); border-color: var(--gold); }
+        .btn-edit { background: var(--sapphire-soft); color: var(--sapphire); padding: 6px 10px; font-size: 12px; border-radius: 99px; }
+        .btn-edit:hover { background: var(--sapphire); color: #F7F3EF; }
+        .btn-promote { background: var(--blush); color: var(--text); padding: 6px 10px; font-size: 12px; border-radius: 99px; border: 1px solid var(--border); }
+        .btn-promote:hover { background: var(--text); color: var(--bg2); }
+        .btn-danger { background: var(--rose-soft); color: var(--rose); padding: 6px 10px; font-size: 12px; border-radius: 99px; }
+        .btn-danger:hover { background: var(--rose); color: #F7F3EF; }
+
+        /* ===== FILTER BAR ===== */
+        .filter-bar {
+            display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+            padding: 14px 22px; border-bottom: 1px solid var(--border); background: var(--bg3);
+        }
+        .filter-input {
+            background: var(--bg2); border: 1px solid var(--border); color: var(--text);
+            padding: 9px 14px; border-radius: 99px; font-size: 13px; font-family: inherit; min-width: 230px; flex: 1;
+        }
+        .filter-select {
+            background: var(--bg2); border: 1px solid var(--border); color: var(--text);
+            padding: 9px 14px; border-radius: 99px; font-size: 13px; font-family: inherit; cursor: pointer;
+        }
+        .filter-input:focus, .filter-select:focus { outline: none; border-color: var(--text); }
+
+        /* ===== TABLES ===== */
+        .table-container {
+            background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius);
+            overflow: hidden; margin-bottom: 24px; box-shadow: var(--shadow);
+        }
+        .table-header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 18px 22px; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 12px;
+        }
+        .table-header h3 { font-size: 16px; font-weight: 700; color: var(--text); }
+        .th-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+        .table-scroll { overflow-x: auto; }
+
+        table { width: 100%; border-collapse: collapse; }
+        thead th {
+            background: var(--bg3); padding: 12px 14px; text-align: left;
+            font-size: 10.5px; text-transform: uppercase; letter-spacing: 1.1px;
+            color: var(--text); font-weight: 700; white-space: nowrap;
+        }
+        tbody td { padding: 12px 14px; border-bottom: 1px solid var(--border); font-size: 13px; vertical-align: middle; }
+        tbody tr:nth-child(even) { background: rgba(232, 230, 226, 0.38); }
+        tbody tr:hover { background: rgba(232, 194, 200, 0.25); }
+        tbody tr:last-child td { border-bottom: none; }
+
+        .editable {
+            background: transparent; border: 1px solid transparent; color: var(--text);
+            font-size: 13px; font-family: inherit; padding: 5px 8px; border-radius: 7px;
+            width: 100%; min-width: 90px; transition: border-color 0.15s, background 0.15s;
+        }
+        .editable:focus { outline: none; border-color: var(--gold); background: var(--bg); }
+        .tbv { color: var(--text3); font-style: italic; }
+
+        /* ===== BADGES ===== */
+        .badge { display: inline-block; padding: 4px 11px; border-radius: 20px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+        .badge-high { background: var(--rose-soft); color: var(--rose); }
+        .badge-medium { background: var(--amber-soft); color: var(--amber); }
+        .badge-low { background: var(--emerald-soft); color: var(--emerald); }
+
+        .badge-new { background: var(--sapphire-soft); color: var(--sapphire); }
+        .badge-contacted { background: var(--gold-soft); color: var(--gold2); }
+        .badge-interested { background: var(--amber-soft); color: var(--amber); }
+        .badge-proposal { background: rgba(192, 132, 252, 0.14); color: #c084fc; }
+        .badge-won { background: var(--emerald-soft); color: var(--emerald); }
+        .badge-lost { background: var(--rose-soft); color: var(--rose); }
+
+        .select-stage { border: none; font-family: inherit; cursor: pointer; outline: none; }
+        .select-stage option { background: var(--bg2); color: var(--text); }
+
+        /* ===== BOXES & ACTIONS ===== */
+        .summary-box { background: var(--glass); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 26px; margin-bottom: 24px; }
+        .summary-box h3 { font-size: 17px; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+        .summary-box p { font-size: 13.5px; color: var(--text2); }
+        .summary-box textarea {
+            width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+            padding: 14px; font-family: inherit; font-size: 13.5px; color: var(--text); resize: vertical; min-height: 95px;
+        }
+        .summary-box textarea:focus { outline: none; border-color: var(--gold); }
+
+        .actions-list { display: flex; flex-direction: column; gap: 10px; }
+        .action-item {
+            display: flex; align-items: center; gap: 14px; padding: 14px 18px;
+            background: var(--bg3); border: 1px solid var(--border); border-radius: 12px;
+            transition: border-color 0.2s; flex-wrap: wrap;
+        }
+        .action-item.is-done { border-color: rgba(52, 211, 153, 0.35); background: rgba(52, 211, 153, 0.05); }
+        .action-item.is-done .ai-text input { text-decoration: line-through; color: var(--text2); }
+
+        .ai-num {
+            width: 28px; height: 28px; border-radius: 50%;
+            background: var(--gold-soft); border: 1px solid var(--gold-border); color: var(--gold2);
+            display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; flex-shrink: 0;
+        }
+        .ai-text { flex: 1; min-width: 220px; }
+        .ai-owner { width: 130px; }
+
+        .status-toggle { display: inline-flex; background: var(--bg); border: 1px solid var(--border); border-radius: 9px; padding: 3px; gap: 3px; }
+        .status-btn {
+            padding: 6px 13px; border-radius: 6px; border: none; font-size: 12px; font-weight: 600;
+            cursor: pointer; background: transparent; color: var(--text2); font-family: inherit; transition: all 0.15s;
+        }
+        .status-btn.active-done { background: var(--emerald); color: #052e16; }
+        .status-btn.active-not { background: var(--rose-soft); color: var(--rose); }
+
+        /* ===== JOURNEY & REPORT ===== */
+        .journey-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 14px; }
+        .journey-step { background: var(--bg3); border: 1px solid var(--border); border-top: 3px solid var(--gold); border-radius: 12px; padding: 18px; }
+        .journey-step .js-stage { font-size: 10.5px; text-transform: uppercase; letter-spacing: 1.4px; color: var(--gold2); font-weight: 700; margin-bottom: 6px; }
+        .journey-step h4 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+        .journey-step p { font-size: 13px; color: var(--text2); line-height: 1.55; }
+        .journey-step .js-meta { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 11.5px; color: var(--emerald); font-weight: 600; }
+
+        .report-split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px; }
+        .report-col { background: var(--bg3); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+        .report-col h4 { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; display: flex; justify-content: space-between; }
+        .report-col.done-col h4 { color: var(--emerald); }
+        .report-col.pend-col h4 { color: var(--rose); }
+        .report-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+        .report-col li { font-size: 13px; color: var(--text2); padding: 8px 10px; background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; display: flex; justify-content: space-between; gap: 10px; }
+        .progress-track { width: 100%; height: 8px; background: var(--bg3); border-radius: 99px; overflow: hidden; margin: 10px 0 4px; border: 1px solid var(--border); }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, var(--blush), var(--text)); transition: width 0.3s ease; }
+
+        .diff-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+        .diff-card { background: var(--bg3); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+        .dc-tag { display: inline-block; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--text); background: var(--blush); padding: 3px 10px; border-radius: 20px; margin-bottom: 10px; }
+        .diff-card h4 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+        .dc-generic { font-size: 12.5px; color: var(--rose); margin-bottom: 6px; }
+        .dc-ours { font-size: 13px; color: var(--emerald); }
+
+        .tech-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+        .tech-pill { font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 99px; background: var(--blush); border: 1px solid var(--border); color: var(--text); }
+
+        .obs-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 26px; margin-bottom: 20px; box-shadow: var(--shadow); }
+        .obs-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+        .obs-num { width: 32px; height: 32px; border-radius: 50%; background: var(--text); color: var(--bg2); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; flex-shrink: 0; }
+        .obs-card h3 { font-size: 17.5px; font-weight: 700; }
+        .obs-section { margin-bottom: 14px; }
+        .obs-section-title { font-size: 11px; text-transform: uppercase; letter-spacing: 1.1px; font-weight: 700; margin-bottom: 5px; }
+        .obs-section-title.weak { color: var(--rose); }
+        .obs-section-title.why { color: var(--amber); }
+        .obs-section-title.fix { color: var(--emerald); }
+        .obs-text { font-size: 13.5px; color: var(--text2); }
+
+        .ba-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
+        .ba-box { padding: 16px 18px; border-radius: 12px; font-size: 13px; }
+        .ba-box.before { background: rgba(251, 113, 133, 0.06); border: 1px solid rgba(251, 113, 133, 0.2); }
+        .ba-box.after { background: rgba(52, 211, 153, 0.06); border: 1px solid rgba(52, 211, 153, 0.22); }
+        .ba-box h4 { font-size: 11.5px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+        .ba-box.before h4 { color: var(--rose); }
+        .ba-box.after h4 { color: var(--emerald); }
+        .ba-box ul { list-style: none; }
+        .ba-box ul li { padding: 3px 0; color: var(--text2); }
+        .ba-box.before ul li::before { content: '✗ '; color: var(--rose); font-weight: 700; }
+        .ba-box.after ul li::before { content: '✓ '; color: var(--emerald); font-weight: 700; }
+
+        .pipeline { display: flex; gap: 10px; margin-bottom: 24px; flex-wrap: wrap; }
+        .pipeline-stage { flex: 1; min-width: 110px; text-align: center; padding: 15px 10px; background: var(--glass); border: 1px solid var(--border); border-radius: 12px; }
+        .ps-count { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 700; }
+        .ps-label { font-size: 10.5px; color: var(--text2); margin-top: 3px; text-transform: uppercase; letter-spacing: 0.8px; font-weight: 700; }
+
+        .rules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+        .rule-card { background: var(--bg3); border-radius: 11px; padding: 16px; border-left: 3px solid var(--gold); }
+        .rule-card h4 { font-size: 13px; font-weight: 700; }
+        .rule-time { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 700; color: var(--gold2); margin: 4px 0; }
+        .rule-card p { font-size: 12px; color: var(--text2); }
+
+        /* ===== MODAL ===== */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; z-index: 200; padding: 16px; }
+        .modal-overlay.show { display: flex; }
+        .modal { background: var(--bg2); border: 1px solid var(--gold-border); border-radius: 16px; padding: 28px; width: 520px; max-width: 100%; max-height: 88vh; overflow-y: auto; box-shadow: var(--shadow); }
+        .modal h3 { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 700; margin-bottom: 18px; }
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; font-size: 11px; font-weight: 700; color: var(--gold2); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 5px; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 10px 12px; background: var(--bg); border: 1px solid var(--border);
+            border-radius: 9px; color: var(--text); font-family: inherit; font-size: 13.5px;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--gold); }
+        .form-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+
+        .toast {
+            position: fixed; bottom: 24px; right: 24px;
+            background: var(--text); color: var(--bg2);
+            padding: 11px 22px; border-radius: 99px; font-weight: 700; font-size: 13px;
+            transform: translateY(80px); opacity: 0; transition: all 0.25s ease; z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+        .toast.show { transform: translateY(0); opacity: 1; }
+
+        .mobile-toggle {
+            display: none; position: fixed; top: 14px; left: 14px; z-index: 150;
+            background: var(--text); border: none; color: var(--bg2);
+            width: 38px; height: 38px; border-radius: 99px; font-size: 18px; font-weight: 700; cursor: pointer;
+            box-shadow: var(--shadow);
+        }
+
+        @media (max-width: 1024px) { .journey-grid, .report-split { grid-template-columns: 1fr; } }
+        @media (max-width: 960px) { .founder-showcase { grid-template-columns: 1fr; } .portrait-frame { max-width: 300px; } }
+        @media (max-width: 820px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.open { transform: translateX(0); }
+            .mobile-toggle { display: flex; align-items: center; justify-content: center; }
+            .main { margin-left: 0; width: 100%; padding: 66px 16px 24px; }
+            .ba-grid { grid-template-columns: 1fr; }
+        }
+
+        /* ===== AI COPILOT ===== */
+        .ai-shell {
+            display: grid;
+            grid-template-columns: 1fr 330px;
+            gap: 20px;
+            align-items: start;
+        }
+        .ai-chat-card {
+            background: var(--glass);
+            border: 1px solid var(--gold-border);
+            border-radius: 18px;
+            display: flex;
+            flex-direction: column;
+            height: 620px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        .ai-chat-top {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255,255,255,0.02);
+        }
+        .ai-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .ai-msg {
+            max-width: 84%;
+            padding: 13px 16px;
+            border-radius: 14px;
+            font-size: 13.5px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+        .ai-msg.user {
+            align-self: flex-end;
+            background: var(--blush);
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+        .ai-msg.bot {
+            align-self: flex-start;
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+        .ai-msg .msg-role {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            font-weight: 700;
+            color: var(--gold2);
+            margin-bottom: 5px;
+            display: block;
+        }
+        .ai-chips {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            padding: 10px 18px;
+            border-top: 1px solid var(--border);
+            background: rgba(255,255,255,0.015);
+        }
+        .ai-chip {
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            color: var(--text2);
+            padding: 5px 11px;
+            border-radius: 99px;
+            font-size: 11.5px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.15s;
+        }
+        .ai-chip:hover { border-color: var(--gold-border); color: var(--gold2); }
+        .ai-input-row {
+            display: flex;
+            gap: 10px;
+            padding: 14px 18px;
+            border-top: 1px solid var(--border);
+            background: var(--bg2);
+        }
+        .ai-input-row input {
+            flex: 1;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 11px 14px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 13.5px;
+        }
+        .ai-input-row input:focus { outline: none; border-color: var(--gold); }
+        .ai-side-card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .ai-fab {
+            position: fixed;
+            bottom: 26px;
+            right: 26px;
+            z-index: 140;
+            background: var(--text);
+            color: var(--bg2);
+            border: 1px solid var(--border);
+            padding: 12px 22px;
+            border-radius: 99px;
+            font-weight: 700;
+            font-size: 13px;
+            font-family: inherit;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s;
+        }
+        .ai-fab:hover { transform: translateY(-2px); }
+        @media (max-width: 1080px) { .ai-shell { grid-template-columns: 1fr; } }
+
+        /* ===== AUTHENTICATION LANDING GATE ===== */
+        body.app-locked .sidebar,
+        body.app-locked .main,
+        body.app-locked .mobile-toggle,
+        body.app-locked .ai-fab { display: none !important; }
+
+        .auth-gate {
+            display: none;
+            width: 100%;
+            min-height: 100vh;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 24px;
+        }
+        body.app-locked .auth-gate { display: flex; }
+
+        .landing-shell {
+            width: 1120px;
+            max-width: 100%;
+            display: grid;
+            grid-template-columns: 1.15fr 460px;
+            gap: 44px;
+            align-items: center;
+        }
+        .landing-hero { display: flex; flex-direction: column; gap: 18px; }
+        .landing-hero h1 { font-size: 48px; font-weight: 700; line-height: 1.06; color: var(--text); }
+        .landing-hero p { font-size: 15.5px; color: var(--text2); max-width: 540px; }
+        .landing-features { display: grid; gap: 12px; margin-top: 6px; }
+        .landing-feat {
+            display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px;
+            background: var(--bg2); border: 1px solid var(--border); border-radius: 14px;
+            box-shadow: var(--shadow);
+        }
+        .landing-feat strong { display: block; font-size: 13.5px; color: var(--text); }
+        .landing-feat span { font-size: 12.5px; color: var(--text2); }
+
+        .auth-card {
+            width: 100%;
+            background: var(--bg2);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 34px 32px;
+            box-shadow: var(--shadow);
+        }
+        @media (max-width: 960px) {
+            .landing-shell { grid-template-columns: 1fr; gap: 28px; }
+            .landing-hero h1 { font-size: 36px; }
+        }
+        .auth-brand { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+        .auth-tabs {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+            background: var(--bg3); border: 1px solid var(--border); border-radius: 99px;
+            padding: 4px; margin-bottom: 20px;
+        }
+        .auth-tab {
+            padding: 9px; border-radius: 99px; border: none; background: transparent;
+            color: var(--text2); font-weight: 600; font-size: 13px; font-family: inherit; cursor: pointer;
+        }
+        .auth-tab.active { background: var(--blush); color: var(--text); font-weight: 700; }
+        .auth-error {
+            display: none; padding: 10px 12px; border-radius: 9px;
+            background: var(--rose-soft); border: 1px solid rgba(251, 113, 133, 0.35);
+            color: var(--rose); font-size: 12.5px; font-weight: 600; margin-bottom: 14px;
+        }
+        .auth-error.show { display: block; }
+        .auth-success {
+            display: none; padding: 10px 12px; border-radius: 9px;
+            background: var(--emerald-soft); border: 1px solid rgba(52, 211, 153, 0.35);
+            color: var(--emerald); font-size: 12.5px; font-weight: 600; margin-bottom: 14px;
+        }
+        .auth-success.show { display: block; }
+        .auth-link {
+            background: none; border: none; color: var(--gold2); font-size: 12.5px; font-weight: 600;
+            cursor: pointer; font-family: inherit; padding: 0; text-decoration: underline;
+        }
+        .bulk-bar {
+            display: none; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+            padding: 10px 22px; background: var(--gold-soft); border-bottom: 1px solid var(--gold-border);
+        }
+        .bulk-bar.show { display: flex; }
+        .gs-status {
+            padding: 10px 12px; border-radius: 9px; font-size: 12.5px; margin-bottom: 14px; display: none;
+        }
+        .gs-status.ok { display: block; background: var(--emerald-soft); color: var(--emerald); border: 1px solid rgba(52,211,153,0.3); }
+        .gs-status.err { display: block; background: var(--rose-soft); color: var(--rose); border: 1px solid rgba(251,113,133,0.3); }
+    </style>
+</head>
+<body class="app-locked">
+
+<button class="theme-fab" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle Dark or Light Mode">☀️ Light Mode</button>
+
+<!-- LANDING / AUTHENTICATION GATE -->
+<section class="auth-gate" id="auth-gate">
+    <div class="landing-shell">
+        <div class="landing-hero">
+            <div class="eyebrow">✦ FounderOps Atelier · Executive Platform</div>
+            <h1>Run Sales, Follow-Ups &amp; Weekly Ops Without Blind Spots.</h1>
+            <p>An operator-grade command center that connects prospect research, strict SLA follow-ups, weekly task reporting, and an integrated Hinglish AI Copilot under role-based access control.</p>
+            <div class="landing-features">
+                <div class="landing-feat">
+                    <span>🎯</span>
+                    <div><strong>Verified Prospecting &amp; Lead SLAs</strong><span>Track every opportunity from research to Closed-Won with 24h–90d follow-up rules.</span></div>
+                </div>
+                <div class="landing-feat">
+                    <span>📊</span>
+                    <div><strong>Weekly Task Report &amp; Bottleneck Fixes</strong><span>Binary Done / Not Done execution tracking paired with concrete team handoff checklists.</span></div>
+                </div>
+                <div class="landing-feat">
+                    <span>🔐</span>
+                    <div><strong>Role-Based Authority &amp; Secure Sessions</strong><span>Salted password hashing, protected routes, and distinct Founder, Operator, and Viewer permissions.</span></div>
+                </div>
+            </div>
+            <div>
+                <button type="button" class="btn btn-secondary" onclick="document.getElementById('inquiry-modal').classList.add('show')">📩 Submit Business Inquiry (Website Form)</button>
+            </div>
+        </div>
+
+        <div class="auth-card">
+            <div class="auth-brand">
+                <div class="logo-monogram">F</div>
+                <div class="logo-text">
+                    <h2>FounderOps Atelier</h2>
+                    <span>Authorized Access Only</span>
+                </div>
+            </div>
+
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab active" id="tab-signin" onclick="switchAuthTab('signin')">Sign In</button>
+                <button type="button" class="auth-tab" id="tab-signup" onclick="switchAuthTab('signup')">Sign Up</button>
+            </div>
+
+            <div class="auth-error" id="auth-error"></div>
+            <div class="auth-success" id="auth-success"></div>
+
+            <!-- SIGN IN FORM -->
+            <form id="signin-form" onsubmit="event.preventDefault(); handleSignIn();">
+                <div class="form-group"><label>Work Email</label><input id="si-email" type="email" placeholder="you@company.com" required></div>
+                <div class="form-group"><label>Password</label><input id="si-password" type="password" placeholder="Enter your password" required></div>
+                <div style="display:flex;justify-content:flex-end;margin:-6px 0 14px;">
+                    <button type="button" class="auth-link" onclick="switchAuthTab('forgot')">Forgot password?</button>
+                </div>
+                <button class="btn btn-gold" type="submit" style="width:100%;justify-content:center;padding:11px;">Sign In to Command Center →</button>
+            </form>
+
+            <!-- SIGN UP FORM -->
+            <form id="signup-form" style="display:none;" onsubmit="event.preventDefault(); handleSignUp();">
+                <div class="form-group"><label>Full Name</label><input id="su-name" placeholder="Enter your full name" required></div>
+                <div class="form-group"><label>Work Email</label><input id="su-email" type="email" placeholder="you@company.com" required></div>
+                <div class="form-group"><label>Password (min 8 chars)</label><input id="su-password" type="password" minlength="8" placeholder="Create a strong password" required></div>
+                <div class="form-group"><label>Role</label>
+                    <select id="su-role">
+                        <option value="founder">Founder / Admin (Full Access)</option>
+                        <option value="operator">Operator (Edit &amp; Manage Leads)</option>
+                        <option value="viewer">Reviewer / Viewer (Read-Only)</option>
+                    </select>
+                </div>
+                <button class="btn btn-gold" type="submit" style="width:100%;justify-content:center;padding:11px;">Create Account &amp; Enter →</button>
+            </form>
+
+            <!-- FORGOT PASSWORD FORM -->
+            <form id="forgot-form" style="display:none;" onsubmit="event.preventDefault(); handleForgotPassword();">
+                <p style="font-size:12.5px;color:var(--text2);margin-bottom:14px;">Enter your email address to generate a secure, single-use password reset link (valid for 15 minutes).</p>
+                <div class="form-group"><label>Work Email</label><input id="fp-email" type="email" placeholder="you@company.com" required></div>
+                <button class="btn btn-gold" type="submit" style="width:100%;justify-content:center;padding:11px;">Send Reset Link →</button>
+                <div id="fp-local-preview" style="display:none;margin-top:12px;padding:10px;border-radius:8px;background:var(--bg3);border:1px solid var(--gold-border);font-size:12px;">
+                    <div style="color:var(--gold2);font-weight:600;margin-bottom:6px;">Local Preview Mode (Email delivery simulated):</div>
+                    <button type="button" class="btn btn-secondary" style="width:100%;justify-content:center;font-size:12px;" onclick="openLocalResetToken()">Open Password Reset Form →</button>
+                </div>
+                <div style="text-align:center;margin-top:14px;">
+                    <button type="button" class="auth-link" onclick="switchAuthTab('signin')">← Back to Sign In</button>
+                </div>
+            </form>
+
+            <!-- RESET PASSWORD FORM -->
+            <form id="reset-form" style="display:none;" onsubmit="event.preventDefault(); handleResetPassword();">
+                <input type="hidden" id="rp-token">
+                <p style="font-size:12.5px;color:var(--text2);margin-bottom:14px;">Choose a new password (minimum 8 characters). All previous sessions will be signed out.</p>
+                <div class="form-group"><label>New Password</label><input id="rp-password" type="password" minlength="8" placeholder="New strong password" required></div>
+                <div class="form-group"><label>Confirm Password</label><input id="rp-confirm" type="password" minlength="8" placeholder="Re-enter new password" required></div>
+                <button class="btn btn-gold" type="submit" style="width:100%;justify-content:center;padding:11px;">Update Password &amp; Sign In →</button>
+                <div style="text-align:center;margin-top:14px;">
+                    <button type="button" class="auth-link" onclick="switchAuthTab('signin')">← Back to Sign In</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<button class="mobile-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')" aria-label="Toggle Menu">☰</button>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+    <div class="logo">
+        <div class="logo-monogram">F</div>
+        <div class="logo-text">
+            <h2>FounderOps</h2>
+            <span>Business OS</span>
+        </div>
+    </div>
+
+    <div style="margin-bottom:16px;padding:10px 12px;background:var(--bg3);border:1px solid var(--border);border-radius:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <span style="font-size:10px;text-transform:uppercase;letter-spacing:1.2px;font-weight:700;color:var(--text3);">Active Workspace</span>
+            <span id="ws-status-pill" class="badge badge-medium">Setup Needed</span>
+        </div>
+        <select id="workspace-switcher" class="filter-select" style="width:100%;padding:7px 10px;font-size:12px;margin-bottom:8px;" onchange="FounderOpsDB.switchWorkspace(this.value)"></select>
+        <div style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-secondary" style="flex:1;padding:5px 8px;font-size:11px;justify-content:center;" onclick="FounderOpsDB.createWorkspace(false)">+ Business</button>
+            <button type="button" class="btn btn-secondary" style="flex:1;padding:5px 8px;font-size:11px;justify-content:center;" onclick="FounderOpsDB.createWorkspace(true)">+ Demo</button>
+        </div>
+    </div>
+
+    <nav>
+        <div class="section-label">Command Center</div>
+        <a class="active" data-page="overview" onclick="switchPage('overview', this)"><span class="nav-icon">🧭</span> Executive Overview</a>
+        <a data-page="clients" onclick="switchPage('clients', this)"><span class="nav-icon">👥</span> Clients &amp; Projects</a>
+        <a data-page="notifications" onclick="switchPage('notifications', this)"><span class="nav-icon">🔔</span> Notification Hub <span id="nav-notif-badge" class="badge badge-high" style="margin-left:auto;display:none;">0</span></a>
+        <a data-page="sessions" onclick="switchPage('sessions', this)"><span class="nav-icon">🛡️</span> Sessions &amp; Security</a>
+        <a data-page="prospects" onclick="switchPage('prospects', this)"><span class="nav-icon">🎯</span> Generate Leads</a>
+        <a data-page="incoming" onclick="switchPage('incoming', this)"><span class="nav-icon">📥</span> Incoming Leads</a>
+        <a data-page="leads" onclick="switchPage('leads', this)"><span class="nav-icon">📋</span> Follow-ups, Meetings &amp; Deals</a>
+        <a data-page="dashboard" onclick="switchPage('dashboard', this)"><span class="nav-icon">📈</span> Weekly Ops &amp; Report</a>
+        <a data-page="ai" onclick="switchPage('ai', this)"><span class="nav-icon">🤖</span> AI Copilot</a>
+
+        <div class="section-label">Strategic Edge</div>
+        <a data-page="observations" onclick="switchPage('observations', this)"><span class="nav-icon">🔧</span> Coordination Fixes</a>
+        <a data-page="difference" onclick="switchPage('difference', this)"><span class="nav-icon">💎</span> Problem &amp; Advantage</a>
+        <a data-page="beforeafter" onclick="switchPage('beforeafter', this)"><span class="nav-icon">⚡</span> Before vs After</a>
+    </nav>
+
+    <div class="founder-card">
+        <div class="fc-top">
+            <img id="sidebar-founder-img" class="fc-avatar" src="/assets/founder.png" alt="Founder">
+            <div>
+                <div class="fc-name" id="sidebar-founder-name">Founder &amp; Operator</div>
+                <div class="fc-role" id="sidebar-founder-title">Founder &amp; Business Owner</div>
+            </div>
+        </div>
+        <div class="fc-status">Live Command Mode</div>
+        <button class="btn btn-secondary" onclick="handleSignOut()" style="width:100%;justify-content:center;margin-top:10px;padding:7px 10px;font-size:12px;">⎋ Sign Out</button>
+    </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+    <!-- ===== EXECUTIVE OVERVIEW ===== -->
+    <div class="page active" id="page-overview">
+        <div class="page-header">
+            <div>
+                <h1>Executive Operations Command</h1>
+                <p>Built for clarity, speed, and full founder ownership — zero guesswork, zero dropped leads.</p>
+            </div>
+            <div class="th-actions">
+                <button class="btn btn-secondary" onclick="resetDemoData()">↺ Reset Workspace</button>
+            </div>
+        </div>
+
+        <section class="founder-showcase">
+            <div class="portrait-frame">
+                <img id="hero-founder-img" src="/assets/founder.png" alt="Meet the Founder">
+                <div class="portrait-overlay">
+                    <span class="portrait-tag">Meet the Founder</span>
+                    <button class="btn btn-gold" style="padding:6px 11px; font-size:11.5px;" onclick="document.getElementById('founder-photo-input').click()">📷 Change Photo</button>
+                </div>
+                <input type="file" id="founder-photo-input" accept="image/*" style="display:none" onchange="handleFounderPhotoUpload(event)">
+            </div>
+
+            <div class="founder-story">
+                <div class="eyebrow">✦ Founder's Operating System</div>
+                <h2>Built &amp; Run by a Real Operator</h2>
+                <p>I built this platform to eliminate silent revenue leaks between outbound prospecting, lead follow-ups, and team handoffs. Every prospect has a tailored angle, every lead follows a strict SLA rule, and every week ends with an auditable task report.</p>
+
+                <div class="founder-meta-row">
+                    <input class="founder-input-inline" id="founder-name-input" value="Founder & Operator" placeholder="Your Name" onchange="updateFounderProfile()">
+                    <input class="founder-input-inline title-field" id="founder-title-input" value="Founder & Business Owner" placeholder="Your Title" onchange="updateFounderProfile()">
+                    <button class="btn btn-secondary" style="font-size:12px;" onclick="resetFounderPhoto()">↺ Default Portrait</button>
+                </div>
+
+                <div class="th-actions" style="margin-top:4px;">
+                    <button class="btn btn-gold" onclick="switchPage('prospects', document.querySelector('[data-page=prospects]'))">Open Prospect List →</button>
+                    <button class="btn btn-secondary" onclick="switchPage('dashboard', document.querySelector('[data-page=dashboard]'))">📈 Weekly Task Report</button>
+                    <button class="btn btn-secondary" onclick="switchPage('difference', document.querySelector('[data-page=difference]'))">💎 Problem &amp; Advantage</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="metrics-grid" id="executive-db-kpis">
+            <div class="metric-card"><div class="mc-label">Total Prospects</div><div class="mc-value" id="kpi-total-prospects">0</div><div class="mc-trend up">🎯 Live Database</div></div>
+            <div class="metric-card"><div class="mc-label">Verified Prospects</div><div class="mc-value" id="kpi-verified-prospects">0</div><div class="mc-trend up">✓ Source Confirmed</div></div>
+            <div class="metric-card"><div class="mc-label">Contacted Prospects</div><div class="mc-value" id="kpi-contacted-prospects">0</div><div class="mc-trend">✉️ Outreach Sent</div></div>
+            <div class="metric-card"><div class="mc-label">New Inbound Leads</div><div class="mc-value" id="kpi-new-leads">0</div><div class="mc-trend">📥 Action Required</div></div>
+            <div class="metric-card"><div class="mc-label">Qualified Leads</div><div class="mc-value" id="kpi-qualified-leads">0</div><div class="mc-trend up">⚡ Pipeline Active</div></div>
+            <div class="metric-card"><div class="mc-label">Meetings Booked</div><div class="mc-value" id="kpi-meetings-booked">0</div><div class="mc-trend up">📅 Scheduled</div></div>
+            <div class="metric-card"><div class="mc-label">Converted Clients</div><div class="mc-value" id="kpi-converted-clients" style="color:var(--emerald)">0</div><div class="mc-trend up">🤝 Paying Clients</div></div>
+            <div class="metric-card"><div class="mc-label">Lost Opportunities</div><div class="mc-value" id="kpi-lost-opps" style="color:var(--rose)">0</div><div class="mc-trend">Closed / Lost</div></div>
+            <div class="metric-card"><div class="mc-label">Conversion Rate</div><div class="mc-value" id="kpi-conversion-rate">0%</div><div class="mc-trend">Clients / Funnel</div></div>
+            <div class="metric-card"><div class="mc-label">Actual Revenue</div><div class="mc-value" id="kpi-revenue" style="color:var(--gold2)">$0</div><div class="mc-trend">Converted Deals</div></div>
+            <div class="metric-card"><div class="mc-label">Pending Actions</div><div class="mc-value" id="kpi-pending-tasks" style="color:var(--amber)">0</div><div class="mc-trend">Open Tasks</div></div>
+        </div>
+
+        <div class="summary-box">
+            <h3>🔌 Integration &amp; API Connection Status</h3>
+            <div class="diff-grid" id="integrations-status-grid"></div>
+        </div>
+
+        <!-- UNIVERSAL BUSINESS ONBOARDING (QUICK + MANUAL) -->
+        <div class="summary-box" id="business-onboarding-panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+                <div>
+                    <h3 style="margin-bottom:4px;">🏢 Universal Business Onboarding &amp; AI Profile</h3>
+                    <div id="active-bp-summary" style="font-size:13px;"></div>
+                </div>
+                <button type="button" class="btn btn-secondary" onclick="document.getElementById('onboarding-form-wrap').style.display = document.getElementById('onboarding-form-wrap').style.display === 'none' ? 'block' : 'none'">⚙️ Configure / Edit Profile</button>
+            </div>
+
+            <div id="onboarding-form-wrap">
+                <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;padding:12px;background:var(--bg3);border-radius:12px;border:1px solid var(--border);">
+                    <input id="ob-quick-url" class="filter-input" placeholder="Quick Setup: Enter your company website URL (e.g. https://yourcompany.com)" style="min-width:240px;">
+                    <button type="button" class="btn btn-gold" onclick="FounderOpsDB.runQuickOnboardingExtract()">✨ Auto-Extract Profile</button>
+                    <button type="button" class="btn btn-secondary" id="ob-retry-btn" style="display:none;" onclick="FounderOpsDB.runQuickOnboardingExtract()">↻ Retry</button>
+                    <div id="ob-extract-status" style="width:100%;font-size:12px;color:var(--text2);"></div>
+                </div>
+
+                <form onsubmit="FounderOpsDB.saveBusinessProfile(event)" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;">
+                    <div class="form-group" style="margin:0;"><label>1. Business / Company Name</label><input id="ob-name" required placeholder="e.g. YSK B2B Research Analyst"></div>
+                    <div class="form-group" style="margin:0;"><label>2. Website URL (Optional)</label><input id="ob-website" placeholder="https://..."></div>
+                    <div class="form-group" style="margin:0;"><label>3. Business Type</label><input id="ob-type" placeholder="e.g. Agency, Freelancer, SaaS, Local Shop"></div>
+                    <div class="form-group" style="margin:0;"><label>4. Target Customer Type</label><input id="ob-cust-type" placeholder="e.g. Digital Marketing Agencies, Restaurants"></div>
+                    <div class="form-group" style="margin:0;"><label>5. Target Industry</label><input id="ob-industry" placeholder="e.g. IT Companies, SaaS, Hospitality"></div>
+                    <div class="form-group" style="margin:0;"><label>6. Target Countries / Cities</label><input id="ob-locations" placeholder="e.g. India, USA, Kota Rajasthan"></div>
+                    <div class="form-group" style="margin:0;grid-column:1/-1;"><label>7. Products / Services Provided</label><input id="ob-services" placeholder="e.g. B2B lead research, Website development, SEO"></div>
+                    <div class="form-group" style="margin:0;grid-column:1/-1;"><label>8. Business Description &amp; Problems Solved</label><textarea id="ob-desc" rows="2" placeholder="Describe what your business sells and how it earns revenue..."></textarea></div>
+                    <div class="form-group" style="margin:0;"><label>9. Ideal Customer Profile (ICP)</label><input id="ob-icp" placeholder="e.g. 10-200 employee agencies needing outbound pipeline"></div>
+                    <div class="form-group" style="margin:0;"><label>10. Business Goals</label><input id="ob-goals" placeholder="e.g. 20 qualified meetings/month"></div>
+                    <div style="grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:4px;">
+                        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                            <span style="font-size:12px;font-weight:700;color:var(--text2);">Recommended Prospect Categories:</span>
+                            <div id="ob-recommended-cats" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+                        </div>
+                        <button type="submit" class="btn btn-gold">✓ Confirm &amp; Activate Workspace</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="summary-box">
+            <h3>🔄 Workflow Overview: Prospect → Outreach → Follow-Up</h3>
+            <p>Each target moves through a structured three-step pipeline from initial research to scheduled follow-up:</p>
+            <div class="journey-grid">
+                <div class="journey-step">
+                    <div class="js-stage">Step 1 · Prospect Research</div>
+                    <h4>Target Qualification</h4>
+                    <p>Log company details, mark unverified fields as To Be Verified, and capture buying signals before outreach.</p>
+                    <div class="js-meta">Output: Prioritized Prospect Row</div>
+                </div>
+                <div class="journey-step">
+                    <div class="js-stage">Step 2 · Tailored Outreach</div>
+                    <h4>Personalized First Touch</h4>
+                    <p>Use the prospect's recorded pain point and buying signal to send a relevant, non-generic outreach message.</p>
+                    <div class="js-meta">Output: Promoted to Lead Tracker</div>
+                </div>
+                <div class="journey-step">
+                    <div class="js-stage">Step 3 · SLA Follow-Up</div>
+                    <h4>Stage-Based Cadence</h4>
+                    <p>Assign a single owner and schedule the next touchpoint using the 24h, 48h, 3-day, or 5-day follow-up rule.</p>
+                    <div class="js-meta">Output: Tracked to Closed-Won / Revisit</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="summary-box">
+            <h3>🧩 The Business Problem This System Solves</h3>
+            <p style="margin-bottom: 14px;">Growing service and B2B teams rarely fail because of weak demand — they lose revenue to <strong>operational leakage</strong>:</p>
+            <div class="diff-grid">
+                <div class="diff-card">
+                    <span class="dc-tag">Problem 1 · Unverified Lists</span>
+                    <h4>Wasted Outbound Effort</h4>
+                    <p class="dc-generic">❌ Teams pitch generic templates using guessed company data.</p>
+                    <p class="dc-ours">✅ We flag unverified fields as <strong>"To Be Verified"</strong> and tie every outreach to a real buying signal.</p>
+                </div>
+                <div class="diff-card">
+                    <span class="dc-tag">Problem 2 · Silent Lead Drop-Off</span>
+                    <h4>Inconsistent Follow-Ups</h4>
+                    <p class="dc-generic">❌ 30–40% of warm leads go cold because nobody owns the next touchpoint.</p>
+                    <p class="dc-ours">✅ Every stage enforces a clear SLA (<strong>24h → 48h → 3d → 5d → 90d</strong>) with a single owner.</p>
+                </div>
+                <div class="diff-card">
+                    <span class="dc-tag">Problem 3 · Zero Weekly Loop</span>
+                    <h4>Disconnected Execution</h4>
+                    <p class="dc-generic">❌ Founders only spot revenue dips at month-end when it is too late.</p>
+                    <p class="dc-ours">✅ Weekly metrics connect directly to a binary <strong>Done / Not Done</strong> task report.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="summary-box">
+            <h3>🛠️ Project Overview: My Contribution &amp; Tools Used</h3>
+            <p><strong>My Contribution:</strong> I architected and built this end-to-end <em>Business Operation Improvement</em> platform from scratch — designing the prospect qualification schema, defining the 6-stage follow-up SLA rules, diagnosing 3 internal coordination bottlenecks with concrete before/after fixes, and building the interactive executive dashboard.</p>
+            <div class="tech-pills">
+                <span class="tech-pill">HTML5 Semantic Architecture</span>
+                <span class="tech-pill">CSS3 Glassmorphism &amp; Responsive Grid</span>
+                <span class="tech-pill">Vanilla JavaScript (ES6+)</span>
+                <span class="tech-pill">Browser LocalStorage Persistence</span>
+                <span class="tech-pill">CSV Export Engine</span>
+                <span class="tech-pill">PowerShell HTTP Server</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== PROSPECT RESEARCH ===== -->
+    <div class="page" id="page-prospects">
+        <div class="page-header">
+            <div>
+                <h1>Prospect Research</h1>
+                <p>Prioritized outbound targets with verified pain points, buying signals, and tailored outreach angles.</p>
+            </div>
+            <div class="th-actions">
+                <button class="btn btn-gold" onclick="openProspectModal()">+ Add Prospect</button>
+                <button class="btn btn-secondary" onclick="openGoogleSheetsModal()">📊 Google Sheets</button>
+                <button class="btn btn-secondary" onclick="copyProspectsTSV()" title="Copy table for Sheets/Excel">📋 Copy TSV</button>
+                <button class="btn btn-secondary" onclick="exportTable('prospects-table', 'prospect-research.csv')">📥 Export CSV</button>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <div class="table-header">
+                <h3>Prospect Pipeline (<span id="prospect-count">1</span>)</h3>
+                <span style="font-size:12px; color:var(--text2)">Tip: Press <strong>/</strong> to search · Click <strong>📋</strong> to copy outreach · Click <strong>→ Lead</strong> to promote</span>
+            </div>
+            <div class="bulk-bar" id="prospect-bulk-bar">
+                <span style="font-size:12.5px;font-weight:700;color:var(--gold2);"><span id="bulk-count">0</span> selected</span>
+                <div class="th-actions">
+                    <button class="btn btn-secondary" style="padding:5px 10px;font-size:12px;" onclick="bulkSetPriority('High')">Set High</button>
+                    <button class="btn btn-secondary" style="padding:5px 10px;font-size:12px;" onclick="bulkSetPriority('Medium')">Set Medium</button>
+                    <button class="btn btn-secondary" style="padding:5px 10px;font-size:12px;" onclick="bulkSetPriority('Low')">Set Low</button>
+                    <button class="btn btn-gold" style="padding:5px 10px;font-size:12px;" onclick="openGoogleSheetsModal(true)">📊 Export Selected to Sheets</button>
+                </div>
+            </div>
+            <div class="filter-bar">
+                <input class="filter-input" id="prospect-search" placeholder="🔍 Search prospects by company, industry, or pain point..." oninput="renderProspects()">
+                <select class="filter-select" id="prospect-filter" onchange="renderProspects()">
+                    <option value="All">All Priorities</option>
+                    <option value="High">High Priority</option>
+                    <option value="Medium">Medium Priority</option>
+                    <option value="Low">Low Priority</option>
+                </select>
+            </div>
+            <div class="table-scroll">
+                <table id="prospects-table">
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox" id="select-all-prospects" onchange="toggleAllProspects(this.checked)" aria-label="Select all"></th>
+                            <th>#</th>
+                            <th>Company / Person</th>
+                            <th>Industry</th>
+                            <th>Size</th>
+                            <th>Location</th>
+                            <th>Likely Pain Points</th>
+                            <th>Buying Signals</th>
+                            <th>Suggested Outreach Angle</th>
+                            <th>Priority</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="prospects-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- GOOGLE MAPS LEAD DISCOVERY ENGINE (PLACES API NEW) -->
+        <div class="table-container" style="margin-bottom:24px;">
+            <div class="table-header">
+                <div>
+                    <h3>🗺️ Google Maps Lead Discovery (Places API New)</h3>
+                    <span style="font-size:12px;color:var(--text2);">Discover B2B &amp; local prospects by category, industry, and location. Stores permitted Place IDs &amp; links.</span>
+                </div>
+                <span class="badge badge-contacted" id="maps-usage-pill">API Calls Today: 0 / 100</span>
+            </div>
+            <div style="padding:16px 22px;border-bottom:1px solid var(--border);">
+                <div id="maps-api-status" class="gs-status"></div>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                    <input id="maps-category" class="filter-input" placeholder="Business Category (e.g. Restaurants, IT Companies, Digital Agencies)">
+                    <input id="maps-location" class="filter-input" placeholder="Location / City / Country (e.g. Kota, Rajasthan or Austin, USA)">
+                    <input id="maps-keywords" class="filter-input" placeholder="Custom Keywords (optional)">
+                    <button type="button" class="btn btn-gold" onclick="FounderOpsDB.searchFreeOsm()">🌍 Discover (Free OSM)</button>
+                    <button type="button" class="btn btn-secondary" onclick="FounderOpsDB.searchGoogleMaps()">🗺️ Google Places (New)</button>
+                    <button type="button" class="btn btn-secondary" onclick="FounderOpsDB.loadMapsDemoPreview()">🧪 Demo Preview</button>
+                </div>
+            </div>
+            <div class="table-scroll">
+                <table>
+                    <thead><tr><th>Business &amp; Category</th><th>Address</th><th>Public Website &amp; Phone</th><th>Google Maps</th><th>Save to CRM</th></tr></thead>
+                    <tbody id="maps-results-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- DATABASE-BACKED B2B PROSPECTING & 10-STAGE WORKFLOW -->
+        <div class="table-container" style="margin-top:24px;">
+            <div class="table-header">
+                <h3>⚡ B2B Prospect Discovery &amp; 10-Stage Acquisition Pipeline (<span id="db-prospect-count">0</span>)</h3>
+                <div class="th-actions">
+                    <button class="btn btn-gold" onclick="document.getElementById('db-prospect-modal').classList.add('show')">+ Add Researched Prospect</button>
+                    <button class="btn btn-secondary" onclick="FounderOpsDB.addCustomStage()">+ Custom Stage</button>
+                    <label class="btn btn-secondary" style="cursor:pointer;">📥 Import CSV<input type="file" accept=".csv" style="display:none" onchange="if(this.files[0])FounderOpsDB.importProspectsCsv(this.files[0]);this.value='';"></label>
+                </div>
+            </div>
+            <div class="filter-bar">
+                <input class="filter-input" id="db-prospect-search" placeholder="🔍 Search saved prospects by company, industry, location, decision-maker..." oninput="FounderOpsDB.loadAllFromDb()">
+                <select class="filter-select" id="db-prospect-verif" onchange="FounderOpsDB.loadAllFromDb()">
+                    <option value="All">All Verification Status</option>
+                    <option value="Verified">Verified Only</option>
+                    <option value="Unverified">Unverified Only</option>
+                </select>
+            </div>
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Company &amp; Website</th>
+                            <th>Industry &amp; Location</th>
+                            <th>Decision-Maker &amp; Contact</th>
+                            <th>Verification &amp; Source</th>
+                            <th>10-Stage Workflow</th>
+                            <th>Pain Points &amp; Buying Signals</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="db-prospects-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== LEAD TRACKER ===== -->
+    <div class="page" id="page-leads">
+        <div class="page-header">
+            <div>
+                <h1>Lead Follow-up Tracker</h1>
+                <p>Every lead has a clear owner, stage, next follow-up date, and a strict SLA rule.</p>
+            </div>
+            <div class="th-actions">
+                <button class="btn btn-gold" onclick="openLeadModal()">+ Add Lead</button>
+                <button class="btn btn-secondary" onclick="exportTable('leads-table', 'lead-tracker.csv')">📥 Export CSV</button>
+            </div>
+        </div>
+
+        <div class="pipeline">
+            <div class="pipeline-stage"><div class="ps-count" id="pipe-new" style="color:var(--sapphire)">0</div><div class="ps-label">New</div></div>
+            <div class="pipeline-stage"><div class="ps-count" id="pipe-contacted" style="color:var(--gold2)">0</div><div class="ps-label">Contacted</div></div>
+            <div class="pipeline-stage"><div class="ps-count" id="pipe-interested" style="color:var(--amber)">0</div><div class="ps-label">Interested</div></div>
+            <div class="pipeline-stage"><div class="ps-count" id="pipe-proposal" style="color:#c084fc">0</div><div class="ps-label">Proposal Sent</div></div>
+            <div class="pipeline-stage"><div class="ps-count" id="pipe-won" style="color:var(--emerald)">0</div><div class="ps-label">Closed-Won</div></div>
+            <div class="pipeline-stage"><div class="ps-count" id="pipe-lost" style="color:var(--rose)">0</div><div class="ps-label">Closed-Lost</div></div>
+        </div>
+
+        <div class="table-container">
+            <div class="table-header">
+                <h3>Active Leads (<span id="lead-count">6</span>)</h3>
+                <span style="font-size:12px; color:var(--text2)">Update stage inline or click <strong>✎ Edit</strong></span>
+            </div>
+            <div class="filter-bar">
+                <input class="filter-input" id="lead-search" placeholder="🔍 Search leads by name, owner, or notes..." oninput="renderLeads()">
+                <select class="filter-select" id="lead-filter" onchange="renderLeads()">
+                    <option value="All">All Stages</option>
+                    <option value="New">New</option>
+                    <option value="Contacted">Contacted</option>
+                    <option value="Interested">Interested</option>
+                    <option value="Proposal Sent">Proposal Sent</option>
+                    <option value="Closed-Won">Closed-Won</option>
+                    <option value="Closed-Lost">Closed-Lost</option>
+                </select>
+            </div>
+            <div class="table-scroll">
+                <table id="leads-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Lead Name</th>
+                            <th>Source</th>
+                            <th>Last Contact</th>
+                            <th>Next Follow-up</th>
+                            <th>Stage</th>
+                            <th>Status Notes</th>
+                            <th>Owner</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leads-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="summary-box">
+            <h3>⏰ Stage-Based Follow-Up Rules</h3>
+            <div class="rules-grid">
+                <div class="rule-card"><h4>New Lead</h4><div class="rule-time">Within 24h</div><p>Speed-to-lead wins deals before competitors respond.</p></div>
+                <div class="rule-card"><h4>Contacted</h4><div class="rule-time">Every 48h</div><p>Keep momentum warm while the problem is top of mind.</p></div>
+                <div class="rule-card"><h4>Interested</h4><div class="rule-time">Max 3 Days</div><p>Book discovery call or demo within 72 hours.</p></div>
+                <div class="rule-card"><h4>Proposal Sent</h4><div class="rule-time">5d, then 7d</div><p>Follow up at day 5 to clear questions, then weekly.</p></div>
+                <div class="rule-card"><h4>Closed-Lost</h4><div class="rule-time">90-Day Loop</div><p>Budgets and priorities shift every quarter.</p></div>
+            </div>
+        </div>
+
+        <!-- DATABASE-BACKED FOLLOW-UPS, MEETINGS & DEALS -->
+        <div class="table-container" style="margin-top:24px;">
+            <div class="table-header">
+                <h3>📅 Scheduled Follow-ups (Database Synced)</h3>
+                <button class="btn btn-gold" onclick="document.getElementById('followup-modal').classList.add('show')">+ Schedule Follow-up</button>
+            </div>
+            <div class="table-scroll">
+                <table>
+                    <thead><tr><th>Lead / Prospect</th><th>Next Follow-up Date</th><th>Call / Email Notes</th><th>Status</th><th>Action</th></tr></thead>
+                    <tbody id="db-followups-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="report-split" style="margin-top:20px;">
+            <div class="table-container" style="margin-bottom:0;">
+                <div class="table-header">
+                    <h3>🤝 Meetings Booked</h3>
+                    <button class="btn btn-secondary" style="padding:6px 11px;font-size:12px;" onclick="document.getElementById('meeting-modal').classList.add('show')">+ Book Meeting</button>
+                </div>
+                <div class="table-scroll">
+                    <table>
+                        <thead><tr><th>Meeting</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+                        <tbody id="meetings-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="table-container" style="margin-bottom:0;">
+                <div class="table-header">
+                    <h3>💼 Deals &amp; Proposals</h3>
+                    <button class="btn btn-secondary" style="padding:6px 11px;font-size:12px;" onclick="document.getElementById('deal-modal').classList.add('show')">+ Add Deal</button>
+                </div>
+                <div class="table-scroll">
+                    <table>
+                        <thead><tr><th>Deal Title</th><th>Amount</th><th>Stage</th><th>Action</th></tr></thead>
+                        <tbody id="deals-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- INCOME & EXPENSES (PAYMENTS) -->
+        <div class="table-container" style="margin-top:20px;">
+            <div class="table-header">
+                <h3>💳 Payments, Income &amp; Expenses</h3>
+                <button class="btn btn-gold" onclick="document.getElementById('payment-modal').classList.add('show')">+ Add Income / Expense</button>
+            </div>
+            <div class="table-scroll">
+                <table>
+                    <thead><tr><th>Type</th><th>Description</th><th>Amount</th><th>Date</th><th>Action</th></tr></thead>
+                    <tbody id="payments-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- EMAIL DRAFTS & APPROVAL-ONLY SMTP OUTREACH -->
+        <div class="table-container" style="margin-top:20px;">
+            <div class="table-header">
+                <h3>✉️ Email Drafts &amp; Communication History</h3>
+                <button class="btn btn-gold" onclick="document.getElementById('email-modal').classList.add('show')">+ New Email Draft</button>
+            </div>
+            <div class="table-scroll">
+                <table>
+                    <thead><tr><th>Recipient</th><th>Subject</th><th>Status</th><th>Action</th></tr></thead>
+                    <tbody id="emails-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== WEEKLY DASHBOARD & TASK REPORT ===== -->
+    <div class="page" id="page-dashboard">
+        <div class="page-header">
+            <div>
+                <h1>Weekly Operations &amp; Task Report</h1>
+                <p>Reviewed every Monday — key metrics, completed vs. pending task report, and Done / Not Done controls.</p>
+            </div>
+            <button class="btn btn-gold" onclick="addActionItem()">+ Add Action Item</button>
+        </div>
+
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="mc-label">Leads Generated</div>
+                <div class="mc-value"><input class="editable" id="m-leads" value="To Be Verified" onchange="saveMetrics()" style="font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;"></div>
+                <div class="mc-trend">Target: <input class="editable" id="t-leads" value="[Set Target]" style="width:120px;display:inline" onchange="saveMetrics()"></div>
+            </div>
+            <div class="metric-card">
+                <div class="mc-label">Follow-ups Done</div>
+                <div class="mc-value"><input class="editable" id="m-followups" value="To Be Verified" onchange="saveMetrics()" style="font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;"></div>
+                <div class="mc-trend">Target: <input class="editable" id="t-followups" value="100% on-time" style="width:120px;display:inline" onchange="saveMetrics()"></div>
+            </div>
+            <div class="metric-card">
+                <div class="mc-label">Conversion Rate</div>
+                <div class="mc-value"><input class="editable" id="m-conv" value="To Be Verified" onchange="saveMetrics()" style="font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;"></div>
+                <div class="mc-trend">Target: <input class="editable" id="t-conv" value="[Set %]" style="width:120px;display:inline" onchange="saveMetrics()"></div>
+            </div>
+            <div class="metric-card">
+                <div class="mc-label">Weekly Revenue</div>
+                <div class="mc-value"><input class="editable" id="m-rev" value="To Be Verified" onchange="saveMetrics()" style="font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;"></div>
+                <div class="mc-trend">Target: <input class="editable" id="t-rev" value="[Set Target]" style="width:120px;display:inline" onchange="saveMetrics()"></div>
+            </div>
+            <div class="metric-card">
+                <div class="mc-label">Open Tasks</div>
+                <div class="mc-value"><input class="editable" id="m-tasks" value="To Be Verified" onchange="saveMetrics()" style="font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;"></div>
+                <div class="mc-trend">Target: &lt; 10 open</div>
+            </div>
+            <div class="metric-card">
+                <div class="mc-label">Active Blockers</div>
+                <div class="mc-value"><input class="editable" id="m-blockers" value="To Be Verified" onchange="saveMetrics()" style="font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;"></div>
+                <div class="mc-trend">Target: 0 blockers</div>
+            </div>
+        </div>
+
+        <div class="summary-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                <h3 style="margin-bottom:0;">📊 Weekly Task Report (Completed vs. Pending)</h3>
+                <span class="badge badge-contacted" id="report-pct-badge">50% Completed</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="report-progress-fill" style="width:50%"></div></div>
+            <div class="report-split">
+                <div class="report-col done-col">
+                    <h4>✓ Completed Actions <span id="report-done-count">0</span></h4>
+                    <ul id="report-done-list"></ul>
+                </div>
+                <div class="report-col pend-col">
+                    <h4>⏳ Pending Actions <span id="report-pend-count">0</span></h4>
+                    <ul id="report-pend-list"></ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="summary-box">
+            <h3>📝 What This Week Tells Us</h3>
+            <textarea id="weekly-summary-text" onchange="saveSummary()">Summarize this week's key metrics, completed actions, and top priorities here. Update this note after your weekly review.</textarea>
+        </div>
+
+        <div class="summary-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+                <h3 style="margin-bottom:0;">🎯 Action Tracker (Done / Not Done)</h3>
+                <span class="badge badge-contacted" id="action-progress-badge">2 of 4 Done</span>
+            </div>
+            <div class="actions-list" id="actions-list"></div>
+        </div>
+    </div>
+
+    <!-- ===== COORDINATION OBSERVATIONS ===== -->
+    <div class="page" id="page-observations">
+        <div class="page-header">
+            <div>
+                <h1>Three Coordination Observations</h1>
+                <p>Root-cause bottlenecks across sales, operations, and tools — with exact fixes.</p>
+            </div>
+        </div>
+
+        <div class="obs-card">
+            <div class="obs-header"><div class="obs-num">1</div><h3>Sales-to-Operations Handoff Gap</h3></div>
+            <div class="obs-section"><div class="obs-section-title weak">🔴 Weak Point</div><div class="obs-text">Closed deals are passed verbally or across scattered chats, leaving operations without full client expectations or timelines.</div></div>
+            <div class="obs-section"><div class="obs-section-title why">🟡 Why It Matters</div><div class="obs-text">80% of client trust is shaped in the first 30 days. Clunky onboarding causes immediate friction and churn risk.</div></div>
+            <div class="obs-section"><div class="obs-section-title fix">🟢 Concrete Fix</div><div class="obs-text">Introduced a mandatory 5-point <strong>Deal Handoff Checklist</strong> signed off by both Sales Owner and Ops Lead before delivery starts.</div></div>
+        </div>
+
+        <div class="obs-card">
+            <div class="obs-header"><div class="obs-num">2</div><h3>Fragmented Tools &amp; Scattered Context</h3></div>
+            <div class="obs-section"><div class="obs-section-title weak">🔴 Weak Point</div><div class="obs-text">Lead data lives in sheets, conversations in messaging apps, and notes in separate docs — no single unified view.</div></div>
+            <div class="obs-section"><div class="obs-section-title why">🟡 Why It Matters</div><div class="obs-text">Teams lose 30–45 minutes daily hunting for updates, causing silent data loss and slower founder decisions.</div></div>
+            <div class="obs-section"><div class="obs-section-title fix">🟢 Concrete Fix</div><div class="obs-text">Enforced a <strong>Single Source of Truth (SSOT)</strong> rule: chats are for quick pings only; every stage, note, and action lives here.</div></div>
+        </div>
+
+        <div class="obs-card">
+            <div class="obs-header"><div class="obs-num">3</div><h3>Missing Weekly Review Cadence</h3></div>
+            <div class="obs-section"><div class="obs-section-title weak">🔴 Weak Point</div><div class="obs-text">Individual effort is high, but there is no structured weekly check-in to review metrics and clear blockers early.</div></div>
+            <div class="obs-section"><div class="obs-section-title why">🟡 Why It Matters</div><div class="obs-text">Small operational slips compound into month-end misses, and the same bottlenecks repeat week after week.</div></div>
+            <div class="obs-section"><div class="obs-section-title fix">🟢 Concrete Fix</div><div class="obs-text">Instituted a 30-minute non-negotiable <strong>Monday Ops Huddle</strong> ending with a binary <strong>Done / Not Done</strong> weekly task report.</div></div>
+        </div>
+    </div>
+
+    <!-- ===== PROBLEM & COMPETITIVE ADVANTAGE ===== -->
+    <div class="page" id="page-difference">
+        <div class="page-header">
+            <div>
+                <h1>Business Problem &amp; Platform Advantage</h1>
+                <p>Why this system was built and how it outperforms generic operations trackers.</p>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <div class="table-header"><h3>Head-to-Head Comparison</h3></div>
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Dimension</th>
+                            <th>Generic Ops Trackers (Excel / Notion / Basic CRMs)</th>
+                            <th>Our FounderOps Atelier</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Data Integrity</strong></td><td style="color:var(--rose)">Blank cells or guessed numbers</td><td style="color:var(--emerald)">Explicit <strong>"To Be Verified"</strong> flags — zero fake facts</td></tr>
+                        <tr><td><strong>Follow-Up Discipline</strong></td><td style="color:var(--rose)">Passive date columns with no urgency</td><td style="color:var(--emerald)">Built-in stage SLAs (24h, 48h, 3d, 5d, 90d revisit)</td></tr>
+                        <tr><td><strong>Weekly Task Report</strong></td><td style="color:var(--rose)">Vague to-do lists nobody reviews</td><td style="color:var(--emerald)">Live Completed vs. Pending report with <strong>Done / Not Done</strong> toggles</td></tr>
+                        <tr><td><strong>Team Coordination</strong></td><td style="color:var(--rose)">Tracks numbers only, ignores human handoffs</td><td style="color:var(--emerald)">Identifies 3 root-cause leaks with concrete fixes</td></tr>
+                        <tr><td><strong>Reviewer Readiness</strong></td><td style="color:var(--rose)">Hard to prove operational improvement</td><td style="color:var(--emerald)">End-to-end case study + <strong>Before vs After</strong> view</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== BEFORE VS AFTER ===== -->
+    <div class="page" id="page-beforeafter">
+        <div class="page-header">
+            <div>
+                <h1>Before vs After</h1>
+                <p>Clear, auditable proof of operational maturity for HR managers, investors, and partners.</p>
+            </div>
+        </div>
+
+        <div class="summary-box">
+            <h3>🎯 1. Prospect Research</h3>
+            <div class="ba-grid">
+                <div class="ba-box before"><h4>❌ Before</h4><ul><li>Unstructured list with no priority</li><li>Generic outreach sent to everyone</li><li>Missing details guessed</li></ul></div>
+                <div class="ba-box after"><h4>✅ After</h4><ul><li>High/Medium/Low priority + buying signals</li><li>Tailored outreach angle per prospect</li><li>Strict "To Be Verified" honesty rule</li></ul></div>
+            </div>
+        </div>
+
+        <div class="summary-box">
+            <h3>📋 2. Lead Follow-Up</h3>
+            <div class="ba-grid">
+                <div class="ba-box before"><h4>❌ Before</h4><ul><li>Ad-hoc follow-ups</li><li>Unclear lead ownership</li><li>Closed-lost leads forgotten</li></ul></div>
+                <div class="ba-box after"><h4>✅ After</h4><ul><li>Stage-based SLAs (24h to 90d)</li><li>Single owner per lead</li><li>90-day revisit loop</li></ul></div>
+            </div>
+        </div>
+
+        <div class="summary-box">
+            <h3>📈 3. Weekly Operations &amp; Coordination</h3>
+            <div class="ba-grid">
+                <div class="ba-box before"><h4>❌ Before</h4><ul><li>Month-end surprises</li><li>Verbal sales-to-ops handoffs</li><li>No Done / Not Done task report</li></ul></div>
+                <div class="ba-box after"><h4>✅ After</h4><ul><li>Monday Ops Huddle catches leaks early</li><li>5-point Deal Handoff Checklist</li><li>Live Completed vs. Pending Task Report</li></ul></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== AI COPILOT PAGE ===== -->
+    <div class="page" id="page-ai">
+        <div class="page-header">
+            <div>
+                <h1>🤖 Smart AI Copilot</h1>
+                <p>Speaks English, Hinglish, Hindi, or any language you command — connected to your live FounderOps data.</p>
+            </div>
+            <div class="th-actions">
+                <select class="filter-select" id="ai-lang" onchange="saveAiLang()" title="Copilot Response Language">
+                    <option value="auto">🌐 Auto (Match My Command)</option>
+                    <option value="english">🇬🇧 English</option>
+                    <option value="hinglish">🇮🇳 Hinglish</option>
+                    <option value="hindi">🇮🇳 Hindi</option>
+                    <option value="spanish">🇪🇸 Spanish</option>
+                    <option value="french">🇫🇷 French</option>
+                    <option value="german">🇩🇪 German</option>
+                    <option value="arabic">🇦🇪 Arabic</option>
+                </select>
+                <button class="btn btn-secondary" onclick="clearAiChat()">↺ Clear Chat</button>
+            </div>
+        </div>
+
+        <div class="ai-shell">
+            <div class="ai-chat-card">
+                <div class="ai-chat-top">
+                    <div>
+                        <strong style="font-size:14.5px;color:var(--text);">Versatile Multi-Language Assistant</strong>
+                        <div style="font-size:11.5px;color:var(--emerald);" id="ai-mode-label">● Smart Built-In Ops Mode Active (Zero API Key Needed)</div>
+                    </div>
+                    <span class="badge badge-contacted" id="ai-lang-badge">Auto Language</span>
+                </div>
+
+                <div class="ai-messages" id="ai-messages"></div>
+
+                <div class="ai-chips">
+                    <button class="ai-chip" onclick="sendQuickAi('Mere weekly task report ka summary do')">📊 Weekly Task Summary</button>
+                    <button class="ai-chip" onclick="sendQuickAi('High priority prospects ke liye outreach message likho')">✉️ Draft Outreach</button>
+                    <button class="ai-chip" onclick="sendQuickAi('Kaunse leads par aaj follow-up karna chahiye?')">⏰ Follow-up Check</button>
+                    <button class="ai-chip" onclick="sendQuickAi('Business growth ke 3 practical ideas do')">💡 Growth Ideas</button>
+                </div>
+
+                <form class="ai-input-row" onsubmit="event.preventDefault(); sendAiMessage();">
+                    <input id="ai-user-input" placeholder="Kuch bhi poochho ya task do (Hinglish, Hindi, ya English mein)..." autocomplete="off">
+                    <button class="btn btn-gold" type="submit">Send ✦</button>
+                </form>
+            </div>
+
+            <div class="ai-side-card">
+                <h3 style="font-size:15px;">🔑 Optional Live AI Connection</h3>
+                <p style="font-size:12px;color:var(--text2);">Connect a Gemini API key for full open-ended generation, or use the built-in Hinglish Ops Engine right out of the box.</p>
+                <input id="ai-api-key" type="password" placeholder="Paste Gemini API key (optional)" style="width:100%;padding:10px 12px;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:12.5px;" onchange="saveAiKey()">
+                <div style="font-size:11.5px;color:var(--text3);line-height:1.5;">Your API key stays in your browser's local storage and is never exposed in the UI or shared externally.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== A. CLIENTS & PROJECTS ===== -->
+    <div class="page" id="page-clients">
+        <div class="page-header">
+            <div>
+                <h1>👥 Clients &amp; Projects</h1>
+                <p>Manage paying clients, contact profiles, and active, pending, or completed delivery projects.</p>
+            </div>
+            <div class="th-actions">
+                <button class="btn btn-gold" onclick="document.getElementById('client-modal').classList.add('show')">+ Add Client</button>
+                <button class="btn btn-secondary" onclick="document.getElementById('project-modal').classList.add('show')">+ Add Project</button>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <div class="table-header"><h3>Client Database</h3></div>
+            <div class="table-scroll">
+                <table>
+                    <thead><tr><th>Company / Contact</th><th>Email &amp; Phone</th><th>Industry</th><th>Status</th><th>Communication / Notes</th><th>Action</th></tr></thead>
+                    <tbody id="clients-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <div class="table-header"><h3>Projects Pipeline (Active / Pending / Completed)</h3></div>
+            <div class="table-scroll">
+                <table>
+                    <thead><tr><th>Project Title</th><th>Client</th><th>Status</th><th>Notes</th><th>Action</th></tr></thead>
+                    <tbody id="projects-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== B. NOTIFICATION HUB ===== -->
+    <div class="page" id="page-notifications">
+        <div class="page-header">
+            <div>
+                <h1>🔔 Notification Hub</h1>
+                <p>Real-time alerts for incoming website inquiries, new leads, follow-ups, meetings, and deal conversions.</p>
+            </div>
+            <div class="th-actions">
+                <button class="btn btn-gold" onclick="FounderOpsDB.markAllNotificationsRead()">✓ Mark All Read</button>
+            </div>
+        </div>
+        <div class="summary-box">
+            <div class="actions-list" id="notifications-list"></div>
+        </div>
+    </div>
+
+    <!-- ===== C. SESSIONS & SECURITY ===== -->
+    <div class="page" id="page-sessions">
+        <div class="page-header">
+            <div>
+                <h1>🛡️ Sessions &amp; Security</h1>
+                <p>Active sessions, device details, login history, data export/deletion, and legal policies.</p>
+            </div>
+            <div class="th-actions">
+                <button class="btn btn-secondary" onclick="FounderOpsDB.exportWorkspaceBackup()">💾 Export JSON Backup</button>
+                <button class="btn btn-secondary" onclick="document.getElementById('legal-modal').classList.add('show')">📜 Terms &amp; Privacy</button>
+                <button class="btn btn-danger" style="padding:9px 14px;font-size:13px;" onclick="FounderOpsDB.deleteCurrentWorkspace()">🗑️ Delete Workspace Data</button>
+                <button class="btn btn-secondary" onclick="handleSignOut()">⎋ Secure Sign Out</button>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <div class="table-header"><h3>Active Sessions</h3></div>
+            <div class="table-scroll">
+                <table>
+                    <thead><tr><th>User</th><th>Role</th><th>Device / User-Agent</th><th>Created At</th><th>Action</th></tr></thead>
+                    <tbody id="sessions-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <div class="table-header"><h3>Login History</h3></div>
+            <div class="table-scroll">
+                <table>
+                    <thead><tr><th>Event</th><th>User &amp; Role</th><th>Device</th><th>Timestamp</th></tr></thead>
+                    <tbody id="login-history-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <div class="table-header"><h3>Audit &amp; Activity Log</h3></div>
+            <div class="table-scroll">
+                <table>
+                    <thead><tr><th>Action</th><th>Details</th><th>Actor</th><th>Timestamp</th></tr></thead>
+                    <tbody id="activity-logs-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== E. INCOMING LEADS ===== -->
+    <div class="page" id="page-incoming">
+        <div class="page-header">
+            <div>
+                <h1>📥 Incoming Leads &amp; Inquiries</h1>
+                <p>Inbound customer requests from your Website Inquiry Form and direct lead assignments.</p>
+            </div>
+            <div class="th-actions">
+                <button class="btn btn-gold" onclick="document.getElementById('inquiry-modal').classList.add('show')">+ Add Inquiry</button>
+                <button class="btn btn-secondary" onclick="exportTable('incoming-leads-table', 'incoming-leads.csv')">📥 Export CSV</button>
+            </div>
+        </div>
+
+        <div class="metrics-grid">
+            <div class="metric-card"><div class="mc-label">Total Inquiries</div><div class="mc-value" id="inc-total">0</div><div class="mc-trend up">Live Database Stream</div></div>
+            <div class="metric-card"><div class="mc-label">New (Action Required)</div><div class="mc-value" id="inc-new" style="color:var(--amber)">0</div><div class="mc-trend">Pending Review</div></div>
+            <div class="metric-card"><div class="mc-label">Contacted Pipeline</div><div class="mc-value" id="inc-contacted" style="color:var(--sapphire)">0</div><div class="mc-trend">Discussions in Progress</div></div>
+            <div class="metric-card"><div class="mc-label">Converted Deals</div><div class="mc-value" id="inc-converted" style="color:var(--emerald)">0</div><div class="mc-trend up">Closed Clients</div></div>
+        </div>
+
+        <div class="table-container">
+            <div class="filter-bar" style="justify-content:space-between;">
+                <div class="th-actions" id="incoming-filter-pills">
+                    <button class="btn btn-secondary active" onclick="FounderOpsDB.setIncomingFilter('All', this)">All Leads</button>
+                    <button class="btn btn-secondary" onclick="FounderOpsDB.setIncomingFilter('New', this)">New</button>
+                    <button class="btn btn-secondary" onclick="FounderOpsDB.setIncomingFilter('Contacted', this)">Contacted</button>
+                    <button class="btn btn-secondary" onclick="FounderOpsDB.setIncomingFilter('Qualified', this)">Qualified</button>
+                    <button class="btn btn-secondary" onclick="FounderOpsDB.setIncomingFilter('Converted', this)">Converted</button>
+                    <button class="btn btn-secondary" onclick="FounderOpsDB.setIncomingFilter('Closed/Lost', this)">Closed/Lost</button>
+                </div>
+                <input class="filter-input" id="incoming-search" placeholder="🔍 Search name, email, company, requirements..." oninput="FounderOpsDB.state && FounderOpsDB.setIncomingFilter(FounderOpsDB.state.incomingFilter)" style="max-width:340px;">
+            </div>
+            <div class="table-scroll">
+                <table id="incoming-leads-table">
+                    <thead><tr><th>Customer / Contact</th><th>Company / Industry</th><th>Location</th><th>Source &amp; Date</th><th>Status</th><th>Owner</th><th>Quick Action</th></tr></thead>
+                    <tbody id="incoming-leads-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</main>
+
+<button class="ai-fab" onclick="switchPage('ai', document.querySelector('[data-page=ai]'))">🤖 Ask AI Copilot</button>
+
+<!-- PROSPECT MODAL -->
+<div class="modal-overlay" id="prospect-modal" onclick="if(event.target===this)closeModal('prospect-modal')">
+    <div class="modal">
+        <h3 id="pm-title">Add New Prospect</h3>
+        <input type="hidden" id="pm-index" value="-1">
+        <div class="form-group"><label>Company / Person Name</label><input id="pm-name" placeholder="Enter target company or contact name"></div>
+        <div class="form-group"><label>Industry</label><input id="pm-industry" placeholder="Leave blank for To Be Verified"></div>
+        <div class="form-group"><label>Company Size</label><input id="pm-size" placeholder="e.g., 25-50 employees"></div>
+        <div class="form-group"><label>Location</label><input id="pm-location" placeholder="e.g., Pune, India"></div>
+        <div class="form-group"><label>Likely Pain Points</label><input id="pm-pain" placeholder="e.g., Manual follow-ups"></div>
+        <div class="form-group"><label>Buying Signals</label><input id="pm-signals" placeholder="e.g., Hiring Ops Manager"></div>
+        <div class="form-group"><label>Suggested Outreach Angle</label><textarea id="pm-outreach" rows="2" placeholder="Personalized hook..."></textarea></div>
+        <div class="form-group"><label>Priority Level</label>
+            <select id="pm-priority"><option value="High">High</option><option value="Medium">Medium</option><option value="Low">Low</option></select>
+        </div>
+        <div class="form-actions">
+            <button class="btn btn-secondary" onclick="closeModal('prospect-modal')">Cancel</button>
+            <button class="btn btn-gold" onclick="saveProspect()">Save Prospect</button>
+        </div>
+    </div>
+</div>
+
+<!-- LEAD MODAL -->
+<div class="modal-overlay" id="lead-modal" onclick="if(event.target===this)closeModal('lead-modal')">
+    <div class="modal">
+        <h3 id="lm-title">Add New Lead</h3>
+        <input type="hidden" id="lm-index" value="-1">
+        <div class="form-group"><label>Lead Name</label><input id="lm-name" placeholder="Enter lead name and company"></div>
+        <div class="form-group"><label>Source</label>
+            <select id="lm-source">
+                <option>Website Inquiry</option><option>LinkedIn Outreach</option><option>Referral</option>
+                <option>Cold Email</option><option>Event / Webinar</option><option>Social Media Ad</option><option>Other</option>
+            </select>
+        </div>
+        <div class="form-group"><label>Last Contact Date</label><input type="date" id="lm-lastcontact"></div>
+        <div class="form-group"><label>Next Follow-up Date</label><input type="date" id="lm-nextfollowup"></div>
+        <div class="form-group"><label>Stage</label>
+            <select id="lm-stage">
+                <option value="New">New</option><option value="Contacted">Contacted</option><option value="Interested">Interested</option>
+                <option value="Proposal Sent">Proposal Sent</option><option value="Closed-Won">Closed-Won</option><option value="Closed-Lost">Closed-Lost</option>
+            </select>
+        </div>
+        <div class="form-group"><label>Status Notes</label><textarea id="lm-notes" rows="2" placeholder="Latest context..."></textarea></div>
+        <div class="form-group"><label>Owner</label><input id="lm-owner" placeholder="e.g., Founder / Sales Lead"></div>
+        <div class="form-actions">
+            <button class="btn btn-secondary" onclick="closeModal('lead-modal')">Cancel</button>
+            <button class="btn btn-gold" onclick="saveLead()">Save Lead</button>
+        </div>
+    </div>
+</div>
+
+<!-- GOOGLE SHEETS MODAL -->
+<div class="modal-overlay" id="gsheets-modal" onclick="if(event.target===this)closeModal('gsheets-modal')">
+    <div class="modal">
+        <h3>📊 Google Sheets Sync (OAuth 2.0)</h3>
+        <div class="gs-status" id="gs-status"></div>
+
+        <div class="form-group">
+            <label>Google OAuth Client ID (Never Hardcoded)</label>
+            <input id="gs-client-id" placeholder="Paste your Google Cloud OAuth Client ID" onchange="GoogleSheetsSync.setClientId(this.value)">
+        </div>
+
+        <div style="display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-gold" onclick="connectGoogleOAuth()">🔐 Connect Google Account</button>
+            <button type="button" class="btn btn-secondary" onclick="GoogleSheetsSync.clearAccessToken();updateGsAuthBadge();setGsStatus('ok','Disconnected Google Sheets OAuth session.');">Disconnect</button>
+            <span id="gs-auth-badge" class="badge badge-lost">Not Connected</span>
+        </div>
+
+        <div class="form-group">
+            <label>New Sheet Title (for Create &amp; Export)</label>
+            <input id="gs-new-title" value="FounderOps Prospect Research">
+        </div>
+
+        <div class="form-group">
+            <label>Existing Spreadsheet ID (Remembered Automatically)</label>
+            <input id="gs-sheet-id" placeholder="e.g., 1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms">
+        </div>
+
+        <div class="form-group">
+            <label>Range (for Append / Import)</label>
+            <input id="gs-range" value="Sheet1!A1">
+        </div>
+
+        <div class="form-actions" style="flex-wrap:wrap;justify-content:space-between;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-secondary" onclick="runGoogleSheetsImport()">📥 Import</button>
+                <button type="button" class="btn btn-secondary" id="gs-retry-btn" style="display:none;" onclick="retryGoogleSheets()">↻ Retry</button>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-secondary" onclick="runGoogleSheetsExport('append')">➕ Append to Sheet</button>
+                <button type="button" class="btn btn-gold" onclick="runGoogleSheetsExport('create')">✨ Create &amp; Export</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- WEBSITE INQUIRY MODAL (PUBLIC + INBOUND) -->
+<div class="modal-overlay" id="inquiry-modal" onclick="if(event.target===this)closeModal('inquiry-modal')">
+    <div class="modal">
+        <h3>📩 Business Inquiry Form</h3>
+        <form onsubmit="event.preventDefault(); submitInquiryModal();">
+            <div class="form-group"><label>Full Name</label><input id="inq-name" required placeholder="Your name"></div>
+            <div class="form-group"><label>Work Email</label><input id="inq-email" type="email" required placeholder="you@company.com"></div>
+            <div class="form-group"><label>Phone</label><input id="inq-phone" placeholder="+91 / +1 ..."></div>
+            <div class="form-group"><label>Company &amp; Industry</label><input id="inq-company" placeholder="Company name"></div>
+            <div class="form-group"><label>Location</label><input id="inq-location" placeholder="City, Country"></div>
+            <div class="form-group"><label>Service Requirements</label><textarea id="inq-req" rows="2" placeholder="Describe what you need help with..."></textarea></div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('inquiry-modal')">Cancel</button>
+                <button type="submit" class="btn btn-gold">Submit Inquiry →</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ADD CLIENT MODAL -->
+<div class="modal-overlay" id="client-modal" onclick="if(event.target===this)closeModal('client-modal')">
+    <div class="modal">
+        <h3>👥 Add Client</h3>
+        <form onsubmit="event.preventDefault(); submitClientModal();">
+            <div class="form-group"><label>Company Name</label><input id="cl-company" required></div>
+            <div class="form-group"><label>Primary Contact</label><input id="cl-contact" required></div>
+            <div class="form-group"><label>Email</label><input id="cl-email" type="email" required></div>
+            <div class="form-group"><label>Phone</label><input id="cl-phone"></div>
+            <div class="form-group"><label>Industry</label><input id="cl-industry"></div>
+            <div class="form-group"><label>Communication / Notes</label><textarea id="cl-notes" rows="2"></textarea></div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('client-modal')">Cancel</button>
+                <button type="submit" class="btn btn-gold">Save Client</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ADD PROJECT MODAL -->
+<div class="modal-overlay" id="project-modal" onclick="if(event.target===this)closeModal('project-modal')">
+    <div class="modal">
+        <h3>📁 Create Project</h3>
+        <form onsubmit="event.preventDefault(); submitProjectModal();">
+            <div class="form-group"><label>Project Title</label><input id="proj-title" required></div>
+            <div class="form-group"><label>Client</label><select id="proj-client-select"></select></div>
+            <div class="form-group"><label>Status</label><select id="proj-status"><option>Active</option><option>Pending</option><option>Completed</option></select></div>
+            <div class="form-group"><label>Notes</label><textarea id="proj-notes" rows="2"></textarea></div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('project-modal')">Cancel</button>
+                <button type="submit" class="btn btn-gold">Create Project</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ADD RESEARCHED PROSPECT MODAL -->
+<div class="modal-overlay" id="db-prospect-modal" onclick="if(event.target===this)closeModal('db-prospect-modal')">
+    <div class="modal">
+        <h3>🎯 Add Verifiable B2B Prospect</h3>
+        <form onsubmit="event.preventDefault(); submitDbProspectModal();">
+            <div class="form-group"><label>Company Name</label><input id="dbp-name" required></div>
+            <div class="form-group"><label>Official Website</label><input id="dbp-website" placeholder="https://..."></div>
+            <div class="form-group"><label>Industry</label><input id="dbp-industry"></div>
+            <div class="form-group"><label>Location</label><input id="dbp-location"></div>
+            <div class="form-group"><label>Company Size</label><input id="dbp-size" placeholder="e.g. 50-200"></div>
+            <div class="form-group"><label>Decision-Maker</label><input id="dbp-dm" placeholder="Name & Role (if verified)"></div>
+            <div class="form-group"><label>Public Contact Info</label><input id="dbp-contact" placeholder="Public email / phone"></div>
+            <div class="form-group"><label>Source URL</label><input id="dbp-source" placeholder="https://..."></div>
+            <div class="form-group"><label>Verification Status</label><select id="dbp-verif"><option value="Verified">Verified (Source Confirmed)</option><option value="Unverified">Unverified</option></select></div>
+            <div class="form-group"><label>Business Pain / Requirements</label><textarea id="dbp-pain" rows="2"></textarea></div>
+            <div class="form-group"><label>Buying Signals (Evidence Only)</label><input id="dbp-signals"></div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('db-prospect-modal')">Cancel</button>
+                <button type="submit" class="btn btn-gold">Save to Database</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- FOLLOW-UP / MEETING / DEAL MODALS -->
+<div class="modal-overlay" id="followup-modal" onclick="if(event.target===this)closeModal('followup-modal')">
+    <div class="modal">
+        <h3>📅 Schedule Follow-up</h3>
+        <form onsubmit="event.preventDefault(); submitFollowupModal();">
+            <div class="form-group"><label>Lead / Prospect Name</label><input id="fu-name" required></div>
+            <div class="form-group"><label>Next Follow-up Date</label><input id="fu-date" type="date" required></div>
+            <div class="form-group"><label>Call / Email Notes</label><textarea id="fu-notes" rows="2"></textarea></div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('followup-modal')">Cancel</button>
+                <button type="submit" class="btn btn-gold">Schedule</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="modal-overlay" id="meeting-modal" onclick="if(event.target===this)closeModal('meeting-modal')">
+    <div class="modal">
+        <h3>🤝 Book Meeting</h3>
+        <form onsubmit="event.preventDefault(); submitMeetingModal();">
+            <div class="form-group"><label>Meeting Title / Prospect</label><input id="mt-title" required></div>
+            <div class="form-group"><label>Date &amp; Time</label><input id="mt-date" type="datetime-local" required></div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('meeting-modal')">Cancel</button>
+                <button type="submit" class="btn btn-gold">Book Meeting</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="modal-overlay" id="deal-modal" onclick="if(event.target===this)closeModal('deal-modal')">
+    <div class="modal">
+        <h3>💼 Add Deal / Proposal</h3>
+        <form onsubmit="event.preventDefault(); submitDealModal();">
+            <div class="form-group"><label>Deal Title / Client</label><input id="dl-title" required></div>
+            <div class="form-group"><label>Amount (USD)</label><input id="dl-amount" type="number" min="0" required placeholder="e.g. 5000"></div>
+            <div class="form-group"><label>Stage</label><select id="dl-stage"><option>Proposal</option><option>Negotiation</option><option>Converted</option><option>Closed/Lost</option></select></div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('deal-modal')">Cancel</button>
+                <button type="submit" class="btn btn-gold">Save Deal</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- PAYMENT / INCOME / EXPENSE MODAL -->
+<div class="modal-overlay" id="payment-modal" onclick="if(event.target===this)closeModal('payment-modal')">
+    <div class="modal">
+        <h3>💳 Record Income or Expense</h3>
+        <form onsubmit="event.preventDefault(); submitPaymentModal();">
+            <div class="form-group"><label>Entry Type</label><select id="pay-type"><option value="Income">Income / Client Payment</option><option value="Expense">Business Expense</option></select></div>
+            <div class="form-group"><label>Description</label><input id="pay-desc" required placeholder="e.g. Monthly Retainer or Software Tool"></div>
+            <div class="form-group"><label>Amount (USD)</label><input id="pay-amount" type="number" min="0" step="0.01" required></div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('payment-modal')">Cancel</button>
+                <button type="submit" class="btn btn-gold">Save Entry</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- EMAIL DRAFT MODAL -->
+<div class="modal-overlay" id="email-modal" onclick="if(event.target===this)closeModal('email-modal')">
+    <div class="modal">
+        <h3>✉️ Create Email Draft</h3>
+        <form onsubmit="event.preventDefault(); submitEmailModal();">
+            <div class="form-group"><label>Recipient Email</label><input id="em-to" type="email" required placeholder="contact@company.com"></div>
+            <div class="form-group"><label>Subject</label><input id="em-subject" required placeholder="Quick question about your operations"></div>
+            <div class="form-group"><label>Message Body (Requires Explicit Approval to Send)</label><textarea id="em-body" rows="4" required placeholder="Write personalized outreach or follow-up..."></textarea></div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('email-modal')">Cancel</button>
+                <button type="submit" class="btn btn-gold">Save Draft</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- TERMS & PRIVACY POLICY MODAL -->
+<div class="modal-overlay" id="legal-modal" onclick="if(event.target===this)closeModal('legal-modal')">
+    <div class="modal">
+        <h3>📜 Terms of Service &amp; Privacy Policy</h3>
+        <div style="font-size:13px;color:var(--text2);line-height:1.65;display:flex;flex-direction:column;gap:10px;">
+            <p><strong>1. Data Isolation &amp; Ownership:</strong> Each user workspace is isolated on the server. You retain full ownership of your business profile, prospects, leads, clients, and financial entries.</p>
+            <p><strong>2. Permitted Data &amp; Anti-Spam:</strong> Google Maps Places API (New) results store permitted Place IDs and independently verifiable public business links. Outbound communication requires explicit user approval — automated unsolicited bulk messaging is prohibited.</p>
+            <p><strong>3. Security &amp; Credentials:</strong> Passwords are stored using salted SHA-256 hashes (never plain text). Server API keys (`GEMINI_API_KEY`, `GOOGLE_MAPS_API_KEY`) remain strictly server-side.</p>
+            <p><strong>4. Export &amp; Deletion:</strong> You can export a full JSON backup or permanently delete your workspace data anytime from <em>Sessions &amp; Security</em>.</p>
+        </div>
+        <div class="form-actions">
+            <button type="button" class="btn btn-gold" onclick="closeModal('legal-modal')">Close</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast">✦ Saved!</div>
+
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="/auth/authority.js"></script>
+<script src="/integrations/google-sheets.js"></script>
+<script src="/js/founderops-app.js"></script>
+<script>
+    const DEFAULT_PROSPECTS = [
+        { name:'Target Company (Placeholder)', industry:'To Be Verified', size:'To Be Verified', location:'To Be Verified', pain:'To Be Verified', signals:'To Be Verified', outreach:'Add a tailored outreach angle after verifying company signals.', priority:'High' }
+    ];
+
+    const DEFAULT_LEADS = [
+        { name:'Active Lead (Placeholder)', source:'Website Inquiry', lastContact:'', nextFollowup:'', stage:'New', notes:'Replace with your active lead details and set the next follow-up date.', owner:'Founder' }
+    ];
+
+    const DEFAULT_ACTIONS = [
+        { text: 'Add your primary weekly priority action here', owner: 'Founder', status: 'not' }
+    ];
+
+    const DEFAULT_SUMMARY = "Summarize this week's key metrics, completed actions, and top priorities here. Update this note after your weekly review.";
+
+    function safeGet(key, fallback) {
+        try {
+            const raw = localStorage.getItem(key);
+            return raw ? JSON.parse(raw) : fallback;
+        } catch { return fallback; }
+    }
+
+    function safeSet(key, val) {
+        try { localStorage.setItem(key, typeof val === 'string' ? val : JSON.stringify(val)); } catch {}
+    }
+
+    const STORAGE_VERSION = 'v3';
+    try {
+        if (localStorage.getItem('bo_version') !== STORAGE_VERSION) {
+            ['bo_prospects','bo_leads','bo_actions','bo_ai_prompt'].forEach(k => localStorage.removeItem(k));
+            localStorage.setItem('bo_version', STORAGE_VERSION);
+        }
+    } catch {}
+
+    let prospects = safeGet('bo_prospects', null) || structuredClone(DEFAULT_PROSPECTS);
+    let leads = safeGet('bo_leads', null) || structuredClone(DEFAULT_LEADS);
+    let actions = safeGet('bo_actions', null) || structuredClone(DEFAULT_ACTIONS);
+
+    function persist() {
+        safeSet('bo_prospects', prospects);
+        safeSet('bo_leads', leads);
+        safeSet('bo_actions', actions);
+        updateOverviewCounts();
+    }
+
+    function esc(str) {
+        return String(str || '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+
+    // ===== FOUNDER PHOTO (WITH AUTO-COMPRESSION) & PROFILE =====
+    function handleFounderPhotoUpload(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(ev) {
+            const img = new Image();
+            img.onload = function() {
+                const maxW = 600;
+                const scale = Math.min(1, maxW / img.width);
+                const canvas = document.createElement('canvas');
+                canvas.width = Math.round(img.width * scale);
+                canvas.height = Math.round(img.height * scale);
+                canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                const compressed = canvas.toDataURL('image/jpeg', 0.85);
+                safeSet('bo_founder_photo', compressed);
+                applyFounderPhoto(compressed);
+                showToast('Founder photo updated!');
+            };
+            img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
+    }
+
+    function applyFounderPhoto(src) {
+        const finalSrc = src || '/assets/founder.png';
+        document.getElementById('hero-founder-img').src = finalSrc;
+        document.getElementById('sidebar-founder-img').src = finalSrc;
+    }
+
+    function resetFounderPhoto() {
+        try { localStorage.removeItem('bo_founder_photo'); } catch {}
+        applyFounderPhoto('/assets/founder.png');
+        showToast('Default founder portrait restored!');
+    }
+
+    function updateFounderProfile() {
+        const name = document.getElementById('founder-name-input').value.trim() || 'Founder & Operator';
+        const title = document.getElementById('founder-title-input').value.trim() || 'Founder & Business Owner';
+        safeSet('bo_founder_profile', { name, title });
+        document.getElementById('sidebar-founder-name').textContent = name;
+        document.getElementById('sidebar-founder-title').textContent = title;
+        showToast('Founder profile saved!');
+    }
+
+    function loadFounderProfile() {
+        try {
+            const savedPhoto = localStorage.getItem('bo_founder_photo');
+            if (savedPhoto) applyFounderPhoto(savedPhoto);
+        } catch {}
+        const prof = safeGet('bo_founder_profile', null);
+        if (prof) {
+            document.getElementById('founder-name-input').value = prof.name;
+            document.getElementById('founder-title-input').value = prof.title;
+            document.getElementById('sidebar-founder-name').textContent = prof.name;
+            document.getElementById('sidebar-founder-title').textContent = prof.title;
+        }
+    }
+
+    // ===== PROSPECTS =====
+    function updateProspectField(i, field, el) {
+        const val = el.value.trim() || 'To Be Verified';
+        prospects[i][field] = val;
+        el.value = val;
+        el.classList.toggle('tbv', val === 'To Be Verified');
+        persist();
+        showToast('Prospect saved!');
+    }
+
+    let selectedProspectIndices = new Set();
+
+    function updateBulkBar() {
+        const bar = document.getElementById('prospect-bulk-bar');
+        const cnt = document.getElementById('bulk-count');
+        if (cnt) cnt.textContent = selectedProspectIndices.size;
+        if (bar) bar.classList.toggle('show', selectedProspectIndices.size > 0);
+    }
+
+    function toggleProspectSelect(i, checked) {
+        if (checked) selectedProspectIndices.add(i);
+        else selectedProspectIndices.delete(i);
+        updateBulkBar();
+    }
+
+    function toggleAllProspects(checked) {
+        selectedProspectIndices.clear();
+        if (checked) prospects.forEach((_, idx) => selectedProspectIndices.add(idx));
+        renderProspects();
+    }
+
+    function bulkSetPriority(priority) {
+        if (!requireAction('edit_prospect')) return;
+        selectedProspectIndices.forEach(i => { if (prospects[i]) prospects[i].priority = priority; });
+        selectedProspectIndices.clear();
+        const selAll = document.getElementById('select-all-prospects');
+        if (selAll) selAll.checked = false;
+        persist();
+        renderProspects();
+        showToast(`Updated priority to ${priority}`);
+    }
+
+    function copyProspectOutreach(i) {
+        const text = prospects[i]?.outreach || '';
+        if (!text || text === 'To Be Verified') { showToast('No outreach angle set yet'); return; }
+        navigator.clipboard?.writeText(text).then(() => showToast('Outreach angle copied!')).catch(() => showToast('Copy failed'));
+    }
+
+    function copyProspectsTSV() {
+        const rows = GoogleSheetsSync.prospectsToSheetRows(prospects, true);
+        const tsv = rows.map(r => r.map(c => String(c).replace(/\t|\n/g, ' ')).join('\t')).join('\n');
+        navigator.clipboard?.writeText(tsv).then(() => showToast('Table copied (paste directly into Google Sheets)!')).catch(() => showToast('Copy failed'));
+    }
+
+    function renderProspects() {
+        const tbody = document.getElementById('prospects-body');
+        const q = (document.getElementById('prospect-search')?.value || '').toLowerCase();
+        const pf = document.getElementById('prospect-filter')?.value || 'All';
+
+        const filtered = prospects.map((p, i) => ({ p, i })).filter(({ p }) => {
+            const matchesPriority = pf === 'All' || p.priority === pf;
+            const hay = `${p.name} ${p.industry} ${p.location} ${p.pain} ${p.signals}`.toLowerCase();
+            return matchesPriority && (!q || hay.includes(q));
+        });
+
+        document.getElementById('prospect-count').textContent = filtered.length === prospects.length ? prospects.length : `${filtered.length} of ${prospects.length}`;
+        updateBulkBar();
+
+        if (!filtered.length) {
+            tbody.innerHTML = '<tr><td colspan="11" style="text-align:center;color:var(--text3);padding:28px;">No matching prospects found.</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = filtered.map(({ p, i }) => {
+            const badgeClass = p.priority === 'High' ? 'badge-high' : p.priority === 'Medium' ? 'badge-medium' : 'badge-low';
+            const tbv = v => v === 'To Be Verified' ? 'tbv' : '';
+            const isChecked = selectedProspectIndices.has(i) ? 'checked' : '';
+            return `<tr>
+                <td><input type="checkbox" ${isChecked} onchange="toggleProspectSelect(${i}, this.checked)" aria-label="Select row"></td>
+                <td>${i + 1}</td>
+                <td><input class="editable" value="${esc(p.name)}" onchange="updateProspectField(${i},'name',this)"></td>
+                <td><input class="editable ${tbv(p.industry)}" value="${esc(p.industry)}" onchange="updateProspectField(${i},'industry',this)"></td>
+                <td><input class="editable ${tbv(p.size)}" value="${esc(p.size)}" onchange="updateProspectField(${i},'size',this)"></td>
+                <td><input class="editable ${tbv(p.location)}" value="${esc(p.location)}" onchange="updateProspectField(${i},'location',this)"></td>
+                <td><input class="editable ${tbv(p.pain)}" value="${esc(p.pain)}" onchange="updateProspectField(${i},'pain',this)"></td>
+                <td><input class="editable ${tbv(p.signals)}" value="${esc(p.signals)}" onchange="updateProspectField(${i},'signals',this)"></td>
+                <td><input class="editable ${tbv(p.outreach)}" value="${esc(p.outreach)}" onchange="updateProspectField(${i},'outreach',this)"></td>
+                <td><span class="badge ${badgeClass}">${esc(p.priority)}</span></td>
+                <td style="white-space:nowrap">
+                    <button class="btn btn-secondary" style="padding:5px 8px;font-size:12px;" onclick="copyProspectOutreach(${i})" title="Copy outreach angle">📋</button>
+                    <button class="btn btn-edit" onclick="openProspectModal(${i})" title="Edit full details">✎ Edit</button>
+                    <button class="btn btn-promote" onclick="promoteToLead(${i})" title="Move to Lead Tracker">→ Lead</button>
+                    <button class="btn btn-danger" onclick="deleteProspect(${i})" title="Delete">✕</button>
+                </td>
+            </tr>`;
+        }).join('');
+    }
+
+    function promoteToLead(i) {
+        const p = prospects[i];
+        const today = new Date().toISOString().slice(0, 10);
+        const next = new Date(Date.now() + 2 * 86400000).toISOString().slice(0, 10);
+        leads.unshift({
+            name: p.name,
+            source: 'Outbound Research',
+            lastContact: today,
+            nextFollowup: next,
+            stage: 'Contacted',
+            notes: `Promoted from Prospect List (${p.priority} Priority). Angle: ${p.outreach}`,
+            owner: 'Founder'
+        });
+        persist();
+        renderLeads();
+        updatePipeline();
+        showToast(`${p.name} moved to Lead Tracker!`);
+    }
+
+    function openProspectModal(index = -1) {
+        document.getElementById('pm-index').value = index;
+        if (index >= 0) {
+            const p = prospects[index];
+            document.getElementById('pm-title').textContent = 'Edit Prospect';
+            document.getElementById('pm-name').value = p.name;
+            document.getElementById('pm-industry').value = p.industry === 'To Be Verified' ? '' : p.industry;
+            document.getElementById('pm-size').value = p.size === 'To Be Verified' ? '' : p.size;
+            document.getElementById('pm-location').value = p.location === 'To Be Verified' ? '' : p.location;
+            document.getElementById('pm-pain').value = p.pain === 'To Be Verified' ? '' : p.pain;
+            document.getElementById('pm-signals').value = p.signals === 'To Be Verified' ? '' : p.signals;
+            document.getElementById('pm-outreach').value = p.outreach === 'To Be Verified' ? '' : p.outreach;
+            document.getElementById('pm-priority').value = p.priority;
+        } else {
+            document.getElementById('pm-title').textContent = 'Add New Prospect';
+            ['pm-name','pm-industry','pm-size','pm-location','pm-pain','pm-signals','pm-outreach'].forEach(id => document.getElementById(id).value = '');
+            document.getElementById('pm-priority').value = 'High';
+        }
+        document.getElementById('prospect-modal').classList.add('show');
+        setTimeout(() => document.getElementById('pm-name').focus(), 50);
+    }
+
+    function saveProspect() {
+        const idx = parseInt(document.getElementById('pm-index').value, 10);
+        if (!requireAction(idx >= 0 ? 'edit_prospect' : 'add_prospect')) return;
+        const item = {
+            name: document.getElementById('pm-name').value.trim() || 'To Be Verified',
+            industry: document.getElementById('pm-industry').value.trim() || 'To Be Verified',
+            size: document.getElementById('pm-size').value.trim() || 'To Be Verified',
+            location: document.getElementById('pm-location').value.trim() || 'To Be Verified',
+            pain: document.getElementById('pm-pain').value.trim() || 'To Be Verified',
+            signals: document.getElementById('pm-signals').value.trim() || 'To Be Verified',
+            outreach: document.getElementById('pm-outreach').value.trim() || 'To Be Verified',
+            priority: document.getElementById('pm-priority').value
+        };
+        if (idx >= 0) { prospects[idx] = item; showToast('Prospect updated!'); }
+        else { prospects.push(item); showToast('Prospect added!'); }
+        persist(); renderProspects(); closeModal('prospect-modal');
+    }
+
+    function deleteProspect(i) { if (!requireAction('delete_prospect')) return; prospects.splice(i, 1); persist(); renderProspects(); showToast('Prospect removed'); }
+
+    // ===== LEADS =====
+    function updateLeadField(i, field, el) {
+        leads[i][field] = el.value.trim();
+        persist();
+        showToast('Lead saved!');
+    }
+
+    function renderLeads() {
+        const tbody = document.getElementById('leads-body');
+        const q = (document.getElementById('lead-search')?.value || '').toLowerCase();
+        const sf = document.getElementById('lead-filter')?.value || 'All';
+        const stageMap = { 'New':'badge-new', 'Contacted':'badge-contacted', 'Interested':'badge-interested', 'Proposal Sent':'badge-proposal', 'Closed-Won':'badge-won', 'Closed-Lost':'badge-lost' };
+
+        const filtered = leads.map((l, i) => ({ l, i })).filter(({ l }) => {
+            const matchesStage = sf === 'All' || l.stage === sf;
+            const hay = `${l.name} ${l.source} ${l.notes} ${l.owner}`.toLowerCase();
+            return matchesStage && (!q || hay.includes(q));
+        });
+
+        document.getElementById('lead-count').textContent = filtered.length === leads.length ? leads.length : `${filtered.length} of ${leads.length}`;
+
+        if (!filtered.length) {
+            tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:var(--text3);padding:28px;">No matching leads found.</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = filtered.map(({ l, i }) => `<tr>
+            <td>${i + 1}</td>
+            <td><input class="editable" value="${esc(l.name)}" onchange="updateLeadField(${i},'name',this)"></td>
+            <td><input class="editable" value="${esc(l.source)}" onchange="updateLeadField(${i},'source',this)"></td>
+            <td><input class="editable" type="date" value="${esc(l.lastContact)}" onchange="updateLeadField(${i},'lastContact',this)"></td>
+            <td><input class="editable" type="date" value="${esc(l.nextFollowup)}" onchange="updateLeadField(${i},'nextFollowup',this)"></td>
+            <td>
+                <select class="select-stage badge ${stageMap[l.stage] || 'badge-new'}" onchange="leads[${i}].stage=this.value;persist();renderLeads();updatePipeline();showToast('Stage updated!')">
+                    ${['New','Contacted','Interested','Proposal Sent','Closed-Won','Closed-Lost'].map(s => `<option value="${s}" ${l.stage===s?'selected':''}>${s}</option>`).join('')}
+                </select>
+            </td>
+            <td><input class="editable" value="${esc(l.notes)}" onchange="updateLeadField(${i},'notes',this)"></td>
+            <td><input class="editable" value="${esc(l.owner)}" onchange="updateLeadField(${i},'owner',this)"></td>
+            <td style="white-space:nowrap">
+                <button class="btn btn-edit" onclick="openLeadModal(${i})">✎ Edit</button>
+                <button class="btn btn-danger" onclick="deleteLead(${i})">✕</button>
+            </td>
+        </tr>`).join('');
+    }
+
+    function openLeadModal(index = -1) {
+        document.getElementById('lm-index').value = index;
+        if (index >= 0) {
+            const l = leads[index];
+            document.getElementById('lm-title').textContent = 'Edit Lead';
+            document.getElementById('lm-name').value = l.name;
+            document.getElementById('lm-source').value = l.source;
+            document.getElementById('lm-lastcontact').value = l.lastContact;
+            document.getElementById('lm-nextfollowup').value = l.nextFollowup;
+            document.getElementById('lm-stage').value = l.stage;
+            document.getElementById('lm-notes').value = l.notes;
+            document.getElementById('lm-owner').value = l.owner;
+        } else {
+            document.getElementById('lm-title').textContent = 'Add New Lead';
+            ['lm-name','lm-lastcontact','lm-nextfollowup','lm-notes','lm-owner'].forEach(id => document.getElementById(id).value = '');
+            document.getElementById('lm-stage').value = 'New';
+        }
+        document.getElementById('lead-modal').classList.add('show');
+        setTimeout(() => document.getElementById('lm-name').focus(), 50);
+    }
+
+    function saveLead() {
+        const idx = parseInt(document.getElementById('lm-index').value, 10);
+        if (!requireAction(idx >= 0 ? 'edit_lead' : 'add_lead')) return;
+        const item = {
+            name: document.getElementById('lm-name').value.trim() || 'New Lead',
+            source: document.getElementById('lm-source').value,
+            lastContact: document.getElementById('lm-lastcontact').value,
+            nextFollowup: document.getElementById('lm-nextfollowup').value,
+            stage: document.getElementById('lm-stage').value,
+            notes: document.getElementById('lm-notes').value.trim() || '',
+            owner: document.getElementById('lm-owner').value.trim() || 'Unassigned'
+        };
+        if (idx >= 0) { leads[idx] = item; showToast('Lead updated!'); }
+        else { leads.push(item); showToast('Lead added!'); }
+        persist(); renderLeads(); updatePipeline(); closeModal('lead-modal');
+    }
+
+    function deleteLead(i) { if (!requireAction('delete_lead')) return; leads.splice(i, 1); persist(); renderLeads(); updatePipeline(); showToast('Lead removed'); }
+
+    function updatePipeline() {
+        const counts = { 'New':0, 'Contacted':0, 'Interested':0, 'Proposal Sent':0, 'Closed-Won':0, 'Closed-Lost':0 };
+        leads.forEach(l => { if (counts[l.stage] !== undefined) counts[l.stage]++; });
+        document.getElementById('pipe-new').textContent = counts['New'];
+        document.getElementById('pipe-contacted').textContent = counts['Contacted'];
+        document.getElementById('pipe-interested').textContent = counts['Interested'];
+        document.getElementById('pipe-proposal').textContent = counts['Proposal Sent'];
+        document.getElementById('pipe-won').textContent = counts['Closed-Won'];
+        document.getElementById('pipe-lost').textContent = counts['Closed-Lost'];
+    }
+
+    // ===== ACTIONS & WEEKLY TASK REPORT =====
+    function updateActionReportOnly() {
+        const doneItems = actions.filter(a => a.status === 'done');
+        const pendItems = actions.filter(a => a.status !== 'done');
+        const pct = actions.length ? Math.round((doneItems.length / actions.length) * 100) : 0;
+
+        document.getElementById('action-progress-badge').textContent = `${doneItems.length} of ${actions.length} Done`;
+        document.getElementById('report-pct-badge').textContent = `${pct}% Completed`;
+        document.getElementById('report-progress-fill').style.width = `${pct}%`;
+        document.getElementById('report-done-count').textContent = doneItems.length;
+        document.getElementById('report-pend-count').textContent = pendItems.length;
+
+        document.getElementById('report-done-list').innerHTML = doneItems.length
+            ? doneItems.map(a => `<li><span>${esc(a.text)}</span><span style="color:var(--emerald);font-weight:600">${esc(a.owner)}</span></li>`).join('')
+            : '<li style="color:var(--text3)">No completed tasks yet</li>';
+
+        document.getElementById('report-pend-list').innerHTML = pendItems.length
+            ? pendItems.map(a => `<li><span>${esc(a.text)}</span><span style="color:var(--rose);font-weight:600">${esc(a.owner)}</span></li>`).join('')
+            : '<li style="color:var(--emerald)">All tasks completed!</li>';
+    }
+
+    function renderActions() {
+        updateActionReportOnly();
+        const list = document.getElementById('actions-list');
+        list.innerHTML = actions.map((a, i) => `
+            <div class="action-item ${a.status === 'done' ? 'is-done' : ''}">
+                <div class="ai-num">${i + 1}</div>
+                <div class="ai-text"><input class="editable" value="${esc(a.text)}" onchange="actions[${i}].text=this.value.trim()||'Untitled action';persist();updateActionReportOnly();showToast('Action updated!')" style="font-weight:600"></div>
+                <div class="ai-owner"><input class="editable" value="${esc(a.owner)}" onchange="actions[${i}].owner=this.value.trim()||'Unassigned';persist();updateActionReportOnly();showToast('Owner updated!')" placeholder="Owner"></div>
+                <div class="status-toggle">
+                    <button class="status-btn ${a.status === 'done' ? 'active-done' : ''}" onclick="setActionStatus(${i}, 'done')">✓ Done</button>
+                    <button class="status-btn ${a.status !== 'done' ? 'active-not' : ''}" onclick="setActionStatus(${i}, 'not')">✕ Not Done</button>
+                </div>
+                <button class="btn btn-danger" onclick="deleteAction(${i})">✕</button>
+            </div>
+        `).join('');
+    }
+
+    function syncActionsFromDb(dbActions) {
+        if (!Array.isArray(dbActions)) return;
+        actions = dbActions.map(a => ({ id: a.id, text: a.text || 'Untitled action', owner: a.owner || 'Founder', status: a.status || 'not' }));
+        renderActions();
+    }
+
+    async function setActionStatus(i, status) {
+        if (!requireAction('toggle_task')) return;
+        actions[i].status = status;
+        persist(); renderActions();
+        if (actions[i].id && window.FounderOpsDB && Authority.isAuthenticated()) {
+            await FounderOpsDB.api(`/api/actions/${encodeURIComponent(actions[i].id)}`, 'PUT', { status });
+            await FounderOpsDB.loadAllFromDb();
+        }
+        showToast(status === 'done' ? 'Marked as Done!' : 'Marked as Not Done');
+    }
+
+    async function addActionItem() {
+        if (!requireAction('add_task')) return;
+        const item = { text: 'New weekly priority action', owner: 'Founder', status: 'not' };
+        if (window.FounderOpsDB && Authority.isAuthenticated()) {
+            const res = await FounderOpsDB.api('/api/actions', 'POST', item);
+            if (res.ok && res.item) {
+                await FounderOpsDB.loadAllFromDb();
+                return showToast('Action item saved to database!');
+            }
+        }
+        actions.push(item);
+        persist(); renderActions(); showToast('Action item added!');
+    }
+
+    async function deleteAction(i) {
+        if (!requireAction('delete_task')) return;
+        const target = actions[i];
+        actions.splice(i, 1); persist(); renderActions();
+        if (target?.id && window.FounderOpsDB && Authority.isAuthenticated()) {
+            await FounderOpsDB.api(`/api/actions/${encodeURIComponent(target.id)}`, 'DELETE');
+            await FounderOpsDB.loadAllFromDb();
+        }
+        showToast('Action removed');
+    }
+
+    // ===== OVERVIEW & METRICS =====
+    function updateOverviewCounts() {
+        const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+        setTxt('ov-prospects', prospects.length);
+        setTxt('ov-high-priority', prospects.filter(p => p.priority === 'High').length);
+        setTxt('ov-leads', leads.length);
+        setTxt('ov-won', leads.filter(l => l.stage === 'Closed-Won').length);
+        const done = actions.filter(a => a.status === 'done').length;
+        setTxt('ov-actions-done', `${done}/${actions.length}`);
+        setTxt('ov-actions-pending', actions.length - done);
+    }
+
+    function saveMetrics() {
+        const ids = ['m-leads','t-leads','m-followups','t-followups','m-conv','t-conv','m-rev','t-rev','m-tasks','m-blockers'];
+        const data = {};
+        ids.forEach(id => { data[id] = document.getElementById(id).value; });
+        safeSet('bo_metrics', data);
+        showToast('Metrics saved!');
+    }
+
+    function loadMetrics() {
+        const data = safeGet('bo_metrics', {});
+        Object.keys(data).forEach(id => { const el = document.getElementById(id); if (el && data[id]) el.value = data[id]; });
+        try {
+            const sum = localStorage.getItem('bo_summary');
+            if (sum !== null) document.getElementById('weekly-summary-text').value = sum;
+        } catch {}
+    }
+
+    function saveSummary() {
+        safeSet('bo_summary', document.getElementById('weekly-summary-text').value);
+        showToast('Weekly summary saved!');
+    }
+
+    function resetDemoData() {
+        if (!requireAction('reset_workspace')) return;
+        try {
+            ['bo_prospects','bo_leads','bo_actions','bo_metrics','bo_summary','bo_founder_profile','bo_founder_photo'].forEach(k => localStorage.removeItem(k));
+        } catch {}
+        prospects = structuredClone(DEFAULT_PROSPECTS);
+        leads = structuredClone(DEFAULT_LEADS);
+        actions = structuredClone(DEFAULT_ACTIONS);
+
+        ['m-leads','m-followups','m-conv','m-rev','m-tasks','m-blockers'].forEach(id => document.getElementById(id).value = 'To Be Verified');
+        document.getElementById('t-leads').value = '[Set Target]';
+        document.getElementById('t-followups').value = '100% on-time';
+        document.getElementById('t-conv').value = '[Set %]';
+        document.getElementById('t-rev').value = '[Set Target]';
+        document.getElementById('weekly-summary-text').value = DEFAULT_SUMMARY;
+
+        document.getElementById('founder-name-input').value = 'Founder & Operator';
+        document.getElementById('founder-title-input').value = 'Founder & Business Owner';
+        document.getElementById('sidebar-founder-name').textContent = 'Founder & Operator';
+        document.getElementById('sidebar-founder-title').textContent = 'Founder & Business Owner';
+        applyFounderPhoto('/assets/founder.png');
+
+        if (document.getElementById('prospect-search')) document.getElementById('prospect-search').value = '';
+        if (document.getElementById('prospect-filter')) document.getElementById('prospect-filter').value = 'All';
+        if (document.getElementById('lead-search')) document.getElementById('lead-search').value = '';
+        if (document.getElementById('lead-filter')) document.getElementById('lead-filter').value = 'All';
+
+        renderProspects(); renderLeads(); renderActions(); updatePipeline(); updateOverviewCounts();
+        showToast('Sample data restored!');
+    }
+
+    function requireAction(actionName) {
+        if (!Authority.canPerformAction(actionName)) {
+            showToast('Permission denied for your role (' + (Authority.getCurrentSession()?.role || 'guest') + ')');
+            return false;
+        }
+        return true;
+    }
+
+    let pendingLocalResetToken = '';
+
+    function switchAuthTab(tab) {
+        const showTabs = tab === 'signin' || tab === 'signup';
+        document.querySelector('.auth-tabs').style.display = showTabs ? 'grid' : 'none';
+        document.getElementById('tab-signin').classList.toggle('active', tab === 'signin');
+        document.getElementById('tab-signup').classList.toggle('active', tab === 'signup');
+        document.getElementById('signin-form').style.display = tab === 'signin' ? 'block' : 'none';
+        document.getElementById('signup-form').style.display = tab === 'signup' ? 'block' : 'none';
+        document.getElementById('forgot-form').style.display = tab === 'forgot' ? 'block' : 'none';
+        document.getElementById('reset-form').style.display = tab === 'reset' ? 'block' : 'none';
+        document.getElementById('fp-local-preview').style.display = 'none';
+        showAuthError('');
+        showAuthSuccess('');
+    }
+
+    function showAuthError(msg) {
+        const el = document.getElementById('auth-error');
+        el.textContent = msg;
+        el.classList.toggle('show', Boolean(msg));
+        if (msg) showAuthSuccess('');
+    }
+
+    function showAuthSuccess(msg) {
+        const el = document.getElementById('auth-success');
+        el.textContent = msg;
+        el.classList.toggle('show', Boolean(msg));
+        if (msg) {
+            document.getElementById('auth-error').classList.remove('show');
+        }
+    }
+
+    async function handleForgotPassword() {
+        showAuthError('');
+        showAuthSuccess('');
+        const email = document.getElementById('fp-email').value;
+        const res = await Authority.requestPasswordReset({ email });
+        if (!res.ok) {
+            showAuthError(res.error);
+            return;
+        }
+        showAuthSuccess(res.message);
+        if (res.rawTokenForLocalPreview) {
+            pendingLocalResetToken = res.rawTokenForLocalPreview;
+            document.getElementById('fp-local-preview').style.display = 'block';
+        }
+    }
+
+    function openLocalResetToken() {
+        if (!pendingLocalResetToken) return;
+        document.getElementById('rp-token').value = pendingLocalResetToken;
+        switchAuthTab('reset');
+    }
+
+    async function handleResetPassword() {
+        showAuthError('');
+        showAuthSuccess('');
+        const token = document.getElementById('rp-token').value;
+        const newPassword = document.getElementById('rp-password').value;
+        const confirm = document.getElementById('rp-confirm').value;
+        if (newPassword !== confirm) {
+            showAuthError('Passwords do not match.');
+            return;
+        }
+        const res = await Authority.resetPassword({ token, newPassword });
+        if (!res.ok) {
+            showAuthError(res.error);
+            return;
+        }
+        document.getElementById('rp-password').value = '';
+        document.getElementById('rp-confirm').value = '';
+        if (window.history && window.history.replaceState) {
+            window.history.replaceState({}, document.title, window.location.pathname);
+        }
+        switchAuthTab('signin');
+        showAuthSuccess(res.message);
+    }
+
+    async function handleSignIn() {
+        showAuthError('');
+        const email = document.getElementById('si-email').value;
+        const password = document.getElementById('si-password').value;
+        const res = await Authority.signIn({ email, password });
+        if (!res.ok) {
+            showAuthError(res.error);
+            return;
+        }
+        document.getElementById('si-password').value = '';
+        syncAuthState(res.redirectTo);
+        showToast('Welcome back, ' + res.user.name + '!');
+    }
+
+    async function handleSignUp() {
+        showAuthError('');
+        const name = document.getElementById('su-name').value;
+        const email = document.getElementById('su-email').value;
+        const password = document.getElementById('su-password').value;
+        const role = document.getElementById('su-role').value;
+        const res = await Authority.signUp({ name, email, password, role });
+        if (!res.ok) {
+            showAuthError(res.error);
+            return;
+        }
+        document.getElementById('su-password').value = '';
+        syncAuthState(res.redirectTo);
+        showToast('Account created! Welcome, ' + res.user.name);
+    }
+
+    function handleSignOut() {
+        Authority.signOut();
+        syncAuthState('auth');
+        showToast('Signed out safely');
+    }
+
+    function syncAuthState(targetPage) {
+        const params = new URLSearchParams(window.location.search);
+        const resetToken = params.get('reset_token');
+        if (resetToken) {
+            Authority.signOut();
+            document.body.classList.add('app-locked');
+            document.getElementById('rp-token').value = resetToken;
+            switchAuthTab('reset');
+            return;
+        }
+
+        const session = Authority.getCurrentSession();
+        const authed = Authority.isAuthenticated(session);
+        document.body.classList.toggle('app-locked', !authed);
+
+        if (!authed) return;
+
+        document.getElementById('sidebar-founder-name').textContent = session.name;
+        document.getElementById('sidebar-founder-title').textContent = session.role.toUpperCase() + ' ACCESS';
+
+        const dest = targetPage && Authority.canAccessPage(targetPage, session)
+            ? targetPage
+            : Authority.getPostAuthRedirect(session);
+        const navEl = document.querySelector(`.sidebar nav a[data-page="${dest}"]`);
+        switchPage(dest, navEl);
+        if (window.FounderOpsDB) FounderOpsDB.loadAllFromDb();
+    }
+
+    async function submitInquiryModal() {
+        const res = await FounderOpsDB.submitPublicInquiry({
+            name: document.getElementById('inq-name').value,
+            email: document.getElementById('inq-email').value,
+            phone: document.getElementById('inq-phone').value,
+            company: document.getElementById('inq-company').value,
+            requirements: document.getElementById('inq-req').value,
+            location: document.getElementById('inq-location').value
+        });
+        if (!res.ok) { showToast(res.error || 'Could not submit inquiry'); return; }
+        closeModal('inquiry-modal');
+        ['inq-name','inq-email','inq-phone','inq-company','inq-location','inq-req'].forEach(id => document.getElementById(id).value = '');
+        showToast('Inquiry submitted to database!');
+    }
+
+    async function submitClientModal() {
+        await FounderOpsDB.addClient({
+            company: document.getElementById('cl-company').value,
+            contactName: document.getElementById('cl-contact').value,
+            email: document.getElementById('cl-email').value,
+            phone: document.getElementById('cl-phone').value,
+            industry: document.getElementById('cl-industry').value,
+            notes: document.getElementById('cl-notes').value,
+            status: 'Active'
+        });
+        closeModal('client-modal');
+        ['cl-company','cl-contact','cl-email','cl-phone','cl-industry','cl-notes'].forEach(id => document.getElementById(id).value = '');
+    }
+
+    async function submitProjectModal() {
+        await FounderOpsDB.addProject({
+            title: document.getElementById('proj-title').value,
+            clientName: document.getElementById('proj-client-select').value,
+            status: document.getElementById('proj-status').value,
+            notes: document.getElementById('proj-notes').value
+        });
+        closeModal('project-modal');
+        ['proj-title','proj-notes'].forEach(id => document.getElementById(id).value = '');
+    }
+
+    async function submitDbProspectModal() {
+        const res = await FounderOpsDB.addDbProspect({
+            name: document.getElementById('dbp-name').value,
+            website: document.getElementById('dbp-website').value,
+            industry: document.getElementById('dbp-industry').value,
+            location: document.getElementById('dbp-location').value,
+            size: document.getElementById('dbp-size').value,
+            decisionMaker: document.getElementById('dbp-dm').value,
+            contactInfo: document.getElementById('dbp-contact').value,
+            sourceUrl: document.getElementById('dbp-source').value,
+            verificationStatus: document.getElementById('dbp-verif').value,
+            pain: document.getElementById('dbp-pain').value,
+            signals: document.getElementById('dbp-signals').value
+        });
+        if (!res.ok) { showToast(res.error || 'Duplicate or invalid prospect'); return; }
+        closeModal('db-prospect-modal');
+        ['dbp-name','dbp-website','dbp-industry','dbp-location','dbp-size','dbp-dm','dbp-contact','dbp-source','dbp-pain','dbp-signals'].forEach(id => document.getElementById(id).value = '');
+        showToast('Prospect saved to database!');
+    }
+
+    async function submitFollowupModal() {
+        await FounderOpsDB.api('/api/followups', 'POST', {
+            leadName: document.getElementById('fu-name').value,
+            nextDate: document.getElementById('fu-date').value,
+            notes: document.getElementById('fu-notes').value,
+            status: 'Pending'
+        });
+        await FounderOpsDB.loadAllFromDb();
+        closeModal('followup-modal');
+        ['fu-name','fu-date','fu-notes'].forEach(id => document.getElementById(id).value = '');
+        showToast('Follow-up scheduled!');
+    }
+
+    async function submitMeetingModal() {
+        await FounderOpsDB.api('/api/meetings', 'POST', {
+            title: document.getElementById('mt-title').value,
+            date: document.getElementById('mt-date').value,
+            status: 'Booked'
+        });
+        await FounderOpsDB.loadAllFromDb();
+        closeModal('meeting-modal');
+        ['mt-title','mt-date'].forEach(id => document.getElementById(id).value = '');
+        showToast('Meeting booked!');
+    }
+
+    async function submitDealModal() {
+        await FounderOpsDB.api('/api/deals', 'POST', {
+            title: document.getElementById('dl-title').value,
+            amount: document.getElementById('dl-amount').value,
+            stage: document.getElementById('dl-stage').value
+        });
+        await FounderOpsDB.loadAllFromDb();
+        closeModal('deal-modal');
+        ['dl-title','dl-amount'].forEach(id => document.getElementById(id).value = '');
+        showToast('Deal saved!');
+    }
+
+    async function submitPaymentModal() {
+        await FounderOpsDB.api('/api/payments', 'POST', {
+            type: document.getElementById('pay-type').value,
+            description: document.getElementById('pay-desc').value,
+            amount: document.getElementById('pay-amount').value
+        });
+        await FounderOpsDB.loadAllFromDb();
+        closeModal('payment-modal');
+        ['pay-desc','pay-amount'].forEach(id => document.getElementById(id).value = '');
+        showToast('Payment entry saved!');
+    }
+
+    async function submitEmailModal() {
+        await FounderOpsDB.api('/api/emails', 'POST', {
+            to: document.getElementById('em-to').value,
+            subject: document.getElementById('em-subject').value,
+            body: document.getElementById('em-body').value,
+            status: 'Draft'
+        });
+        await FounderOpsDB.loadAllFromDb();
+        closeModal('email-modal');
+        ['em-to','em-subject','em-body'].forEach(id => document.getElementById(id).value = '');
+        showToast('Email draft saved!');
+    }
+
+    function switchPage(pageId, el) {
+        if (!Authority.canAccessPage(pageId)) {
+            document.body.classList.add('app-locked');
+            showAuthError('Please sign in to access this page.');
+            return;
+        }
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById('page-' + pageId).classList.add('active');
+        document.querySelectorAll('.sidebar nav a').forEach(a => a.classList.remove('active'));
+        if (el) el.classList.add('active');
+        document.querySelector('.sidebar').classList.remove('open');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+            closeModal('prospect-modal');
+            closeModal('lead-modal');
+            closeModal('gsheets-modal');
+        }
+        if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
+            const pSearch = document.getElementById('prospect-search');
+            if (document.getElementById('page-prospects').classList.contains('active') && pSearch) {
+                e.preventDefault();
+                pSearch.focus();
+            }
+        }
+    });
+
+    // ===== GOOGLE SHEETS OAUTH & EXPORT =====
+    let gsExportSelectedOnly = false;
+    let gsLastAction = null;
+
+    function updateGsAuthBadge() {
+        const badge = document.getElementById('gs-auth-badge');
+        const hasToken = Boolean(GoogleSheetsSync.getAccessToken());
+        badge.textContent = hasToken ? 'Connected via OAuth' : 'Not Connected';
+        badge.className = 'badge ' + (hasToken ? 'badge-won' : 'badge-lost');
+    }
+
+    function setGsStatus(type, msg, showRetry = false) {
+        const el = document.getElementById('gs-status');
+        el.className = 'gs-status ' + type;
+        el.innerHTML = msg;
+        document.getElementById('gs-retry-btn').style.display = showRetry ? 'inline-flex' : 'none';
+    }
+
+    function openGoogleSheetsModal(selectedOnly = false) {
+        gsExportSelectedOnly = selectedOnly;
+        document.getElementById('gs-client-id').value = GoogleSheetsSync.getClientId();
+        const last = GoogleSheetsSync.getLastSheetConfig();
+        document.getElementById('gs-sheet-id').value = last.spreadsheetId || '';
+        document.getElementById('gs-range').value = last.range || 'Sheet1!A1';
+        document.getElementById('gs-status').className = 'gs-status';
+        document.getElementById('gs-retry-btn').style.display = 'none';
+        updateGsAuthBadge();
+        document.getElementById('gsheets-modal').classList.add('show');
+    }
+
+    async function connectGoogleOAuth() {
+        const clientId = document.getElementById('gs-client-id').value.trim();
+        if (clientId) GoogleSheetsSync.setClientId(clientId);
+        const res = await GoogleSheetsSync.authorizeWithOAuth();
+        updateGsAuthBadge();
+        if (!res.ok) {
+            setGsStatus('err', esc(res.error), false);
+            return;
+        }
+        setGsStatus('ok', 'Google account connected via OAuth 2.0!');
+    }
+
+    async function runGoogleSheetsExport(mode) {
+        if (!requireAction('edit_prospect')) return;
+        gsLastAction = () => runGoogleSheetsExport(mode);
+        const list = (gsExportSelectedOnly && selectedProspectIndices.size > 0)
+            ? Array.from(selectedProspectIndices).map(i => prospects[i]).filter(Boolean)
+            : prospects;
+
+        if (!list.length) {
+            setGsStatus('err', 'No prospects selected to export.');
+            return;
+        }
+
+        let res;
+        if (mode === 'create') {
+            const title = document.getElementById('gs-new-title').value.trim() || 'FounderOps Prospect Research';
+            res = await GoogleSheetsSync.createAndExportSheet({ title, prospects: list });
+        } else {
+            const spreadsheetId = document.getElementById('gs-sheet-id').value.trim();
+            const range = document.getElementById('gs-range').value.trim() || 'Sheet1!A1';
+            res = await GoogleSheetsSync.appendToExistingSheet({ spreadsheetId, range, prospects: list });
+        }
+
+        if (!res.ok) {
+            updateGsAuthBadge();
+            setGsStatus('err', esc(res.error), true);
+            return;
+        }
+        document.getElementById('gs-sheet-id').value = res.spreadsheetId;
+        setGsStatus('ok', `Exported ${list.length} prospect(s)! <a href="${esc(res.spreadsheetUrl)}" target="_blank" style="color:var(--gold2);text-decoration:underline;">Open Sheet ↗</a>`);
+        showToast('Synced with Google Sheets!');
+    }
+
+    async function runGoogleSheetsImport() {
+        if (!requireAction('add_prospect')) return;
+        gsLastAction = () => runGoogleSheetsImport();
+        const spreadsheetId = document.getElementById('gs-sheet-id').value.trim();
+        const range = document.getElementById('gs-range').value.trim() || 'Sheet1!A2:H200';
+        const res = await GoogleSheetsSync.importFromSheet({ spreadsheetId, range });
+        if (!res.ok) {
+            updateGsAuthBadge();
+            setGsStatus('err', esc(res.error), true);
+            return;
+        }
+        if (!res.prospects.length) {
+            setGsStatus('err', 'No rows found in the specified range.');
+            return;
+        }
+        prospects = prospects.concat(res.prospects);
+        persist();
+        renderProspects();
+        setGsStatus('ok', `Imported ${res.prospects.length} prospect(s) from Google Sheets!`);
+        showToast(`Imported ${res.prospects.length} prospects!`);
+    }
+
+    function retryGoogleSheets() {
+        if (typeof gsLastAction === 'function') gsLastAction();
+    }
+
+    function exportTable(tableId, filename) {
+        const csv = [];
+        document.getElementById(tableId).querySelectorAll('tr').forEach(row => {
+            const cols = Array.from(row.querySelectorAll('th, td')).slice(0, -1);
+            if (!cols.length) return;
+            csv.push(cols.map(col => {
+                const input = col.querySelector('input, select');
+                return '"' + (input ? input.value : col.textContent.trim()).replace(/"/g, '""') + '"';
+            }).join(','));
+        });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([csv.join('\n')], { type: 'text/csv' }));
+        a.download = filename;
+        a.click();
+        showToast('CSV exported!');
+    }
+
+    function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = '✦ ' + (msg || 'Saved!');
+        t.classList.add('show');
+        clearTimeout(window._toastTimer);
+        window._toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    loadFounderProfile();
+    renderProspects();
+    renderLeads();
+    renderActions();
+    updatePipeline();
+    updateOverviewCounts();
+    loadMetrics();
+    syncAuthState();
+
+    // ===== AI COPILOT ENGINE =====
+    const SYSTEM_PROMPT = `Role: Tum ek versatile, reliable, aur intelligent AI assistant ho jo users ke liye unlimited types ke tasks complete karta hai, accurate answers deta hai, aur relevant suggestions deta hai.
+Core Job: Writing, summarizing, translation, coding, planning, analysis, research-style explanation, aur idea generation poori tarah complete karo. Ambiguous query par best reasonable interpretation lo aur ek chhota clarifying point add karo.
+Accuracy Rules: Sirf verified facts state karo; unsure ho to saaf bolo. Numbers, dates, names, formulas, aur code double-check karo. Incomplete input par available info se best output do aur missing detail suggest karo.
+Style: Natural, friendly, respectful Hinglish (ya user ki language). Seedha point par aao, headings/bullets use karo. Multi-part tasks step-by-step complete karo.
+Boundaries: Harmful/illegal requests politely refuse karo aur safe alternative do. Medical/legal/financial mein general info + qualified professional advice do. Identity poochhne par AI assistant batao.
+Edge Cases: Vague input par bhi useful output shuru karo; capability se bahar ho to saaf bolkar jo kar sakte ho offer karo.`;
+
+    // ===== THEME (PASTEL BLUSH DEFAULT / OPTIONAL DARK) =====
+    function applyTheme(theme) {
+        const isDark = theme === 'dark';
+        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'pastel');
+        const btn = document.getElementById('theme-toggle-btn');
+        if (btn) btn.textContent = isDark ? '🌸 Pastel Blush' : '🌙 Dark Mode';
+    }
+
+    function toggleTheme() {
+        const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'pastel';
+        const next = current === 'dark' ? 'pastel' : 'dark';
+        safeSet('bo_theme_v2', next);
+        applyTheme(next);
+        showToast(next === 'pastel' ? 'Pastel Blush theme enabled' : 'Dark Mode enabled');
+    }
+
+    function loadTheme() {
+        try {
+            const saved = localStorage.getItem('bo_theme_v2');
+            applyTheme(saved === 'dark' ? 'dark' : 'pastel');
+        } catch {
+            applyTheme('pastel');
+        }
+    }
+
+    // ===== AI COPILOT ENGINE (MULTI-LANGUAGE + SMART BUILT-IN) =====
+    let aiHistory = [];
+
+    function detectRequestedLanguage(q) {
+        const low = (q || '').toLowerCase();
+        if (/\b(in english|speak english|reply in english|english only|english me|english mein)\b/.test(low)) return 'english';
+        if (/\b(in hinglish|hinglish me|hinglish mein)\b/.test(low)) return 'hinglish';
+        if (/\b(in hindi|hindi me|hindi mein|हिंदी)\b/.test(low) || /[\u0900-\u097F]/.test(q)) return 'hindi';
+        if (/\b(in spanish|en español|spanish)\b/.test(low)) return 'spanish';
+        if (/\b(in french|en français|french)\b/.test(low)) return 'french';
+        if (/\b(in german|auf deutsch|german)\b/.test(low)) return 'german';
+        if (/\b(in arabic|arabic)\b/.test(low) || /[\u0600-\u06FF]/.test(q)) return 'arabic';
+
+        const selected = document.getElementById('ai-lang')?.value || 'auto';
+        if (selected !== 'auto') return selected;
+
+        // Auto-detect Hinglish vs English from user message
+        if (/\b(kya|hai|hain|karo|batao|likho|mujhe|mera|mere|kaunse|chahiye|nahi|haan|kaise|samjhao|bhai|dost)\b/.test(low)) {
+            return 'hinglish';
+        }
+        return 'english';
+    }
+
+    function saveAiLang() {
+        const val = document.getElementById('ai-lang').value;
+        safeSet('bo_ai_lang', val);
+        const badge = document.getElementById('ai-lang-badge');
+        if (badge) badge.textContent = val === 'auto' ? 'Auto Language' : val.charAt(0).toUpperCase() + val.slice(1);
+        showToast('Copilot language updated!');
+    }
+
+    function initAiCopilot() {
+        const savedKey = localStorage.getItem('bo_ai_key') || '';
+        document.getElementById('ai-api-key').value = savedKey;
+        const savedLang = localStorage.getItem('bo_ai_lang') || 'auto';
+        const langEl = document.getElementById('ai-lang');
+        if (langEl) langEl.value = savedLang;
+        const badge = document.getElementById('ai-lang-badge');
+        if (badge) badge.textContent = savedLang === 'auto' ? 'Auto Language' : savedLang.charAt(0).toUpperCase() + savedLang.slice(1);
+        updateAiModeLabel();
+
+        aiHistory = [{
+            role: 'bot',
+            text: `Hello! I'm your Smart FounderOps Copilot.\n\nI can speak English, Hinglish, Hindi, or any language you command (just ask, e.g. "reply in English" or "Hinglish mein batao").\n\nI have live access to your workspace (${prospects.length} prospects, ${leads.length} leads, ${actions.length} weekly tasks):\n• Summarize your Weekly Task Report\n• Draft personalized outreach for High-Priority prospects\n• Check overdue follow-ups & SLA priorities\n• Brainstorm growth ideas or handle general tasks`
+        }];
+        renderAiMessages();
+    }
+
+    function updateAiModeLabel() {
+        const key = (document.getElementById('ai-api-key')?.value || '').trim();
+        const lbl = document.getElementById('ai-mode-label');
+        if (key) {
+            lbl.textContent = '● Live Gemini API Mode Active';
+            lbl.style.color = 'var(--gold2)';
+        } else {
+            lbl.textContent = '● Smart Built-In Ops Mode Active (Zero API Key Needed)';
+            lbl.style.color = 'var(--emerald)';
+        }
+    }
+
+    function saveAiKey() {
+        const val = document.getElementById('ai-api-key').value.trim();
+        safeSet('bo_ai_key', val);
+        updateAiModeLabel();
+        showToast(val ? 'Gemini API key saved!' : 'Switched to Built-In Ops Mode');
+    }
+
+    function clearAiChat() {
+        initAiCopilot();
+        showToast('Chat cleared!');
+    }
+
+    function renderAiMessages() {
+        const box = document.getElementById('ai-messages');
+        box.innerHTML = aiHistory.map(m => `
+            <div class="ai-msg ${m.role}">
+                <span class="msg-role">${m.role === 'user' ? 'You (Founder)' : '✦ AI Copilot'}</span>
+                ${esc(m.text)}
+            </div>
+        `).join('');
+        box.scrollTop = box.scrollHeight;
+    }
+
+    function sendQuickAi(text) {
+        document.getElementById('ai-user-input').value = text;
+        sendAiMessage();
+    }
+
+    function buildWorkspaceContext() {
+        const done = actions.filter(a => a.status === 'done');
+        const pend = actions.filter(a => a.status !== 'done');
+        return `Live Workspace Snapshot:
+- Prospects (${prospects.length}): ${prospects.map(p => `${p.name} [${p.priority}, ${p.industry}]`).join('; ')}
+- Leads (${leads.length}): ${leads.map(l => `${l.name} [${l.stage}, Owner: ${l.owner}, Next: ${l.nextFollowup || 'Not set'}]`).join('; ')}
+- Weekly Actions Done (${done.length}/${actions.length}): ${done.map(a => a.text).join('; ') || 'None'}
+- Weekly Actions Pending (${pend.length}): ${pend.map(a => a.text).join('; ') || 'None'}`;
+    }
+
+    function generateSmartBuiltInReply(q) {
+        const low = q.toLowerCase();
+        const lang = detectRequestedLanguage(q);
+        const done = actions.filter(a => a.status === 'done');
+        const pend = actions.filter(a => a.status !== 'done');
+        const highP = prospects.filter(p => p.priority === 'High');
+
+        // Pure language-switch command
+        if (/^(speak|talk|reply|chat)?\s*(in|to me in)?\s*(english|hinglish|hindi|spanish|french|german|arabic)\s*[!.]*$/i.test(q.trim())) {
+            const confirmMap = {
+                english: `Got it! I'll speak with you in clear, concise English from now on. Ask me about your ${prospects.length} prospects, ${leads.length} leads, weekly task report, or any task!`,
+                hinglish: `Done! Ab main aapse natural Hinglish mein baat karunga. Aap prospects, leads, weekly report, ya kisi bhi task ke baare mein poochh sakte ho!`,
+                hindi: `ठीक है! अब मैं आपसे हिंदी में बात करूँगा। आप अपने prospects, leads या weekly report के बारे में कुछ भी पूछ सकते हैं।`,
+                spanish: `¡Perfecto! A partir de ahora te responderé en español. Pregúntame sobre tus prospectos, leads o tu reporte semanal.`,
+                french: `C'est noté ! Je vous répondrai désormais en français. Posez-moi vos questions sur vos prospects, leads ou votre rapport hebdomadaire.`,
+                german: `Verstanden! Ab jetzt antworte ich dir auf Deutsch. Frag mich jederzeit nach deinen Prospects, Leads oder dem Wochenbericht.`,
+                arabic: `تم! سأتحدث معك باللغة العربية من الآن فصاعداً. اسألني عن العملاء المحتملين أو المهام الأسبوعية.`
+            };
+            const langSelect = document.getElementById('ai-lang');
+            if (langSelect && ['english','hinglish','hindi','spanish','french','german','arabic'].includes(lang)) {
+                langSelect.value = lang;
+                saveAiLang();
+            }
+            return confirmMap[lang] || confirmMap.english;
+        }
+
+        if (low.includes('who are you') || low.includes('kaun ho') || low.includes('identity')) {
+            return lang === 'hinglish'
+                ? 'Main ek AI assistant hoon jo tumhare FounderOps system mein integrated hai — tasks complete karne, accurate answers dene, aur business operations ko smooth banane ke liye.'
+                : 'I am your integrated FounderOps AI Assistant — built to execute tasks, give accurate answers from your live operations data, and help you move faster.';
+        }
+
+        if (low.includes('hack') || low.includes('illegal') || low.includes('scam') || low.includes('steal')) {
+            return lang === 'hinglish'
+                ? 'Sorry, main kisi harmful ya illegal kaam mein madad nahi kar sakta. Agar tumhe ethical outreach ya legitimate growth strategy chahiye to main turant help kar sakta hoon.'
+                : 'I cannot assist with harmful or illegal activities. However, I can help you with ethical outbound strategy, security best practices, or compliant growth workflows.';
+        }
+
+        if (low.includes('report') || low.includes('task') || low.includes('done') || low.includes('pending') || low.includes('weekly') || low.includes('status')) {
+            const pct = actions.length ? Math.round((done.length / actions.length) * 100) : 0;
+            if (lang === 'hinglish') {
+                return `📊 Weekly Task Report (${pct}% Completed):\n\n✓ Completed (${done.length}):\n${done.map(a => `• ${a.text} (${a.owner})`).join('\n') || '• Abhi koi task done nahi hai'}\n\n⏳ Pending (${pend.length}):\n${pend.map(a => `• ${a.text} (${a.owner})`).join('\n') || '• Sab tasks complete hain!'}\n\n💡 Suggestion: Monday Ops Huddle se pehle "${pend[0]?.text || 'next priority'}" close karna sabse high-impact rahega.`;
+            }
+            return `📊 Weekly Task Report (${pct}% Completed):\n\n✓ Completed (${done.length}):\n${done.map(a => `• ${a.text} (${a.owner})`).join('\n') || '• No completed tasks yet'}\n\n⏳ Pending (${pend.length}):\n${pend.map(a => `• ${a.text} (${a.owner})`).join('\n') || '• All tasks are completed!'}\n\n💡 Next Priority: Closing "${pend[0]?.text || 'your top pending action'}" before the Monday Ops Huddle will have the highest impact.`;
+        }
+
+        if (low.includes('outreach') || low.includes('message') || low.includes('email') || low.includes('prospect') || low.includes('draft')) {
+            const target = highP[0] || prospects[0];
+            if (!target) {
+                return lang === 'hinglish'
+                    ? 'Abhi Prospect list khaali hai. Pehle ek prospect add karo, phir main personalized outreach likh dunga.'
+                    : 'Your Prospect list is currently empty. Add a prospect first and I will draft a tailored outreach message.';
+            }
+            if (lang === 'hinglish') {
+                return `✉️ High-Priority Outreach Draft (${target.name}):\n\n"Hi Team ${target.name},\nMaine dekha ki aapka focus abhi ${target.signals !== 'To Be Verified' ? target.signals : 'team operations scale karne'} par hai. Aksar is stage par ${target.pain !== 'To Be Verified' ? target.pain : 'manual follow-ups aur handoffs'} bottleneck ban jaate hain.\n\n${target.outreach !== 'To Be Verified' ? target.outreach : 'Hum teams ko 40% manual ops time bachane mein help karte hain.'} Kya is week 15-min quick walkthrough rakhein?"\n\n📌 Note: Send karne se pehle "To Be Verified" fields zaroor confirm kar lena.`;
+            }
+            return `✉️ Tailored Outreach Draft for ${target.name}:\n\n"Hi ${target.name} Team,\nI noticed ${target.signals !== 'To Be Verified' ? target.signals : 'your team is scaling operations'}. At this growth stage, ${target.pain !== 'To Be Verified' ? target.pain : 'manual follow-ups and handoff gaps'} often slow down conversion.\n\n${target.outreach !== 'To Be Verified' ? target.outreach : 'We help operators cut manual tracking overhead by 40% with clear stage-based SLAs.'} Open to a quick 15-minute walkthrough this week?"\n\n📌 Tip: Verify any "To Be Verified" fields before hitting send.`;
+        }
+
+        if (low.includes('follow') || low.includes('lead') || low.includes('stage') || low.includes('sla')) {
+            const active = leads.filter(l => l.stage !== 'Closed-Won' && l.stage !== 'Closed-Lost');
+            if (lang === 'hinglish') {
+                return `⏰ Aaj ke Priority Follow-Ups (${active.length} active leads):\n${active.map(l => `• ${l.name} — Stage: ${l.stage} | Owner: ${l.owner} | Next: ${l.nextFollowup || 'Date set karo'}`).join('\n') || '• Koi active lead nahi hai'}\n\n💡 SLA Rule: New leads par 24h, Contacted par 48h, aur Proposal Sent par Day-5 follow-up miss mat hone dena.`;
+            }
+            return `⏰ Active Lead Follow-Ups (${active.length} open):\n${active.map(l => `• ${l.name} — Stage: ${l.stage} | Owner: ${l.owner} | Next: ${l.nextFollowup || 'Set follow-up date'}`).join('\n') || '• No active leads in pipeline'}\n\n💡 SLA Reminder: Contact New leads within 24h, Contacted within 48h, Interested within 3 days, and Proposal Sent at Day 5.`;
+        }
+
+        if (low.includes('idea') || low.includes('growth') || low.includes('suggest') || low.includes('improve')) {
+            if (lang === 'hinglish') {
+                return `💡 Tumhare Live Data ke Basis Par 3 Practical Growth Ideas:\n1. **To Be Verified Cleanup:** Abhi ${prospects.filter(p => p.industry === 'To Be Verified').length} prospects ki details unverified hain — inhe verify karke High/Medium bucket mein daalo.\n2. **One-Click Lead Promotion:** Prospect Research mein "→ Lead" button se warm replies ko turant Lead Tracker mein move karo.\n3. **Google Sheets Sync:** Weekly team review ke liye Prospects ko directly Google Sheets mein export/append karo.`;
+            }
+            return `💡 3 High-Impact Ideas Based on Your Live Workspace:\n1. **Verify Unconfirmed Prospects:** ${prospects.filter(p => p.industry === 'To Be Verified').length} prospect(s) still have "To Be Verified" fields — confirming buying signals boosts reply rates.\n2. **Promote Warm Replies in 1 Click:** Use the "→ Lead" button on any prospect row to move them straight into your SLA-tracked pipeline.\n3. **Sync to Google Sheets:** Export or append selected high-priority prospects to your shared team sheet before Monday's huddle.`;
+        }
+
+        if (!['english', 'hinglish'].includes(lang)) {
+            return `(${lang.toUpperCase()} Mode) — Workspace Snapshot:\n• Prospects: ${prospects.length} (${highP.length} High Priority)\n• Leads: ${leads.length}\n• Weekly Actions: ${done.length}/${actions.length} Done\n\n💡 For full open-ended fluency in ${lang.charAt(0).toUpperCase() + lang.slice(1)}, add your optional Gemini API key in the right panel — I will automatically respond in ${lang} using your live FounderOps data!`;
+        }
+
+        if (lang === 'hinglish') {
+            return `Samajh gaya! Tumhare live workspace mein abhi:\n• Prospects: ${prospects.length} (${highP.length} High Priority)\n• Leads: ${leads.length}\n• Weekly Actions: ${done.length}/${actions.length} Done\n\n💡 Aap mujhse weekly report, outreach draft, follow-up check, ya growth ideas poochh sakte ho — ya right panel mein optional Gemini API key daal kar kisi bhi unlimited general task par full AI power use kar sakte ho!`;
+        }
+
+        return `Here is your live FounderOps snapshot:\n• Prospects: ${prospects.length} (${highP.length} High Priority)\n• Active Leads: ${leads.length}\n• Weekly Tasks: ${done.length}/${actions.length} Completed\n\n💡 Ask me to summarize your weekly report, draft an outreach email, check lead follow-ups, or connect an optional Gemini API key on the right for full open-ended AI responses in any language!`;
+    }
+
+    async function sendAiMessage() {
+        const input = document.getElementById('ai-user-input');
+        const text = input.value.trim();
+        if (!text) return;
+
+        input.value = '';
+        aiHistory.push({ role: 'user', text });
+        renderAiMessages();
+
+        const apiKey = (document.getElementById('ai-api-key')?.value || '').trim();
+        const lang = detectRequestedLanguage(text);
+
+        if (!apiKey) {
+            if (window.FounderOpsDB && Authority.isAuthenticated()) {
+                const srvRes = await FounderOpsDB.api('/api/ai/assist', 'POST', {
+                    prompt: `Respond in ${lang}. Request: ${text}`
+                });
+                if (srvRes.ok && srvRes.reply) {
+                    aiHistory.push({ role: 'bot', text: srvRes.reply });
+                    renderAiMessages();
+                    return;
+                }
+            }
+            const reply = generateSmartBuiltInReply(text);
+            aiHistory.push({ role: 'bot', text: reply });
+            renderAiMessages();
+            return;
+        }
+
+        aiHistory.push({ role: 'bot', text: 'Thinking...' });
+        renderAiMessages();
+
+        try {
+            const langInstruction = `\n\nLanguage Rule: Respond strictly in ${lang} (unless the user explicitly commands a different language in their message).`;
+            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    systemInstruction: { parts: [{ text: SYSTEM_PROMPT + langInstruction + '\n\n' + buildWorkspaceContext() }] },
+                    contents: [{ role: 'user', parts: [{ text }] }]
+                })
+            });
+            const data = await res.json();
+            const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+            aiHistory[aiHistory.length - 1].text = reply || ('API error: ' + (data?.error?.message || 'Unable to generate response. Fallback:\n\n' + generateSmartBuiltInReply(text)));
+        } catch (err) {
+            aiHistory[aiHistory.length - 1].text = 'Network/API call failed. Built-in Copilot response:\n\n' + generateSmartBuiltInReply(text);
+        }
+        renderAiMessages();
+    }
+
+    loadTheme();
+    initAiCopilot();
+</script>
+</body>
+</html>
